@@ -1,0 +1,23 @@
+Both manifests verified.
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+LEAN_NUM_THREADS=1 leanchecker --fresh -v Structure1189
+Fri Dec 25 23:45:12 UTC 2026
+replaying Structure1189 with --fresh
+leanchecker exit status 0
+Fri Dec 25 23:56:41 UTC 2026
+
+'E1189.Results.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.log_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.absolute_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.sparse_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.sparse_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.direct_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.direct_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.generation_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Direct.generated_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Strict.charge_le' depends on axioms: [propext, Classical.choice, Quot.sound]

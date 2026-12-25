@@ -11,17 +11,19 @@ $$
  A(k)-28k\log k\le\log I(k)\le A(k)+25k(\log k)^2.
 $$
 
-- [EndToEnd.lean](EndToEnd.lean) proves that a directly generated sum $G(k)$ satisfies $0\le I(k)-G(k)\le 2^{-k}I(k)$ for all sufficiently large $k$. The bound on the number of input lists concerns the outer sum. Individual antichain computations can still be expensive.
+- [Structure1189.lean](Structure1189.lean) proves that a directly generated sum $G(k)$ satisfies $0\le I(k)-G(k)\le 2^{-k}I(k)$ for all sufficiently large $k$. The bound on the number of input lists concerns the outer sum. Individual antichain computations can still be expensive.
 
 [Counting.md](Counting.md) is a separate mathematical draft. Its explicit second-order expansion of $\log I(k)$ and stronger error estimates remain outside the Lean verification. The recurrence and relative equivalent still involve finite combinatorial sums. The work is AI-assisted and makes no claim of priority or independent peer review.
 
 ## Verification status
 
-The 44 supplement modules compiled with Lean 4.33.1 against the [base project](https://github.com/MK-523/erdos-sols/tree/80c33af68de272c8aa5af5013acc12e335d2e667/1189). The reported axiom checks for the main results listed only `propext`, `Classical.choice` and `Quot.sound`. A fresh replay of `MainBasis` passed. **A fresh replay of the entire `EndToEnd` dependency graph remains unconfirmed.** The [base verification log](../kernel-replay.txt) covers the base project only.
+All 461 base modules and 44 supplement modules compiled from source with Lean 4.33.1. A [fresh kernel replay](kernel-replay.txt) of `Structure1189` and its complete import closure returned exit status 0. The 1,001 axiom reports from this build listed only `propext`, `Classical.choice` and `Quot.sound`.
+
+The supplement's entry point was renamed from `EndToEnd` to `Structure1189` because [the base](../Proof/EndToEnd.lean) already contains an `EndToEnd` module. The checked file has the same source bytes as the original supplement entry point. The new name lets both modules appear in one dependency graph.
 
 ## Reproduce
 
-Run these commands from the repository root with Lean's version manager and `shasum` installed. The two scripts check the base and supplement in order. The supplement script checks both source manifests, compiles all 44 modules and runs `leanchecker --fresh -v EndToEnd`.
+Run these commands from the repository root with Lean's version manager and `shasum` installed. The two scripts check the base and supplement in order. The supplement script checks both source manifests, compiles all 44 modules and runs `leanchecker --fresh -v Structure1189`.
 
 ~~~sh
 cd 1189/Proof
