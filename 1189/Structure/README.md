@@ -1,0 +1,45 @@
+# Erdős 1189 · Structural minimum and counts
+
+For a fixed size $k$, let $I(k)$ count irreducible sets of distinct moduli and let $m(k)$ be the smallest attainable largest modulus. Irreducibility allows all residues to be reassigned when testing a proper subset. [Structure.md](Structure.md) gives the definitions, recurrence, estimates and proof outline.
+
+## Results
+
+- [Results.lean](Results.lean) proves an exact recurrence for $m(k)$ for every $k\ge5$, nonexistence for $k<5$, and an exact sum for $I(k)$. The recurrence groups sets by their least common multiple and removes one prime digit at a time. [ShapeFurther.md](ShapeFurther.md) explains the elimination step and [HyperLimit.md](HyperLimit.md) explains the period sum.
+- For $k\ge10$, the prime-power sum $A(k)$ from [the numerical approximation](Structure.md#2-a-numerical-approximation-to-the-logarithm) satisfies
+
+$$
+ A(k)-28k\log k\le\log I(k)\le A(k)+25k(\log k)^2.
+$$
+
+- [EndToEnd.lean](EndToEnd.lean) proves that a directly generated sum $G(k)$ satisfies $0\le I(k)-G(k)\le 2^{-k}I(k)$ for all sufficiently large $k$. The bound on the number of input lists concerns the outer sum. Individual antichain computations can still be expensive.
+
+[Counting.md](Counting.md) is a separate mathematical draft. Its explicit second-order expansion of $\log I(k)$ and stronger error estimates remain outside the Lean verification. The recurrence and relative equivalent still involve finite combinatorial sums. The work is AI-assisted and makes no claim of priority or independent peer review.
+
+## Verification status
+
+The 44 supplement modules compiled with Lean 4.33.1 against the [base project](https://github.com/MK-523/erdos-sols/tree/80c33af68de272c8aa5af5013acc12e335d2e667/1189). The reported axiom checks for the main results listed only `propext`, `Classical.choice` and `Quot.sound`. A fresh replay of `MainBasis` passed. **A fresh replay of the entire `EndToEnd` dependency graph remains unconfirmed.** The [base verification log](../kernel-replay.txt) covers the base project only.
+
+## Reproduce
+
+Run these commands from the repository root with Lean's version manager and `shasum` installed. The two scripts check the base and supplement in order. The supplement script checks both source manifests, compiles all 44 modules and runs `leanchecker --fresh -v EndToEnd`.
+
+~~~sh
+cd 1189/Proof
+lake update
+lake exe cache get
+lake env sh check.sh
+lake env sh ../Structure/verify.sh
+~~~
+
+## Computational checks
+
+These programs are independent of the formal proofs. From this directory, run `python3 sample.py 8` with Python 3.10 or later to enumerate the small cases. The program checks the following values.
+
+| $k$ | $I(k)$ | $m(k)$ | Greatest attainable maximum |
+|---|---|---|---|
+| 5 | 1 | 12 | 12 |
+| 6 | 4 | 24 | 24 |
+| 7 | 15 | 36 | 48 |
+| 8 | 65 | 36 | 96 |
+
+Run `node bounds.js` for numerical bounds up to $k=10^{12}$. It uses integer intervals for logarithms and stops if a comparison is ambiguous or the sieve is too short. Each row gives $k$, lower and upper bounds on $A(k)$, lower and upper bounds on $\log I(k)$, lower and upper bounds on the decimal digit count of $I(k)$, the number of items before the final segment, and that segment's prime and copy index. See [Scale.lean](Scale.lean) for the inequalities before the constants are rounded.
