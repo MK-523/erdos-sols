@@ -1,0 +1,1400 @@
+Checking Frontier
+'HitFrontier.check_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.check_iff_all_private' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.canCover_iff' depends on axioms: [propext, Quot.sound]
+Checking Tests
+(true, true)
+(false, false)
+(true, false)
+Checking Exact
+'E1189.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'HitFrontier.check_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.cover_compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.test_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BridgeTests
+Checking Weight
+'E1189.member_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Density
+'E1189.power_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.prime_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.density_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.pool_power_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.pool_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Maximum
+'E1189.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Divisors
+'E1189.sun_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.infinitely_many_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distribution
+'E1189.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.best_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.best_zero_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.bestAt_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.distribution_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.distribution4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.distribution5' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'E1189.upper7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Low
+Checking UpperMore
+'E1189.upper11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Values
+'E1189.drop_at_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Erdos1189
+'E1189.all_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.exact_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.infinitely_many_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Zones
+Checking Grid
+Checking Score
+Checking Shape
+Checking UpperLast
+'E1189.upper15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.upper16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighLow
+'E1189.HighLow.lower15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MoreValues
+'E1189.m15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LargeGap
+Checking MoreGap
+Checking FinishGap
+'E1189.HighLow.lower17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Look
+Checking Small17
+Checking Upper17
+'E1189.upper17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value17
+'E1189.m17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fibres
+Checking Wins
+'E1189.FiveWays.win19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FiveWays.win20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FiveWays.win21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FiveWays.win22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FiveWays.win23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper18
+'E1189.upper18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiveValues
+'E1189.m18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Scores24
+Checking Grid24
+Checking Rows24
+Checking BigWins
+'E1189.bigwin24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.bigwin25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper24
+'E1189.upper24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtendedPool
+'E1189.HighLow.lower26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LiftSeven
+'E1189.HighLow.lower24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value24
+'E1189.m24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap25
+'E1189.TwentyFive.gp_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ZDefinitions
+Checking Project25
+'E1189.TwentyFive.lift25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.TwentyFive.grid25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Support25
+Checking Necessity25
+Checking Shape25
+'E1189.TwentyFive.shape25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoolSlack
+'E1189.HighLow.pool_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Value25
+'E1189.m25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmallCounts
+'E1189.sizeFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Table
+'E1189.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Selector
+'Selector.Projection.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.all_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Projection.grid_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SelectorBase
+'Selector.Base.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Digits.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Audit
+def E1189.Irred : Finset ℕ → Prop :=
+fun S => Valid S ∧ Covers S ∧ ∀ T ⊂ S, ¬Covers T
+def E1189.Covers : Finset ℕ → Prop :=
+fun S => ∃ a, ∀ (x : ℤ), ∃ d ∈ S, x ≡ a d [ZMOD ↑d]
+def E1189.Largest : ℕ → Set ℕ :=
+fun k => {v | ∃ S, Irred S ∧ S.card = k ∧ S.sup id = v}
+E1189.all_extrema (k : ℕ) (hk : 5 ≤ k) :
+  IsLeast (Largest k) (sumFormula k) ∧
+    IsGreatest (Largest k) (maxValue k) ∧
+      IsGreatest (massValues k) (maxReciprocal k) ∧ numberOfSets k = {S | Irred S ∧ S.card = k}.ncard
+E1189.exact_minimum (k : ℕ) (hk : 5 ≤ k) : IsLeast (Largest k) (leastModulus k)
+E1189.exact_maximum (k : ℕ) (hk : 5 ≤ k) : IsGreatest (Largest k) (3 * 2 ^ (k - 3))
+E1189.minimum_density {k : ℕ} (hk : 5 ≤ k) :
+  have x := leastModulus k;
+  k + 1 + ∑ p ∈ largePrimes x, x / p ≤ x ∧ 1 ≤ ∑ d ∈ smallest (pool x) k, 1 / ↑d
+E1189.strengthened (k : ℕ) (hk : 26 ≤ k) :
+  have x := leastModulus k;
+  k + 4 + ∑ p ∈ largePrimes x, x / p ≤ x
+E1189.table (k : ℕ) (lo : 5 ≤ k) (hi : k ≤ 25) : IsLeast (Largest k) (smallMinimum k)
+E1189.HighLow.lower26 {k v : ℕ} (hk : 26 ≤ k) (h : v ∈ Largest k) : 70 ≤ v
+HitFrontier.exact_minimum (k : ℕ) (hk : 5 ≤ k) : IsLeast (Largest k) (HitFrontier.leastModulus k)
+E1189.infinitely_many_divisors : goodDivisors.Infinite
+Selector.Digits.rigidity {P Q S G : Type} [DecidableEq S] (rs : List Selector.Base.Row)
+  (gates : List Selector.Base.Gate) (tags : Selector.Base.Prescribed rs gates)
+  (proj : List ℕ → Selector.Projection P Q (S → ℕ) G)
+  (incidence :
+    ∀ (ys : List ℕ),
+      Selector.Base.survives rs [] ys →
+        (proj ys).active = Selector.Base.active rs ys gates ∧
+          (proj ys).slots = gates.length ∧
+            Nonempty (Selector.Digits.Inventory (proj ys)) ∧ ∃ xs B k, (proj ys).Grid xs B k) :
+  Selector.Base.missing rs = 0 ∧
+    (∃ ys, Selector.Base.survives rs [] ys ∧ (proj ys).Full) ∧
+      ∀ (ys : List ℕ), Selector.Base.survives rs [] ys → (proj ys).Full
+'E1189.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HitFrontier.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.exact_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.exact_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.all_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.infinitely_many_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.not_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selector.Digits.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.m25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.strengthened' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sizeFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sizeSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighExtras
+'E1189.HighLow.lower27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower28_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower30_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HighLow.lower31_basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Incidence
+'E1189.Incidence.count_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Incidence.count_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Incidence.count_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction
+Checking Arithmetic
+'E1189.Contraction.minimal_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.total_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.arithmetic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FactBound
+Checking Linear
+'E1189.FactorialSieve.fortyNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.eventually_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.gapWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.threeHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Buckets
+Checking Prefix
+'E1189.FactorialSieve.prefixBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Root
+Checking Harmonic
+'E1189.Harmonic.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sieve
+'E1189.FactorialSieve.thirteen_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.lower_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LogCut
+'E1189.FactorialSieve.eventual_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Summary
+E1189.Contraction.arithmetic_exact (k : ℕ) (hk : 5 ≤ k) : IsLeast (Largest k) (arithmeticMinimum k)
+E1189.arithmetic_count (k : ℕ) :
+  total k (maxValue k) = ↑{S | Irred S ∧ S.card = k}.ncard * scale (bound (pool (maxValue k)))
+E1189.FactorialSieve.lower_harmonic {k r s : ℕ} (hr : 1 ≤ r) (hs : 2 ≤ s) (hk : FactorialSieve.threshold r s ≤ k) :
+  ↑k + 4 ≤ (1 - FactorialSieve.harmonicBlock r + 9 / ↑s) * ↑(leastModulus k)
+E1189.FactorialSieve.thirteen_fourths {k : ℕ} (hk : FactorialSieve.threshold 360 100000 ≤ k) :
+  13 * (k + 4) ≤ 4 * leastModulus k
+E1189.FactorialSieve.eventual_ratio {c : ℚ} (hc : 0 < c) (hcut : FactorialSieve.belowLogTwo (1 - 1 / c)) :
+  ∃ k₀, ∀ k ≥ k₀, c * (↑k + 4) ≤ ↑(leastModulus k)
+E1189.HighLow.lower27 {k v : ℕ} (hk : 27 ≤ k) (h : v ∈ Largest k) : 72 ≤ v
+E1189.HighLow.lower28_basic {k v : ℕ} (hk : 28 ≤ k) (h : v ∈ Largest k) : 80 ≤ v
+E1189.HighLow.lower29 {k v : ℕ} (hk : 29 ≤ k) (h : v ∈ Largest k) : 84 ≤ v
+E1189.HighLow.lower30_basic {k v : ℕ} (hk : 30 ≤ k) (h : v ∈ Largest k) : 90 ≤ v
+E1189.HighLow.lower31_basic {k v : ℕ} (hk : 31 ≤ k) (h : v ∈ Largest k) : 96 ≤ v
+'E1189.Contraction.arithmetic_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.arithmetic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.arithmetic_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.lower_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.thirteen_fourths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.eventual_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Enumerator
+E1189.Contraction.both (k : ℕ) (hk : 5 ≤ k) :
+  IsLeast (Largest k) (maxValue k - Nat.log (radix k) (encoded k)) ∧
+    IsGreatest (Largest k) (maxValue k) ∧ encoded k % (radix k - 1) = {S | Irred S ∧ #S = k}.ncard
+'E1189.Contraction.weighted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.direct_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.direct_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ReciprocalFormula
+E1189.Contraction.all_values (k : ℕ) (hk : 5 ≤ k) :
+  IsLeast (Largest k) (directMinimum k) ∧
+    IsGreatest (Largest k) (maxValue k) ∧
+      IsGreatest (massValues k) (directMass k) ∧ directCount k = {S | Irred S ∧ #S = k}.ncard
+'E1189.Contraction.direct_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Contraction.all_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.infinitely_many_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tuning
+'E1189.Tuning.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tuning.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tuning.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tuning.exact_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coarse
+'E1189.Coarse.lowerEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Coarse.upperEndpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Coarse.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gates
+'E1189.Gates.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Construct
+'E1189.Construct.Data.Fits.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConstructGrid
+'E1189.Construct.Data.Fits.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Fits.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Extension
+'E1189.Gate.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Gate.weighted_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Gate.product_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boundary
+'E1189.Gate.no_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Gate.one_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Gate.two_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Gate.with_tester' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tester
+'E1189.Tester.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.no_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.no_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Tester.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceBase
+Checking Random
+'E1189.Random.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Random.Valid.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Random.Valid.rare_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Random.Valid.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Against
+Checking ConstructAgainst
+'E1189.Construct.Data.Against.gate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.gate_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.sel_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.sel_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ConstructCount
+'E1189.Construct.Data.gates_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceAgainst
+'E1189.Construct.Data.Against.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.from_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.space' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RandomLabels
+'E1189.Random.matches_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Random.Rows.Bounds.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Random.Rows.Bounds.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RandomAgainst
+'E1189.Construct.Data.Against.randomValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Against.medium_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceLocal
+Checking ForceFree
+'E1189.Force.two_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Force
+E1189.Force.rigidity {ι P : Type} {α : ι → Type} {S W V : Type} [Fintype ι] [DecidableEq ι] [Fintype P] [DecidableEq P]
+  [(i : ι) → Fintype (α i)] {g : Grid ι P α S W V} [Nontrivial ι] [∀ (i : ι), Nontrivial (α i)] [Inhabited V]
+  [DecidableEq V] (h : Valid g) : Rigid g
+'E1189.Force.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Edges
+Checking Block
+'E1189.Construct.Data.Against.blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Necessity
+'E1189.Construct.Data.Against.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseChain
+'E1189.Chain.Step.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Attach
+'E1189.Chain.Plan.irreducible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Plan.min_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coordinates
+'E1189.Chain.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProductCover
+'E1189.Construct.Data.cover_and_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactSize
+'E1189.Construct.Data.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TuneBounds
+'E1189.Construct.Data.tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Digits
+'E1189.Chain.Digits.Ready.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Ready.stats' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Ready.height_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Ready.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Ready.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.ready_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DigitsSupply
+'E1189.Chain.Digits.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Supply
+'E1189.Chain.Digits.avoids_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.supply_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.supply_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.candidates_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.excessive_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SupplyMass
+'E1189.Chain.Digits.transfer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.mass_from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.mass_from_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.mass_of_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Allocate
+'E1189.Chain.Stock.allocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Allocated.lower_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AllocateTop
+'E1189.Chain.top_of_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Multiplicity
+'E1189.Chain.Stock.choices_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.recover_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.count_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MultiplicityPower
+'E1189.Chain.Stock.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Stock.exponential_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Synthesis
+'E1189.Construct.Data.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WidePrimes
+'E1189.Wide.band_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideScale
+'E1189.Wide.choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideSharper
+'E1189.Wide.exact_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleTuneBase
+'E1189.Construct.Data.coarseTune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideTune
+'E1189.Construct.Data.wideTune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceRoom
+'E1189.Construct.Packing.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Packing.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Packing.margin' does not depend on any axioms
+Checking ForceAxis
+'E1189.Construct.roundAxis_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ForceScale
+'E1189.Construct.Separation.packing' depends on axioms: [propext, Quot.sound]
+'E1189.Construct.Separation.scale' depends on axioms: [propext, Quot.sound]
+'E1189.Construct.Data.fromScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WidePools
+'E1189.Wide.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberBase
+Checking SupplyStock
+'E1189.Chain.Digits.mandatory_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Quantities.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Chain.Digits.Quantities.conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Feed
+'E1189.Construct.Data.Feed.material' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Feed.synthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.Feed.exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideRowsBase
+Checking FiberInjective
+'E1189.Construct.Data.block_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FiberCount
+'E1189.Construct.Data.block_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fiber
+'E1189.Construct.Data.fiber_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.rows_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideRowsCapacity
+Checking WideBaseSupply
+'E1189.Construct.Data.WideBase.dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.WideBase.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideBase
+'E1189.Construct.Data.WideBase.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.WideBase.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.WideBase.foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideStock
+'E1189.Wide.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.mid_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.except_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideHeavy
+'E1189.Wide.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideCompactCapacity
+'E1189.Wide.compact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideMany
+'E1189.Construct.Data.wideMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideCompact
+'E1189.Wide.compact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideInstance
+'E1189.Wide.Choice.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.Choice.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Certificate
+'E1189.Construct.Data.Arithmetic.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.transfer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideMassSum
+'E1189.Wide.band_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideMassSteps
+'E1189.Wide.harmonic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideMassPrefix
+'E1189.Wide.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideWeighted
+'E1189.Wide.band_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleHarm
+'E1189.Simple.harmonic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideMass
+'E1189.Wide.baseline_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideScore
+'E1189.Wide.total_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.band_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideCross
+'E1189.Wide.cross_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideConcentration
+'E1189.Wide.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideAssembly
+'E1189.Wide.sharper_instance_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideBonus
+'E1189.Wide.bonus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideSlots
+'E1189.Wide.slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideStep
+'E1189.Wide.sharper_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideResult
+'E1189.Wide.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeBands
+'E1189.Simple.band_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleScale
+'E1189.Simple.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleTune
+'E1189.Construct.Data.simpleTune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimplePools
+'E1189.Simple.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleRowsBase
+Checking SimpleRowsCapacity
+'E1189.Construct.Data.SimpleRows.block_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleRows
+'E1189.Construct.Data.SimpleRows.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.SimpleRows.pin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.SimpleRows.material' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleBaseSupply
+'E1189.Construct.Data.SimpleBase.dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.SimpleBase.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleBase
+'E1189.Construct.Data.SimpleBase.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.SimpleBase.count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Construct.Data.SimpleBase.foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleStock
+'E1189.Simple.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.except_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleHeavy
+'E1189.Simple.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleResultMin
+'E1189.Simple.result_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleInstance
+'E1189.Simple.Choice.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.Choice.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleMassBand
+'E1189.Simple.band_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleMassSteps
+'E1189.Simple.harmonic_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleMassPrefix
+'E1189.Simple.row_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleMassSum
+'E1189.Simple.band_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.mass_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Weighted
+'E1189.Simple.band_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrongMass
+'E1189.Simple.baseline_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleSharper
+'E1189.Simple.sharper_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleTightScale
+'E1189.Simple.tight_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleConcentration
+'E1189.Simple.concentrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleAssembly
+'E1189.Simple.instance_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.finite_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleMany
+'E1189.Construct.Data.simpleMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleSpare
+'E1189.Construct.Data.SimpleRows.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleResult
+'E1189.Simple.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleSharperScale
+'E1189.Simple.sharper_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LinearTheorem
+'E1189.Simple.upper_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleSharperTheorem
+'E1189.Simple.sharper_upper_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.sharper_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.sharper_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleCompactCapacity
+'E1189.Simple.compact_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SimpleCompact
+'E1189.Simple.compact_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EverySize
+'E1189.Simple.allSizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.search_and_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EndToEnd
+'E1189.Simple.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.direct_integer_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.linear_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Simple.count_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextLift
+'E1189.Expanded.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextPeel
+'E1189.SharpPool.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextStable
+'E1189.SharpPool.pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextCount
+'E1189.SharpPool.pool_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.card_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextBand
+'E1189.SharpPool.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextGain
+'E1189.SharpPool.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Narrow
+'E1189.Narrow.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNextHall
+'E1189.Expanded.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowerNext
+'E1189.Expanded.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Expanded.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Combined
+'E1189.Wide.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.direct_integer_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.count_interpretation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.binary_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.stronger_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Narrow.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Expanded.touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.pool_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.improved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slope
+'E1189.FactorialSieve.explicit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tight
+'E1189.Wide.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.direct_integer_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Narrow.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Complete
+'E1189.Wide.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Wide.direct_integer_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Narrow.answer_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenCore
+Checking TenBounds
+'E1189.Ten.depth_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenLow
+'E1189.Ten.initSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenAdjust
+'E1189.Ten.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenLoad
+'E1189.Ten.aGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenDisjoint
+'E1189.Ten.widthPrime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenForce
+'E1189.Ten.forceTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenSupplyFact
+'E1189.Ten.bad_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenSupplyPower
+'E1189.Ten.power_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenSupply
+'E1189.Ten.smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.smoothMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenPairFrame
+'E1189.Ten.bothPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenPairStock
+'E1189.Ten.crossSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.mixSupply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenManyCount
+'E1189.Ten.dense_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenMany
+'E1189.Ten.many_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenStock
+'E1189.Ten.shortStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.tallStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBlocks
+'E1189.Ten.enoughStock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBudgetScores
+'E1189.Ten.scaledBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBudgetSums
+'E1189.Ten.totalQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.outsideR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBudget
+'E1189.Ten.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBaselinePrefix
+'E1189.Ten.massTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBaselineBand
+'E1189.Ten.retainedWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenBaselineQuick
+'E1189.Ten.baselineTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenFeed
+'E1189.Ten.range_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.feedTen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TenResult
+'E1189.Ten.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerBase
+Checking SharpLowerLimit
+Checking SharpLowerWindow
+'E1189.FullWindow.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.fullWindow_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerConvergence
+'E1189.fullWindow_iff_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLower
+'E1189.FactorialSieve.belowLogTwo_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.lower_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.lower_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sharp_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerReverse
+Checking SharpLowerBuckets
+Checking SharpLowerAbel
+'E1189.FactorialSieve.sieve_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerPower
+'E1189.SharpPool.loss_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerFinite
+'E1189.FactorialSieve.pool_squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerDensity
+'E1189.FactorialSieve.pool_quantitative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.pool_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpOmissions
+'E1189.Sharp.unbounded_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticIECount
+'E1189.ArithmeticIE.T_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.T_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticIE
+'E1189.ArithmeticIE.T_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.T_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticFormula
+'E1189.ArithmeticIE.counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.formula_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpRange
+'E1189.ratio_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.strict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.eventually_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerTelescoping
+Checking SharpLowerTail
+'E1189.SharpPool.tail_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.tail_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.correction_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLowerExponent
+'E1189.SharpPool.correction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpGrid
+Checking SharpCharge
+'E1189.Sharp.pivot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpWeight
+'E1189.Sharp.Pattern.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Pattern.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Pattern.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpIsolation
+'E1189.Sharp.no_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentSupport
+'E1189.SharpMoment.sum_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentStep
+'E1189.SharpMoment.Test.mass_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentPower
+'E1189.SharpMoment.Test.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentUnion
+'E1189.SharpMoment.Test.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentMixture
+'E1189.SharpMoment.Test.slot_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentCylinder
+'E1189.Sharp.grid_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentGrid
+'E1189.Sharp.grid_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.grid_average_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.covered_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentFirst
+'E1189.SharpMoment.Test.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMomentPack
+'E1189.SharpMoment.Test.Pack.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.Pack.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTrial
+'E1189.Sharp.Trial.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Trial.intact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAvoidCount
+'E1189.SharpAvoid.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAvoidProduct
+'E1189.SharpAvoid.replacementBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAvoid
+'E1189.SharpAvoid.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAvoidExtend
+'E1189.SharpAvoid.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpAvoid.coveredGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAvoidMultiplicity
+'E1189.SharpAvoid.incidentSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpAvoid.gridOfMultiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpBridge
+'E1189.Sharp.Trial.necessary_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpGate
+'E1189.Sharp.Gate.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Gate.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAttach
+'E1189.Sharp.Gate.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.finish_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFillPositions
+'E1189.SharpFill.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpFill.position_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFillRange
+'E1189.SharpFill.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpFill.exact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFillCapacity
+'E1189.SharpFill.Supplied.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpFill.sharp_iff_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFill
+'E1189.SharpFill.GridFamilies.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpFill.GridFamilies.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpFill.GridFamilies.solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpReduction
+'E1189.Sharp.Rows.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.sharp_of_dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMoment
+'E1189.SharpMoment.Test.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.Pack.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMoment.Test.Pack.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.grid_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.grid_average_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalLocal
+'E1189.SharpMarginal.Local.prob_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.Local.on_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalValue
+'E1189.SharpMarginal.Local.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.Local.damage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalJoint
+'E1189.SharpMarginal.joint_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.joint_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.joint_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalSlots
+'E1189.SharpMarginal.System.law_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.System.law_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.System.law_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalFubini
+'E1189.SharpMarginal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalCaps
+'E1189.SharpMarginal.cost_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginalTail
+'E1189.SharpMarginal.good_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.good_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpMarginal
+'E1189.SharpMarginal.Experiment.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpMarginal.Experiment.force_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSettings
+'E1189.Sharp.settings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpCore
+'E1189.arithmetic_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ratio_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.strict_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.FactorialSieve.pool_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.correction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Gate.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.Rows.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.arithmetic_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticCode
+'E1189.ArithmeticIE.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MaximalDeletion
+'E1189.ArithmeticIE.transfer_erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticSingle
+'E1189.ArithmeticIE.mem_acceptedSets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.extract_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.singleSum_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.linearCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpDeficit
+'E1189.sharp_iff_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.price_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmoothProfile
+'E1189.SharpPool.profile_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpProfileGrowth
+'E1189.SharpPool.profile_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpProfileInverse
+'E1189.SharpPool.prime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.pool_inv_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.inv_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailSquares
+'E1189.SharpTail.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpShortWindow
+'E1189.SharpPool.short_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanBase
+'E1189.SmallMean.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMean
+'E1189.SmallMean.weighted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SmallMean.markov_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SmallMean.markov_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SmallMean.markov_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailVariance
+'E1189.SharpTail.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailCount
+'E1189.SharpTail.absence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.smooth_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.smooth_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanBand
+'E1189.SharpTail.smooth_eq_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.dyadic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanTails
+'E1189.SharpTail.low_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.high_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.both_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanUpper
+'E1189.SharpTail.mass_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanSupply
+'E1189.SharpTail.band_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.tuple_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSmallMeanProfile
+'E1189.SharpTail.one_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpInverseGap
+'E1189.SharpPool.lower_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.upper_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSqrtSmall
+'E1189.SharpPool.sqrt_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLogGap
+'E1189.SharpPool.exponent_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.liminf_of_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpGapResult
+'E1189.SharpPool.inverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.minimum_gap_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailUnion
+'E1189.SharpTail.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.collisions_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailSquareLoss
+'E1189.SharpTail.square_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.overflow_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTailFactor
+'E1189.SharpTail.bin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.outer_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.smooth_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTail.decompose_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpFinal
+'E1189.exact_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.singleSum_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.formula_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticIE.linearCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Ten.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ratio_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sharp_status' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.inverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.minimum_gap_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpSlots
+'E1189.SharpSlots.Local.testable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpSlots.Local.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpOrientation
+'E1189.Sharp.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpRigid
+'E1189.SharpSlots.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpTrigger
+'E1189.SharpTrigger.Data.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTrigger.Data.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTrigger.Data.loss_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTrigger.Data.inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpTrigger.Data.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpLargeBlock
+Checking SharpSelectors
+'E1189.SharpSlots.selectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpSlots.Test.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpSlots.Block.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpArea
+'E1189.SharpPool.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharpAll
+'E1189.exact_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ratio_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sharp_status' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.inverse_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpPool.minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.SharpSlots.selectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sharp.sharp_of_dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseScale
+'E1189.Dense.scales' depends on axioms: [propext, Quot.sound]
+'E1189.Dense.Scale.eventually_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseLoss
+'E1189.Dense.bin_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.stripe_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.overflow_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseTail
+'E1189.Dense.kept_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseRetain
+'E1189.Dense.Retained.large_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Retained.nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseSupport
+'E1189.Dense.Retained.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Allowed.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseMedium
+Checking BaseDenseDyadic
+'E1189.SharpTail.Dyadic.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePartition
+'E1189.SharpTail.medium_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseRound
+'E1189.Dense.inflate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseFactors
+'E1189.Dense.Retained.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.available_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseDensity
+'E1189.Dense.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseCapacity
+'E1189.Dense.count_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseAnchor
+'E1189.Dense.anchor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseSteps
+'E1189.Dense.reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.floor_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDense
+'E1189.BaseDense.foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BaseDense.pinned_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseProducts
+'E1189.BaseDense.stock_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BaseDense.choose_ge_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseStock
+'E1189.BaseDense.stock_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseScale
+'E1189.Dense.Scale.At.base_foundation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Scale.At.ordinary_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Scale.At.empty_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePair
+'E1189.SharpTail.Dyadic.split_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseMediumPair
+'E1189.SharpTail.medium_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseFine
+'E1189.Dense.Aux.Fine.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.refine_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DensePositions
+'E1189.Dense.spaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseCost
+'E1189.Dense.positions_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.initial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseInterval
+'E1189.Dense.numerical_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtra
+'E1189.Joint.Extra.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.inject_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraSupply
+'E1189.Joint.Extra.stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.stock_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.sum_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraGate
+'E1189.Joint.Extra.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.funded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraVectors
+'E1189.Joint.Extra.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.relabel_colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.assigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraLive
+'E1189.Joint.Extra.slots_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.recover_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointBook
+Checking JointSampling
+Checking JointHits
+'E1189.Joint.Book.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Book.exists_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointWindow
+Checking JointFrame
+Checking JointGate
+Checking JointConservation
+'E1189.Joint.Book.Frame.all_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Book.Frame.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointEncoding
+'E1189.Joint.Book.residual_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraLayer
+E1189.Joint.Extra.layer {m R x D : ℕ} {N : ℕ → ℕ} {P S : Fin m → Type} [(i : Fin m) → Fintype (P i)]
+  [(i : Fin m) → Fintype (S i)] (A : (i : Fin m) → Block (S i) (Fin (N ↑i)) (P i) R)
+  (E : Point P → (i : Fin m) → (q : Fin (N ↑i)) → Finset ((A i).W q)) (a : Point P) (f : (i : Fin m) → S i ≃ Fin (N ↑i))
+  (n : Vectors a → (j : ℕ) → Fin (N j) → ℕ) (val : ℕ → (q : Prime m N) → (A q.fst).W q.snd) {J : Type} {Q : J → Type}
+  {b : Book (Prime m N) Q} {lo : Prime m N → ℕ} (z : b.Frame N D) (full : z.G = range m)
+  (std : ∀ (s : Book.Choices N) (j : ℕ) (hj : j < m), z.sel s j = ⟨⟨j, hj⟩, s j⟩)
+  (rigid :
+    ∀ (i : Fin m) (s : S i) (g : P i) (q : Fin (N ↑i)),
+      ((A i).rows q).eligible ((A i).pattern (s, g)) ↔ g = a i ∧ (f i) s = q)
+  (pay : ∀ (v : Vectors a) (i : Fin m) (p : Fin (N ↑i)), #(E (↑v) i p) ≤ n v (↑i) p)
+  (wide : ∀ (v : Vectors a) (i : Fin m) (p : Fin (N ↑i)), 3 * (lo ⟨i, p⟩ + #(E (↑v) i p)) ≤ 3 * R + (A i).a p)
+  (height : ∀ T ∈ z.sets, ∀ (s : Book.Choices N), volume (fun j => ceiling A j (s j)) T ≤ ↑x) (v : Vectors a) :
+  z.Layer lo R x
+'E1189.Joint.Extra.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointInitial
+'E1189.Joint.Book.reject_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointClassify
+'E1189.Joint.Extra.orientation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraFunding
+'E1189.Joint.Extra.number_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.funded_vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.funded_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointInversion
+'E1189.Joint.Extra.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointReel
+'E1189.Joint.Reel.needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Reel.misses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlan
+Checking JointForwardColor
+'E1189.Joint.Forward.paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Forward.split_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointForwardGrid
+'E1189.Joint.Forward.grid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Forward.cross_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcrete
+'E1189.Dense.Concrete.p_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.q_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteLift
+'E1189.Dense.Concrete.Data.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteAll
+'E1189.Dense.Concrete.Data.all_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteTags
+'E1189.Dense.Concrete.Data.tag_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteBook
+'E1189.Dense.Concrete.Data.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteFrame
+'E1189.Dense.Concrete.Data.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Data.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Data.part' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteLayout
+'E1189.Dense.Concrete.Data.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteCount
+'E1189.Dense.Concrete.Data.label_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointAssign
+'E1189.Joint.Plan.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.system' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointExtraCount
+'E1189.Joint.Extra.stock_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.stock_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.count_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Extra.wide_of_stock' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanAxis
+'E1189.Joint.Plan.lengths_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointFlat
+'E1189.Joint.Plan.pack_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointForward
+'E1189.Joint.Forward.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Forward.cover_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointForwardReel
+'E1189.Joint.Reel.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Reel.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanForwardAssign
+'E1189.Joint.Plan.open_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.large_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.medium_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanForward
+'E1189.Joint.Plan.remaining_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.remaining_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointFree
+'E1189.Joint.Plan.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointEssential
+'E1189.Joint.Plan.essential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointLocal
+'E1189.Joint.Plan.localTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteHeight
+'E1189.Dense.Concrete.Data.supports_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Data.volume_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseCoordinates
+'E1189.Dense.Aux.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.gate_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.selector_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.selector_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseAux
+'E1189.Dense.Aux.for_groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.pinned_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Aux.Coordinates.pinned_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseThin
+'E1189.Dense.Numeric.medium_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseReserve
+'E1189.Dense.Numeric.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Numeric.medium_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseRoom
+'E1189.Dense.Numeric.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseLoad
+'E1189.Dense.Numeric.moment_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDenseLimits
+'E1189.Dense.Numeric.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Numeric.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanReel
+'E1189.Dense.Concrete.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.bigReel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.mediumReel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanWiring
+'E1189.Dense.Concrete.wiring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlan
+'E1189.Dense.Concrete.Wiring.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanSize
+'E1189.Dense.Concrete.Wiring.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanCost
+'E1189.Dense.Concrete.Wiring.overhead_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanAxis
+'E1189.Dense.Concrete.Wiring.prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.cop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteLocal
+'E1189.Dense.Concrete.Data.plan_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Data.localTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointQuota
+'E1189.Dense.Concrete.Data.serial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointFactor
+'E1189.Dense.Concrete.Data.cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointProduct
+'E1189.Joint.Plan.cross_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointCross
+'E1189.Dense.Concrete.Data.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanProjection
+'E1189.Joint.Plan.cr_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.axes_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.no_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanRow
+'E1189.Joint.Plan.same_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanBundle
+'E1189.Joint.Plan.bundle_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanCapacity
+'E1189.Joint.Plan.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.capacity_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanInjective
+'E1189.Joint.Plan.prod_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.labels_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.capacity_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointTotal
+'E1189.Dense.Concrete.Data.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Data.capacity_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointPlanRowCount
+'E1189.Joint.Plan.gate_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.large_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.medium_present' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanFactors
+'E1189.Joint.Plan.factor_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.factor_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Joint.Plan.factor_med' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DenseConcreteSchedule
+'E1189.Dense.Concrete.dense_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointBuild
+'E1189.Dense.Concrete.Data.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BaseDensePlanOrdinary
+'E1189.Dense.Concrete.Wiring.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dense.Concrete.Wiring.left_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointSupply
+'E1189.Dense.Concrete.Wiring.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointLimit
+'E1189.physical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sharp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sublinear_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointAll
+'E1189.exact_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.physical_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.any_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sharp_single_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.sublinear_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointEntropy
+'E1189.candidate_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.candidates_subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointScan
+'E1189.HeightScan.answer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HeightScan.tests_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HeightScan.subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking JointComplete
+'E1189.full_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.exact_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.scan_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.HeightScan.subexponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.exact_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedStripe
+'E1189.Packed.stripe_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedAny
+'E1189.Packed.anyBit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedLogic
+'E1189.Packed.all_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedBlocks
+'E1189.Packed.collapse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.every_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedTuple
+'E1189.Packed.pack_digits' depends on axioms: [propext, Quot.sound]
+'E1189.Packed.covers_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedIndex
+'E1189.Packed.addr_fields' depends on axioms: [propext, Quot.sound]
+Checking FixedDefs
+Checking PackedLaneLogic
+'E1189.Packed.equalLane_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.sumLane_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.cropLane_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedTests
+'E1189.Packed.Fixed.legality_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.Fixed.matchesMask_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedLaneDigit
+'E1189.Packed.digit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.sum_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.geo_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedLaneMulAux
+Checking PackedLaneMulGrid
+'E1189.Packed.Convolution.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedLaneMul
+'E1189.Packed.pmul_spec'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.pmul_lt' depends on axioms: [propext]
+'E1189.Packed.pmul_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedExtract
+'E1189.Packed.Fixed.extract_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedLaneField
+'E1189.Packed.ladder_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.ladderPow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedIndex
+'E1189.Packed.Fixed.fields' depends on axioms: [propext, Quot.sound]
+'E1189.Packed.Fixed.fits' depends on axioms: [propext, Quot.sound]
+Checking FixedHit
+'E1189.Packed.Fixed.hit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedLaw
+'E1189.Packed.Fixed.law_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedMeaning
+'E1189.Packed.wins_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedShort
+'E1189.Packed.Window.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.covers_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedShortMeaning
+'E1189.Packed.Short.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.Short.meaning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedGood
+'E1189.Packed.Fixed.all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedFlags
+'E1189.Packed.Fixed.flags_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedCount
+'E1189.Packed.Fixed.readout_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedShortTight
+'E1189.Packed.window_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedAll
+'E1189.explicit_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.examples_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Packed.window_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedLanguage
+'E1189.membership' depends on axioms: [propext]
+Checking FixedStraight
+'E1189.straight_eq' depends on axioms: [propext, Quot.sound]
+'E1189.straight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FixedBasis
+'E1189.basic_membership' depends on axioms: [propext, Quot.sound]
+Checking PureTally
+'E1189.Pure.Tally.count_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureDef
+Checking PureWord
+Checking PureBox
+Checking PureMono
+Checking PureResidual
+'E1189.Pure.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Pure.gap_add' depends on axioms: [propext]
+'E1189.Pure.residual_bound' depends on axioms: [propext, Quot.sound]
+Checking PureExpand
+'E1189.Pure.packed_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureDigits
+'E1189.Pure.pop_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Pure.pop_stamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureBoxPop
+'E1189.Pure.box_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureValGeo
+'E1189.Pure.measured_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureVal
+'E1189.Pure.ar_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PurePop
+'E1189.Pure.ar_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureCode
+'E1189.Pure.ar_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Pure.num_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureZero
+'E1189.Pure.overlap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureTiny
+'E1189.Pure.Tiny.of_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureSafe
+'E1189.Pure.Safe.of_arith' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureAnd
+'E1189.Pure.overlap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Pure.arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Pure.three_operations' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PureSyntax
+'E1189.Pure.Arith.tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Explicit1189
+'E1189.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.straight_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.problem1189_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.first_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DataExpr
+Checking DataTree
+'E1189.Build.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharedAnd
+'E1189.Build.Core.Code.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SharedFormula
+'E1189.Build.Core.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Minimum1189
+'E1189.minimumTree_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.problem1189_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.full_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
