@@ -121,6 +121,32 @@ Apply the same argument to $-h$. All but at most $2\epsilon M$ marks therefore r
 This refinement is outside the formal replay. Proving a conflicting upper bound on the number of large jumps for strictly increasing lists remains open in this work.
 
 
+## 3. A local criterion using three marks
+
+Use the [power-saving result](Shifts/PowerSaving.md) for a hypothetical valid list of length at least $\delta n$. Work now modulo $N=4n^2+1$. It gives two separated sets $P,C$ of prefix marks, each of size $v\asymp_\delta n$, and a labeling $b$ of $P$. For
+$
+ W(t)=\#\{(c,p,c',p')\in C\times P\times C\times P:
+  c-p-c'+p'=t,\ b(p)\ne b(p')\}
+$
+the result gives $W(t)\ge c_\delta n^2$ when the cosine conditions at a bounded number of frequencies hold, apart from $O_\delta(n^{1-\eta})$ shifts for some $\eta>0$. Validity forces $W(0)=0$.
+
+Define the three-mark representation count
+$
+ U(z)=\#\{(c,p,p')\in C\times P\times P:c-p+p'=z,\ b(p)\ne b(p')\}.
+$
+Then $W(t)=\sum_{c'\in C} U(c'+t)$, and $U(c')=0$ at every $c'\in C$. For each qualifying nonexceptional shift, Hölder gives
+$
+ \sum_{z\in\mathbb Z/N\mathbb Z}|U(z+t)-U(z)|^4
+ \ \ge\ \frac{W(t)^4}{v^3}\ \gg_\delta n^5. \tag{4}
+$
+There are many such shifts even within $1\le t\le H=\lfloor n^{1-\eta/2}\rfloor$. Partition $0,\ldots,H$ according to the phases of the bounded frequency set into arcs of width at most a quarter turn. Subtract the first member of a largest cell from every later member of that cell. This gives $\gg_\delta H$ distinct shifts satisfying the cosine conditions. The exceptions consume only $o(H)$ of them.
+
+Consequently an upper bound
+$
+ \frac1H\sum_{t=1}^H\sum_z |U(z+t)-U(z)|^4=o_\delta(n^5)
+$
+for those windows and labels would contradict (4). This is a possible way to use average information without demanding a Fourier approximation at one prescribed shift. It is a strong requirement. For instance, residue-class fluctuations can contribute to the left side. I do not have this estimate.[The additional Lean modules](Shifts/) include the finite theorem on exceptional shifts and a [comparison family](Shifts/Parabola.md) showing why a strictly convex limit is insufficient. The local argument with labels in this section is a written reduction.
+
 ## Reproduction
 
 Run **sh replay.sh** to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run **sh replay.sh --prebuilt**. [Replay.txt](Replay.txt) records the original eleven-file check with warnings treated as errors. [JumpReport.txt](JumpReport.txt) gives the separate Lean axiom audit for the added module.

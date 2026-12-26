@@ -1,0 +1,64 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Zero
+'Echo357.dispersion_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.forced_dispersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.point_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.band_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.zero_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.bigModes_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.middle_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.polarized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Truncate
+'Echo357.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Approx
+'Echo357.two_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Predictor
+'Echo357.predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moment
+'Echo357.even_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Upper
+'Echo357.bound_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positive
+'Echo357.positive_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.positive_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Distinct
+'Power357.distinct_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Small
+'Echo357.small_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.norm_neg_freq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factorial
+'Echo357.factorial_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compare
+'Echo357.compare_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Middle
+'Echo357.mid_predict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Band
+'Echo357.power_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Power
+'Echo357.power_predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Uniform
+'Echo357.uniform_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Saving
+'Echo357.power_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Off
+'Echo357.split_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bohr
+'Echo357.bohr_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Windows
+'Echo357.win_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Forced
+'Echo357.forced_exception' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ListShift
+'Echo357.list_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Clique
+'Echo357.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.shift_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Parabola
+'Profile357.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile357.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile357.gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile357.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Profile357.wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+
