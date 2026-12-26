@@ -35,7 +35,8 @@ private theorem remove_one (hp : Favorable (fun _ b => P b)) {x : E} (hx : x ∉
       omega
     rw [hs] at w
     rw [hs,Force]
-    exact ⟨y,hy,reserve rfl (by simp [hx]) hp w⟩
+    have out := reserve (x := x) (S := S.erase y) rfl (by simp [hx]) hp w
+    exact ⟨y,hy,out⟩
 
 private theorem remove_cells (hp : Favorable (fun _ b => P b)) (sub : S ⊆ T)
     (h : Force T.card turn T (fun _ b => P b)) :
@@ -89,7 +90,7 @@ theorem restrict (hn : n ≤ m) {turn : Bool}
     (hb : Force (boardEdges m).card turn (boardEdges m) (fun _ red => ¬ HasRoot z red)) :
     Force (boardEdges n).card turn (boardEdges n) (fun _ red => ¬ HasRoot y red) := by
   let g : Fin n → Fin m := fun i => ⟨i.val,lt_of_lt_of_le i.isLt hn⟩
-  have hg : Function.Injective g := fun i j he => Fin.ext (congrArg Fin.val he)
+  have hg : Function.Injective g := fun i j he => Fin.ext (congrArg (fun a : Fin m => a.val) he)
   let f := (⇑(Equiv.swap (g y) z)) ∘ g
   have hf : Function.Injective f := (Equiv.swap _ _).injective.comp hg
   have hz : f y = z := Equiv.swap_apply_left _ _
