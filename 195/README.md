@@ -12,6 +12,7 @@ Read the construction below first, then [the explicit cutoffs and quantitative e
 | --- | --- |
 | Can every occurrence be made to cross zero two terms against two? | Yes, in a different version below. [Refinements](Refinements.md) also protect an arbitrary finite set in all four positions. |
 | Would deleting very few values fix that version? | [Disjoint progressions](Packing.md) show why deleting a set of density zero cannot suffice, even on any fixed affine sublattice. |
+| Could changing the binary orders alone finish the construction? | [Three consecutive blocks](ThreeBlocks.md) force a surviving progression under the stated coverage assumptions, regardless of how their preferences are chosen. |
 | Can one keep the same binary comparison for all unresolved pairs? | [A sharp obstruction](Binary.md) gives an initial interval of at most nine values under the specified rule. [Lean proof](BinaryObstruction.lean). |
 | What would any full avoiding enumeration have to do? | [Radial inversions](Radial.md) of factor at least $7/2$ occur about every center at all sufficiently large scales. [Lean proof](RadialSeven.lean) and an independent [certificate checker](CheckRadial.py). |
 
