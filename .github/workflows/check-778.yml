@@ -52,8 +52,8 @@ jobs:
         working-directory: '778'
         run: |
           head -n 500 Weak/k9.txt > Weak/sample.txt
-          time lake env lean -s 65536 -j2 Sample.lean
-          time lake env lean -s 65536 -j2 NineNative.lean
+          time lake env lean -s 65536 -j2 "$PWD/Sample.lean"
+          time lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
       - name: Rebuild and check the four strategy tables
         working-directory: '778/K9'
         run: sh replay.sh
