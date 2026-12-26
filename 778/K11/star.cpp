@@ -13,7 +13,7 @@
 #include <tuple>
 using namespace std;
 using U=uint64_t;
-constexpr int N=10,E=45,M=1023;
+constexpr int N=10,E=55,M=1023;
 constexpr U F=(U(1)<<E)-1;
 int I[N][N],v[E],w[E],sm[E];
 U edgeMask[1024],tri[120],five[252];
@@ -27,7 +27,7 @@ void init(){
  }
  int a=0,b=0;
  for(int m=0;m<1024;m++){
-   U t=0;for(int i=0;i<E;i++)if((sm[i]&m)==sm[i])t|=bit(i);
+   U t=0;for(int i=0;i<45;i++)if((sm[i]&m)==sm[i])t|=bit(i);
    edgeMask[m]=t;if(pc(m)==3)tri[a++]=t;if(pc(m)==5)five[b++]=t;
  }
 }
@@ -64,7 +64,7 @@ struct Attack{
      if(!z){won=true;return;}
      if(pc(z)==1)now|=z;
      else if(pc(z)==2){int i=ix(z),j=ix(z&(z-1));nb[i]|=bit(j);nb[j]|=bit(i);}
-     else for(;z;z&=z-1)base[ix(z)]++;
+     else if(pc(z)==3)for(;z;z&=z-1)base[ix(z)]++;
    }
    if(now)stops=pc(now)>1?0:now;
    for(int i=0;i<E;i++)if(pc(nb[i])>=2){
@@ -98,16 +98,15 @@ struct Solver{
    return false;
  }
  Solver(int Y,int S,int limit):budget(limit){
-   int X=M^Y;possible=edgeMask[Y];
-   for(U t:tri)if((t&possible)==t)goals.push_back(t);
-   // Pair free spokes, leaving at most one singleton. Include each
-   // four-set that Alice could still connect to the center.
-   int A=X^S,p=0,q=0;
-   if(pc(A)>=2){p=A&-A;A^=p;p|=A&-A;A=A&(A-1);}
-   if(pc(A)>=2){q=A&-A;A^=q;q|=A&-A;}
-   for(int m=X;m;m=(m-1)&X)if(pc(m)==4&&(!p||(m&p)!=p)&&(!q||(m&q)!=q))
-      extra.push_back(edgeMask[m]);
+   int X=M^Y,V=M^S;
+   for(int m=V;m;m=(m-1)&V)if(pc(m)==3){
+      U t=edgeMask[m]|(U(m&X)<<45);
+      goals.push_back(t);possible|=t;
+   }
+   for(int m=X;m;m=(m-1)&X)if(pc(m)==4)extra.push_back(edgeMask[m]|(U(m&V)<<45));
+   allowed=(bit(45)-1)|(U(V&X)<<45);
  }
+ U allowed;
  // Alice moves next. Check every dangerous edge, with an explicit blue response.
  bool guard(U r,U b,int d){
    if(++calls>budget||++current>guardLimit)return false;
@@ -116,7 +115,7 @@ struct Solver{
    if(h.bad||h.threat)return false;
    if(h.p+h.h<1024)return true;
    if(!d)return false;
-   Moves red;red.opt=F&~(r|b);
+   Moves red;red.opt=allowed&~(r|b);
    for(int i=0;i<E;i++)red.key[i]=h.g[i];
    while(red.opt){
      int i=red.take();
@@ -132,14 +131,14 @@ struct Solver{
  bool bob(U r,U b,int d){
    if(++calls>budget)return false;
    Attack f(r,b,goals);
-   if(d>=4&&pc(b)==1 && !(possible&b) && !canFinish(r,b,4) && d==4)return false;
+   
    if(!d||(!f.now&&(d==1||(d==2&&!f.fork))))return false;
    Safety h(r,b,extra);
    if(h.bad)return false;
    if(f.now&&h.p+h.h<1024)return true;
    if(d>=2&&f.fork&&h.p+3*h.h<1024)return true;
    Moves blue;
-   blue.opt=h.threat?h.threat:(((d<=4&&(!f.now && !f.fork))?possible:F)&~(r|b));
+   blue.opt=h.threat?h.threat:(((d<=4&&(!f.now && !f.fork))?possible:allowed)&~(r|b));
    if(d==1)blue.opt&=f.now;
    if(d==2&&!f.now)blue.opt&=f.fork;
    for(int i=0;i<E;i++){
@@ -157,7 +156,7 @@ struct Solver{
      }
      Attack g(r,c,goals);
      if((d==3&&g.stops)||(d==2&&pc(g.now)<2))continue;
-     if(d==5 && !b && !(possible&x) && !canFinish(r,c,4))continue;
+     
      if(d==4 && g.stops){
        bool winnable=true;
        for(U z=g.stops&possible&~(r|c);z;z&=z-1)
@@ -165,8 +164,8 @@ struct Solver{
        if(!winnable)continue;
      }
      if(++tried>width)break;
-     if(d>4&&!b&&tried>10)break;
-     Moves red;red.opt=F&~(r|c);
+     if(d>4&&!b&&tried>30)break;
+     Moves red;red.opt=allowed&~(r|c);
      for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
      bool ok=true;
      while(red.opt){
@@ -280,29 +279,16 @@ bool solve(State key){
 
 int main(){
  init();
- for(U r: {16671ULL,1049167ULL,268435519ULL}){
-   int S=128,Y=127;
-   for(int k=8;k<=9;k++){
-     auto [rr,W,D]=normal(r,Y|(1<<k),S);
-     map<State,int> children;
-     for(U m=F^rr;m;m&=m-1)children[normal(rr|(m&-m),W,D)]++;
-     for(int l=0;l<N;l++)if(!((W|D)>>l&1))children[normal(rr,W,D|(1<<l))]++;
-     int n=0,pass=0;
-     for(auto &state:children){
-       auto [a,y,z]=state.first;
-       int budget=0,guards=0;bool ok=false;
-       for(int d=4;d<=6;d++){
-         Solver h(y,z,110000);
-         h.guardLimit=(d==4?110000:5000);
-         ok=h.bob(a,0,d);
-         budget+=h.calls;guards+=h.guards;
-         if(ok)break;
-       }
-       if(!ok&&n-pass<5)printf("example %llu (%d nodes %d guards)\n",(unsigned long long)a,budget,guards);
-       n++;pass+=ok;
-     }
-     printf("case %llu add %d passed %d / %d time %.2f\n",(unsigned long long)r,k,pass,n,double(clock())/CLOCKS_PER_SEC);fflush(stdout);
-     if(r<268435456||n==pass)break;
+ vector<State> examples={{16671,127,128},{1049167,127,128},{268435519,127,128},{591,63,64},{287,63,64},{8388639,63,64},{79,31,32},{65551,31,32}};
+ for(auto [r,Y,S]:examples){
+   for(int trial=0;trial<4;trial++){
+     int d=4+trial;
+     Solver h(Y,S,170000);
+     h.guardLimit=trial==0?25000:2500;
+     bool ok=h.bob(r,0,d);
+     printf("case %llu Y%d d%d result %d calls %d guards %d seconds %.2f\n",(unsigned long long)r,Y,d,ok,h.calls,h.guards,double(clock())/CLOCKS_PER_SEC);
+     fflush(stdout);
+     if(ok)break;
    }
  }
 }
