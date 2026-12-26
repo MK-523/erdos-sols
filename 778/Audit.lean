@@ -1,3 +1,5 @@
+import Erdos778.Board
+import Erdos778.Fork
 import Erdos778.Replay
 import Erdos778.Mirror
 import Erdos778.Potential
@@ -21,3 +23,12 @@ open Erdos778
 #print axioms check_table
 #print axioms nine_pairs_leaf
 #print axioms Replay.replay_sound
+
+#print axioms Bits.decode_claim
+#print axioms Bits.hasFour_sound
+#print axioms Bits.red_all
+#print axioms Bits.blue_one
+#print axioms red_reply_leaf
+#print axioms blue_four_leaf
+#print axioms immediate_leaf
+#print axioms fork_leaf

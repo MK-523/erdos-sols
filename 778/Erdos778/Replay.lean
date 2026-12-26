@@ -85,10 +85,20 @@ def hit (r b : Edges n) (f : Cell n → Cell n) (T : Edges n) : Bool :=
 vertices on, Ramsey's theorem permits a floor of three in the comparison. -/
 def blueSet (n m : ℕ) : Finset (Fin n) := univ.filter fun i => m.testBit i.val
 
+/-- Share the 126 four-sets across all nine-vertex leaves. -/
+def fourList (n : ℕ) : List (Edges n) :=
+  if h : n = 9 then h.symm ▸ cliqueTargets 9 4 else cliqueTargets n 4
+
+theorem fourList_eq (n : ℕ) : fourList n = cliqueTargets n 4 := by
+  by_cases h : n = 9
+  · subst n
+    simp [fourList]
+  · simp [fourList,h]
+
 def leafOK (a : Row n) : Bool :=
   decide (a.red ∪ a.blue ⊆ boardEdges n ∧ Disjoint a.red a.blue) &&
     if 9 ≤ n then
-      (cliqueTargets n 4).all (hit a.red a.blue (partner (mates a.data)))
+      (fourList n).all (hit a.red a.blue (partner (mates a.data)))
     else
       let U := blueSet n (a.data.headD 0)
       decide (cliqueEdges U ⊆ a.blue) &&
@@ -160,7 +170,7 @@ theorem blue_lower {b : Edges n} {U : Finset (Fin n)} (h : cliqueEdges U ⊆ b) 
 theorem leaf_rule : LeafRule n := by
   intro a h
   by_cases hn : 9 ≤ n
-  · simp only [leafOK,if_pos hn,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,hit] at h
+  · simp only [leafOK,if_pos hn,fourList_eq,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true,hit] at h
     refine pairs_leaf (k := 3) h.1.1 h.1.2 (cliqueTargets_cover n 4)
       (.inr ?_) (partner (mates a.data)) h.2
     intro R B hu _
