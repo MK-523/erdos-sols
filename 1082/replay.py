@@ -94,16 +94,16 @@ def local(row):
                 stack.append((child,d+1))
     return tot
 
-def replay(name,C,N,d):
+def replay(name,C,N,d,start=101):
     rows=Path(__file__).with_name(name).read_text().splitlines()
-    cover={n:[] for n in range(101,N+1)}
+    cover={n:[] for n in range(start,N+1)}
     count=0
     for line in rows:
         record=ast.literal_eval(line)
         assert len(record)==15 and all(type(i) is int for i in record)
         l,r,*raw=record
         A,t0,T,Z,h,a,b,c,e,f,G,k,eta=(F(v,S) for v in raw)
-        assert A>=0 and 101<=l<=r<=N and 0<t0<T
+        assert A>=0 and start<=l<=r<=N and 0<t0<T
         assert d*(Z-1)**2>=(r-d)*T
         count+=local(raw[1:])
         for n in range(l,r+1):
@@ -132,3 +132,4 @@ if __name__=="__main__":
         raise RuntimeError("Run without -O")
     replay("rows.txt",F(349,1000),246,5)
     replay("rows35.txt",F(7,20),1000,6)
+    replay("rows3501.txt",F(3501,10000),1481,6,517)
