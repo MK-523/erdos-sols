@@ -196,7 +196,7 @@ theorem sample (H : Nat → Nat) (k : Nat) (a h : Int)
   have ld : k < level H (a+3*h).natAbs := by
     apply Nat.lt_of_not_ge
     intro e
-    have := grows H (Nat.succ_le_succ e)
+    have := grows H (i:=level H (a+3*h).natAbs+1) (j:=k+1) (by omega)
     have := bounds H (a+3*h).natAbs
     omega
   exact ⟨forcedOrder (by omega),adjacent H _ _ k lb lc (by omega) (by omega),
@@ -221,4 +221,34 @@ theorem survivors (H : Nat → Nat) (a : Int) (M : Nat) :
   · exact sample H k a (-h) big.1 big.2.1 (by unfold h; omega) odd (by unfold h; omega)
 
 #print axioms survivors
+
+def Diverges (g : Nat → Nat) : Prop :=
+  ∀ k, ∃ L, ∀ N, L ≤ N → k ≤ g N
+
+def InBox (f : Nat → Int) (N : Nat) (a b : Int) : Prop :=
+  ∃ i j k l, i < j ∧ j < k ∧ k < l ∧ f i = a ∧ f j = b ∧
+    Merge.AP a b (f k) (f l) ∧ a.natAbs ≤ N ∧ b.natAbs ≤ N ∧
+      (f k).natAbs ≤ N ∧ (f l).natAbs ≤ N
+
+theorem smallStarts (H g : Nat → Nat) (grow : Diverges g) :
+    ∃ f : Nat → Int, Function.Injective f ∧ (∀ x, ∃ i, f i = x) ∧ FiveFree f ∧
+      ∀ N a b, InBox f N a b → a.natAbs < g N ∧ H a.natAbs + 2*a.natAbs < (b-a).natAbs := by
+  let L := fun k => Classical.choose (grow (k+1))
+  obtain ⟨f,inj,onto,five,h⟩ := arbitrary (fun k => H k + L k)
+  refine ⟨f,inj,onto,five,?_⟩
+  rintro N a b ⟨i,j,k,l,u,v,w,rfl,rfl,p,A,B,C,D⟩
+  have r := h i j k l u v w p
+  have bnd : L (f i).natAbs ≤ N := by omega
+  exact ⟨Classical.choose_spec (grow ((f i).natAbs+1)) N bnd, by omega⟩
+
+#print axioms smallStarts
 end Erdos195.Shell
+#check List.Nodup.subperm
+#check List.Subperm.length_le
+#check List.Nodup.map_on
+#check List.length_product
+#check List.mem_product
+#check List.Nodup.map
+#check List.Nodup.subperm_of_subset
+#check List.subperm_of_subset
+
