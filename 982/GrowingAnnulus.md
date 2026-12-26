@@ -93,13 +93,13 @@ $$
 
 The inverse has the corresponding negative displacement. These statements apply also to varying choices of the pair.
 
-**No concentration.** An arc of length tending to zero contains $o(n)$ bad vertices. Otherwise along a subsequence there are such arcs with at least $\eta n$ bad vertices for some fixed $\eta>0$. Take the first and last in such an arc as $p,q$ and let their positive angular difference be $r=o(1)$. Then $r\ge(\eta n-1)\tau$. Restrict $T_{p,q}$ to the set where (2) holds. For every fixed integer $k$, at least $\eta n-o(n)$ of the bad vertices in the arc from $p$ to $q$ can take $k$ successive steps, by injectivity. Their images at steps $0,\ldots,k$ occupy disjoint arcs of length $r+o(\tau)$, displaced by multiples of $2r$. Indeed the accumulated error is $o(\tau)$ and the total displacement tends to zero. Taking $k>2/\eta$ contradicts the number of vertices.
+**No concentration.** An arc of length tending to zero contains $o(n)$ bad vertices. Otherwise along a subsequence there are such arcs with at least $\eta n$ bad vertices for some fixed $\eta>0$. Take the first and last bad vertices in such an arc as $p,q$ and let their positive angular difference be $r=o(1)$. Then $r\ge(\eta n-1)\tau$. Restrict $T_{p,q}$ to the set where (2) holds. For every fixed integer $k$, at least $\eta n-o(n)$ of the bad vertices in the arc from $p$ to $q$ can take $k$ successive steps, by injectivity. Their images at steps $0,\ldots,k$ occupy disjoint arcs of length $r+o(\tau)$, displaced by multiples of $2r$. Indeed the accumulated error is $o(\tau)$ and the total displacement tends to zero. Taking $k>2/\eta$ contradicts the number of vertices.
 
 **Choosing pairs.** Apply (2) at a pair realizing $\tau$ in the positive direction. Consider the bad vertices where (2) holds and the image is bad. There are at least $|B|-g-o(n)$ such starts, since at most $g$ have good images by injectivity. At these starts the displacement is $2\tau+o(\sigma)$. Indexing only $B$, the next gap is therefore $\tau+o(\sigma)$ or $2\tau+o(\sigma)$. In the first case there are two gaps to the image, both $\tau+o(\sigma)$ since neither can be shorter than $\tau$.
 
 Pass to a subsequence on which the first type among these starts has either positive limiting frequency or frequency tending to zero. Put $D=1$ in the first case and $D=2$ in the second. A positive fraction of adjacent pairs in $B$ have gap $D\tau+o(\sigma)$, with the error uniform. Among them a positive fraction have $s_p,s_q=O(S/n)$, since each bad vertex occurs in at most two such pairs. This follows by discarding endpoints above a sufficiently large fixed multiple of the mean, and is automatic if $S=0$.
 
-Choose five such pairs $(p_r,q_r)$ with $\theta_{p_r}$ tending to five distinct directions **modulo $\pi$**. Indeed for any fixed positive fraction there is a sufficiently small fixed radius for which every arc of that radius contains less than a tenth of that fraction of the vertices, by no concentration. Choose greedily, avoiding both previous directions and their antipodes, and take a subsequence. Write $\Delta_r=\theta_{q_r}-\theta_{p_r}$ using the positive gap.
+Choose five such pairs $(p_r,q_r)$ with $\theta_{p_r}$ tending to five distinct directions **modulo $\pi$**. Indeed for any fixed positive fraction there is a sufficiently small fixed radius for which every arc of that radius contains less than a tenth of that fraction of $n$ in bad vertices, by no concentration. Choose greedily, avoiding both previous directions and their antipodes, and take a subsequence. Write $\Delta_r=\theta_{q_r}-\theta_{p_r}$ using the positive gap.
 
 ## 3. Control of the radii except at $O(M)$ vertices
 
@@ -162,7 +162,7 @@ Indeed $y$ lies between $x$ and $x^+$, possibly equal to $x^+$. Rotate $x$ to an
 
 $$
  m=\frac{r_{x^+}\cos\delta-r_x}{r_{x^+}\sin\delta}=-\delta/2+o(\tau).
-$
+$$
 
 By convexity $r_y\cos h\ge r_x+m r_y\sin h$, using the orientation of the triple $x,y,x^+$, with equality if the last two coincide. Thus $r_x-r_y\le |m| r_y h\le 2.1\tau h$ for sufficiently large $n$, since $D\le2$. Reverse the order and use $y^-,x,y$ to bound $r_y-r_x$. The factor $h$ in (6) allows for consecutive vertices much closer than the minimum separation among bad pins.
 
@@ -210,9 +210,9 @@ Every limiting gap equals 1 or 2. A gap 1 followed by 2 is impossible, since the
 
 Rotating the antipodal direction to the positive horizontal axis, apply the affine change of coordinates
 
-$
+$$
  X=z^{(2)}/\tau,\qquad Y=2(1-z^{(1)})/\tau^2-c_0 .
-$
+$$
 
 It has positive determinant. Taylor expansion gives limiting points $(x_j,x_j^2+b_j)$, since $L^2\tau^2=o(1)$. Consecutive triples have nonnegative orientation, so $b_j-b_{j-1}\le e^2$ at each interior index, using $b_{j-1}=b_{j+1}$. Since the block has at least four positions, both parities occur in the interior. The two alternating values thus differ by at most $e^2$ in absolute value.
 
