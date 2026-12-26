@@ -6,6 +6,16 @@ Write $D(p)$ for the number of distinct positive distances from $p$ to a finite 
 
 **Status.** Partial results. The proof below treats a class of configurations at every size. It leaves the general case open. No claim of priority or formal verification is intended.
 
+## Research notes
+
+| Hypothesis | Result | Verification |
+| --- | --- | --- |
+| Arbitrary strictly convex polygon | [Proposed lower bound](Uniform4154.md) of $\lceil 0.4154n-1/2\rceil$ | Written reduction with [exact arithmetic checks](check4154.py) |
+| Squared radial width at most $6s^2/5$ for minimum separation $s$, $n\ge22$ | [At least half the points meet the target](Annulus.md), with a stronger count in odd order | Written proof |
+| Coordinates in a real number field of odd degree, or the more general valuation condition | [Sum of the pinned counts at least $n^2/2$](Dyadic.md), for sets with no three collinear | Written proof |
+
+The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. The stronger coefficient proposed here requires independent review. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
+
 ## A two-coordinate criterion
 
 Suppose that in some orthonormal frame the points of $P$ satisfy both inequalities whenever $|x_1|\le |x_2|$.
