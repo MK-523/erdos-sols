@@ -122,14 +122,14 @@ theorem row_sound {t : Rows 11} (ok : ∀ a ∈ t.toList, testRow t a = true)
       rw [permute,card_image_of_injective _ (Sym2.map.injective m.p.injective),←he]
       exact lt_of_le_of_lt (card_erase_le ..) (card_erase_lt_of_mem hx)
     exact ih _ sm _ (child_mem t m hi) _ (Subset.trans hs
-      (image_mono (erase_subset_erase _ hcover))) rfl
+      (image_mono (Sym2.map (⇑m.p)) (erase_subset_erase m.y hcover))) rfl
 
 theorem sound {t : Rows 11} (h : accept t = true) :
     Force (boardEdges 11).card true (boardEdges 11) (fun a _ => Hits a) := by
   simp only [accept,Bool.and_eq_true,List.any_eq_true,decide_eq_true_eq,List.all_eq_true] at h
   obtain ⟨⟨a,ha,hr,hs⟩,ok⟩ := h
   have hf : first ∈ boardEdges 11 := by
-    rw [boardEdges,SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeSet,SimpleGraph.top_adj]
+    rw [first,boardEdges,SimpleGraph.mem_edgeFinset,SimpleGraph.mem_edgeSet,SimpleGraph.top_adj]
     decide
   have g := row_sound ok a ha _ hs
   rw [hr] at g
@@ -139,6 +139,9 @@ theorem sound {t : Rows 11} (h : accept t = true) :
     omega
   rw [hc,Force]
   refine ⟨first,hf,?_⟩
-  simpa only [Win,singleton_union,takeL] using g
+  unfold Win at g
+  simp only [singleton_union] at g
+  change Force _ false _ (fun a _ => Hits (insert first a))
+  exact g
 
 end Erdos778.RootBlock
