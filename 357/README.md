@@ -15,6 +15,12 @@ $$
 
 The finite scan input to the length bound and the counting estimates are outside the Lean kernel. No claim of priority is made.
 
+## Ordered collisions in arbitrary increasing lists
+
+[Collisions/](Collisions/) studies the stronger goal $T=\sum_{v>0}r(v)(r(v)-1)>(m+1)/2$ for every fixed positive density, where $r(v)$ counts nonempty blocks of sum $v$. The [Lean proof](Collisions/Threshold.lean) gives this for all sufficiently large lists at any fixed density greater than $176/315$. A [weighted argument](Collisions/Weighted.md#6-a-stronger-rational-bound-from-thirteen-bands) lowers the sufficient density to $46976/84375$. Only the final arithmetic of that improvement is checked in Lean.
+
+At arbitrary positive density, the half bound is [equivalent in Lean](Collisions/Reduction.lean) to $T/(m+1)\to\infty$ uniformly. A [second equivalence](Collisions/Diagonal.lean) reduces both to finding **one** function $g(m)\to\infty$ such that $g(m)T/(m+1)\to\infty$ uniformly for lists with terms at most $m g(m)$. This estimate is still missing. The [growth implication](Collisions/GrowthBridge.lean) and [replay log](Collisions/Replay.txt) give the precise formal scope.
+
 ## 1. A single fourth moment
 
 Take $1\le a_1<\cdots<a_m\le n$, let $S_0=0$ and let $S_j$ be the first $j$ terms' sum. Put
