@@ -42,6 +42,8 @@ In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.
 ## Cases of the half bound and other restrictions
 
 * [Cuts](Cut.md) and [mixed lengths](CutRobustness.md) give restrictions on any least counterexample. [A valuation argument](Ramification.md) treats certain coordinate fields, including odd-degree real number fields, and classifies equality for the stated pinned average.
+* [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero.
+* [Residue classes](Residues.md) shows that a characteristic-two norm reduction of a least counterexample has either three or four equidistant labels, or at least five labels with each class smaller than $n/3$. It also treats the next scale of splitting for three equal classes over the four-element field.
 * [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
 * [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
 
