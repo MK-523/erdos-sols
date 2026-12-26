@@ -33,6 +33,12 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 * `reply_test` is a necessary condition for a successful opening. After **any** chosen first reply there must be a partition with that reply on the responder's side, the correct move counts and the original second-player guarantee holding in both orientations of the partition.
 * `no_margin_two` rules out a forced lead of at least two whenever each player scores by the same increasing integer function and one cell can raise the score by at most one. Give a copy of the opening cell to each side in the two guarantees. At the resulting partition each side would have to outscore the other even before adding the copy.
 
+## Restricted strategies and potential
+
+[Mirror.lean](Erdos778/Mirror.lean) rules out a family of fixed reflections. Suppose a vertex involution has $m$ transposed pairs and $k<m$ fixed vertices. In the numbering used in the file, Alice first takes the prescribed red member of each two-edge orbit, which forces Bob to take its mate under the reflection rule. She then plays the still-free edge joining vertices $0$ and $m$. The constructed red clique has size $m+1$. The blue graph admits an $m$-coloring even if all remaining edges go to Bob. The static coloring, orbit and size assertions are Lean theorems. The move ordering in this paragraph explains the game consequence.
+
+[Potential.lean](Erdos778/Potential.lean) proves a blocking strategy for a list of targets. Give each still-available target requiring $d$ more cells weight $2^{-d}$. When the total is less than one, the player to move can prevent the opponent from completing any target by always taking a cell of maximum incident weight. The file uses exact natural-number weights scaled by a power of two.
+
 ## Checking the Lean code
 
 Run the following from this directory with Elan installed. The toolchain and Mathlib revision are pinned.
