@@ -13,6 +13,7 @@ trap 'exit 1' HUP INT TERM
 cp ../lean/*.lean lean/*.lean "$tmp"
 cd "$tmp"
 export LEAN_PATH=.
+export LEAN_NUM_THREADS=2
 if grep -nwE '(sorry|sorryAx|admit|axiom|native_decide|unsafe|implemented_by|extern)' ./*.lean; then exit 1; fi
 for m in $(cat "$src/../modules" "$src/modules"); do
     echo "Checking $m"

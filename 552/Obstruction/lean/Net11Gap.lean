@@ -36,7 +36,7 @@ theorem many_zero (s : Simple N G) (u : UniqueCommon N G)
   exact List.mem_filter.mpr ⟨mem_fewWalks.mpr ⟨ib,Nat.le_of_eq (removed_no_walk u sh sub xb ib hi)⟩,
     decide_eq_true (fun e => sp.loopless x xb (e ▸ hi))⟩
 
-private theorem missing_le (sh : Simple N H) (reg : ∀ x, x<N → (H x).length=d)
+theorem missing_le (sh : Simple N H) (reg : ∀ x, x<N → (H x).length=d)
     (dp : 0<d) (xb : x<N) (ib : i<N) :
     d ≤ hits H (D N H x) i + walks3 H x i := by
   have sd := simple_D N H
@@ -91,7 +91,7 @@ private theorem second (sh : Simple N H) (u : UniqueCommon N H)
   rw [Nat.mul_add, Nat.mul_sub, Nat.mul_one] at est
   omega
 
-private theorem union_bound (sh : Simple N H) (u : UniqueCommon N H)
+theorem union_bound (sh : Simple N H) (u : UniqueCommon N H)
     (reg : ∀ x, x<N → (H x).length=d) (dp : 0<d)
     (nd : A.Nodup) (bd : Valid N A) (ny : Y.Nodup) (by' : Valid N Y) :
     2*S A (hits H Y)+A.length ≤ 2*Y.length+A.length*A.length := by
@@ -112,7 +112,7 @@ private theorem union_bound (sh : Simple N H) (u : UniqueCommon N H)
   have b : S (V N) f + A.length ≤ A.length*A.length := second sh u reg dp nd bd
   omega
 
-private theorem cap_arith {y : Nat} (dk : d=k-c) (hdk : c<k)
+theorem cap_arith {y : Nat} (dk : d=k-c) (hdk : c<k)
     (yd : y+1+d*d=k^2+d)
     (h : 2*((2*c+2)*d)+(2*c+2) ≤ 2*y + (2*c+2)*(2*c+2) + 2*((2*c+2)*t)) :
     k ≤ 3*c^2+4*c+(2*c+2)*t := by
@@ -127,7 +127,7 @@ private theorem cap_arith {y : Nat} (dk : d=k-c) (hdk : c<k)
   omega
 
 /-- At most 2c+1 vertices, including the starting vertex if applicable,
-have t or fewer three-edge walks from x. All other pairs admit many paths. -/
+have t or fewer three-edge walks from x. All other pairs have many paths. -/
 theorem few_walks_cap (sh : Simple (k^2) H) (u : UniqueCommon (k^2) H)
     (reg : ∀ x, x<k^2 → (H x).length=k-c)
     (xb : x<k^2) (large : 3*c^2+4*c+(2*c+2)*t < k) :
