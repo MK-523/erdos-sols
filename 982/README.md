@@ -11,17 +11,20 @@ Write $D(p)$ for the number of distinct positive distances from $p$ to a finite 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
 | Arbitrary strictly convex polygon | [Base argument](Uniform4155.md) and [additive improvement](Additive.md) to $\lceil 0.4155n-1/3\rceil$ | [Exact checker](checkAdditive.py), partial Lean proofs below |
+| $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge C L$ for an absolute $C$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and a count of singleton classes | Written proof |
 | Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
 | Squared radial width at most $6s^2/5$ for minimum separation $s$, $n\ge22$ | [At least half the points meet the target](Annulus.md), with a stronger count in odd order | Written proof |
 | Coordinates in a real number field of odd degree, or the more general valuation condition | [Sum of the pinned counts at least $n^2/2$](Dyadic.md), for sets with no three collinear | Written proof |
 
 The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. The stronger coefficient proposed here requires independent review. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
 
+Here $a,b$ are the minimum and maximum radii about any common center, $s$ is the minimum separation and a sharp pin reaches $\lfloor n/2\rfloor$. The [fixed-factor proof](FixedAnnulus.md) and the [independent rotation argument](AnyAnnulus.md) address fixed $L$ for sufficiently large $n$. The [growing-factor proof](GrowingAnnulus.md) also covers $L=o(n)$.
+
 ## Necessary conditions for a counterexample
 
-* [Two nearby pins](TwoPins.md) and [the four-step test](FourSteps.md) give local criteria using the order of distances. In a hypothetical 22-gon at least eight directed lists must have a weak decrease among their first nine entries. [An example](Bisectors.md#why-the-existence-of-decreases-alone-is-insufficient) explains why a decrease alone says little.
+* [Two nearby pins](TwoPins.md) and [the four-step test](FourSteps.md) give local criteria using the order of distances. The [weighted count](WeightedPins.md) strengthens the [six-pin criterion](SixPins.md). In a hypothetical 22-gon at least 14 directed lists must have a weak decrease among their first nine entries, at least six within eight, and those counts must sum to at least 22. [An example](Bisectors.md#why-the-existence-of-decreases-alone-is-insufficient) explains why a decrease alone says little.
 * [Farthest targets](Farthest.md) gives a count of vertices that never occur as farthest targets. The note also constructs an abstract metric satisfying the strict crossing inequalities with only nine different distances at its best pin for order 22. This example cannot be a convex planar polygon.
-* [Eight consecutive positions](Windows.md) uses [a 4,760-pattern certificate](checkWindows.py) to force dispersed repeated distances. Its [annulus application](WiderAnnulus.md) reaches the sharp target for squared radial width at most $2s^2$ when $n\ge22$, $3s^2$ when $n\ge50$, and $3.4s^2$ when $n\ge120$.
+* [Eight consecutive positions](Windows.md) uses [a 4,760-pattern certificate](checkWindows.py) to force dispersed repeated distances. Its [annulus application](WiderAnnulus.md) reaches the sharp target for squared radial width at most $2s^2$ when $n\ge22$, $3s^2$ when $n\ge50$, and $3.4s^2$ when $n\ge120$. A [convexity argument](AsymptoticAnnulus.md) and a [nine-position criterion](Nine.md) address longer windows.
 
 ## Verification
 
@@ -29,12 +32,14 @@ Run the following commands in this directory with Python 3.9 or newer and Lean 4
 
 ```sh
 python3 -B checkAdditive.py
-python3 -B checkWindows.py
+python3 -B checkSixPins.py
+python3 -B checkWeightedPins.py
+python3 -B checkNine.py
 lake update
 lake build
 ```
 
-The [nine-module replay](https://github.com/MK-523/erdos-sols/actions/runs/51898348155) passed. The geometric input to the general bound is still a written argument. The following list identifies what Lean proves.
+The [nine-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51901602695) passed. The geometric input to the general bound is still a written argument. The following list identifies what Lean proves.
 
 * [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
 * [Coupled.lean](Coupled.lean) and [Finite.lean](Finite.lean) derive the coupled estimate from row and chord counts, check the finite corrections, and prove the support cutoff.
