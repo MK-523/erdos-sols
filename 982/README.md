@@ -4,20 +4,22 @@
 
 Write $D(p)$ for the number of distinct positive distances from $p$ to a finite planar set $P$ of size $n$. Must some vertex of every strictly convex $n$-gon satisfy $D(p)\ge\lfloor n/2\rfloor$?
 
-**Status.** Partial results. The strongest proposed general bound here is $\lceil 8311n/20000-1/4\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
+**Status.** Partial results. The strongest proposed general bound here is $\lceil 20779n/50000-1/4\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
 
 ## Research notes
 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
-| Arbitrary strictly convex polygon | [Two-cut bound](Dual.md) of $\lceil 0.41555n-1/4\rceil$ | [Exact checker](checkDual.py), partial Lean proofs below |
-| $2m$ vertices with enclosing contacts forming an acute triangle and separating arcs of $m-1,m-1,2$ edges, $m\ge4$ | [At least one sharp pin](Saturated.md), including arcs of $10,10,2$ at order 22 | Written proof |
+| Arbitrary strictly convex polygon | [Weighted bound](Eight.md) of $\lceil 0.41558n-1/4\rceil$ | [Exact checker](checkEight.py), partial Lean proofs below |
+| $2m$ vertices with enclosing contacts forming an acute triangle and separating arcs of $m-1,m-1,2$ edges, $m\ge4$ | [At least one sharp pin](Saturated.md), including arcs of $10,10,2$ at order 22, plus a restriction on $10,9,3$ | Written proof |
 | $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge 10^{100} L$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and [explicit estimates](EffectiveAnnulus.md) | Written proof |
 | Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
 | Squared radial width at most $6s^2/5$ for minimum separation $s$, $n\ge22$ | [At least half the points meet the target](Annulus.md), with a stronger count in odd order | Written proof |
 | Coordinates in a real number field of odd degree, or the more general valuation condition | [Sum of the pinned counts at least $n^2/2$](Dyadic.md), for sets with no three collinear | Written proof |
 
-The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. For example, at $n=32$ the proposed estimate gives 14 compared with 13 from $\lceil0.41525n-1/2\rceil$. At $n=22$ both estimates give 9, whereas the target is 11. The proof builds on [Yüksel’s bisector argument](https://github.com/dorukyksl/erdos-982-general-bound/blob/main/PROOF.md). Read [the base estimate](Uniform4155.md), [the endpoint contribution](Additive.md), [the quarter offset](Quarter.md) and [the two-cut argument](Dual.md) in order. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
+The [reconstruction theorem](Reconstruction.md) extends the field criterion for one sharp pin to ratios of repeated lengths alone. In a counterexample the coordinates up to similarity can be recovered using at most $3n-6$ edges whose lengths repeat at an endpoint. [Further criteria](Val.md) use the rotations of tied pairs, the squared-distance form, and angles at a contact of the enclosing circle.
+
+The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. For example, at $n=32$ the proposed estimate gives 14 compared with 13 from $\lceil0.41525n-1/2\rceil$. At $n=22$ both estimates give 9, whereas the target is 11. The proof builds on [Yüksel’s bisector argument](https://github.com/dorukyksl/erdos-982-general-bound/blob/main/PROOF.md). Read [the base estimate](Uniform4155.md), [the endpoint contribution](Additive.md), [the quarter offset](Quarter.md), [the two-cut argument](Dual.md) and [the weighted estimate](Eight.md) in order. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
 
 Here $a,b$ are the minimum and maximum radii about any common center, $s$ is the minimum separation and a sharp pin reaches $\lfloor n/2\rfloor$. The [fixed-factor proof](FixedAnnulus.md) and the [independent rotation argument](AnyAnnulus.md) address fixed $L$ for sufficiently large $n$. The [growing-factor proof](GrowingAnnulus.md) also covers $L=o(n)$.
 
@@ -36,6 +38,7 @@ python3 -B checkAdditive.py
 python3 -B checkQuarter.py
 python3 -B checkSharp.py
 python3 -B checkDual.py
+python3 -B checkEight.py
 python3 -B checkSixPins.py
 python3 -B checkWeightedPins.py
 python3 -B checkNine.py
@@ -43,7 +46,7 @@ lake update
 lake build
 ```
 
-The [ten-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51906083948) passed. The geometric input to the general bound is still a written argument. The 967 rectangles and 64 quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
+The [ten-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51906686103) passed. The geometric input to the general bound is still a written argument. The 559 rectangles and 64 quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
 
 * [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
 * [Arm.lean](Arm.lean) proves the discrete gain from vertices and open edges in the quarter-offset proof, starting from the integer row counts.
