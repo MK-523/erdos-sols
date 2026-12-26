@@ -85,4 +85,7 @@ ordered entries, including diagonal entries. At $q>k+c$ in this range, the total
 
 ## Replay
 
+The [clean build record](replay.log) ends with a successful fresh kernel replay. From this directory `shasum -a 256 -c SHA256SUMS` checks each input, both module lists, the verification script and the recorded log. The written notes and JavaScript experiments are independent of the Lean build.
+
 From this directory, with the full Lean 4.33.1 toolchain installed, run `sh verify.sh`. It compiles the parent project and the extra modules in a temporary directory, checks both lists of audited declarations and runs `leanchecker --fresh -v Beyond552`. No prebuilt project objects or Mathlib are needed.
+
