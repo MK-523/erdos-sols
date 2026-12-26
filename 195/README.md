@@ -17,7 +17,7 @@ Read the construction below first, then [the explicit cutoffs and quantitative e
 
 ## Checking the results
 
-Run the following commands in this directory with Lean 4.33.1, Python 3.10 or later and Node.js. The Lean files use only the standard library. [Activation.lean](Activation.lean) verifies the localization argument under the stated block hypotheses. The existence of the infinite construction and the asymptotic counting argument are proved in writing. The executable checks test finite restrictions.
+Run the following commands in this directory with Lean 4.33.1, Python 3.10 or later and Node.js. The Lean files use only the standard library. [Activation.lean](Activation.lean) verifies the localization argument under the stated block hypotheses. [Directed.lean](Directed.lean) checks the corresponding direction and five-term deductions under the aligned block hypotheses. The existence of the infinite construction and the asymptotic counting argument are proved in writing. The executable checks test finite restrictions.
 
 ```sh
 for file in *.lean; do lean "$file" || exit 1; done
