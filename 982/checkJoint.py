@@ -1,4 +1,6 @@
-"""Exact arithmetic checks for the proposed 1039n/2500 - 1/4 improvement.
+"""Exact arithmetic checks for the proposed 1039n/2500 - 1/4 bound.
+
+All orders are checked directly. No earlier checker is imported.
 
 Python 3.9+ standard library. Run without -O.
 """
@@ -61,7 +63,7 @@ def quad_box(w, W, l, t, u, Z, V):
                 return constant-br**2/(4*rm)
             return constant-min(0, br)**2/(4*rp)
 
-        # The middle expression after eliminating t and r is a
+        # The middle expression after eliminating s and r is a
         # quadratic in y. Check its leading coefficient independently.
         mid = bound(u, True)
         step = bound(u+1, True)
@@ -180,6 +182,7 @@ x = F(X, N)
 g = F(1, 2) - c
 lo = F(229, 1000)
 hi = F(243014, 1000000)
+RANGES = [(F(1,20), F(".032")), (F(1,56), F(".011")), (F(1,101), -F(".000282"))]
 
 
 def exact_pol(t):
@@ -198,19 +201,22 @@ def check_inputs():
     a0 = c - x / 2
     delta = eta = F(1, 4)
     top = F(".857")
-    nu = F(1, 234)
+    nu = F(1, 20)
     m = F(M, N)
-    for n in range(3, 234):
-        assert (C * n + 749999) // N == (415580 * n + 749999) // N
+    assert 3*c-eta <= 1
+    for n in range(4,20):
+        assert (2*n+4)//5 >= c*n-eta
     assert 2 * c + 2 * delta * nu <= top
     for H in [x, top]:
         assert pol(H) > 0 and pol(H) + nu * ((c - H / 2) / 2 - 3 * nu / 16) > 0
     assert 6 - 10 * (c + delta * nu) - x > F("1.30")
-    for n in range(234, 1400):
+    for n in range(20, 1400):
         gap = F(((1039 * n - 625 - 1) % 2500) + 1, 2500)
-        allowance = F(".000282") if n == 234 else F(0)
-        assert F("1.30") * min(gap, F(".05"))+allowance >= F(3,16*n)
-    assert pol(x) > F(".000282")*nu - nu*nu/16
+        extra = F(".032") if n <= 55 else F(".011") if n <= 100 else F(0)
+        if n == 234:
+            extra = -F(".000282")
+        assert F("1.30") * min(gap, F(".05")) - F(3,16*n) >= extra
+    assert pol(x) > F(".000282")/234 - F(1,16*234**2)
     assert F(1, 10**7) > F(3, 16 * 1400**2)
     assert 1 - x > c + delta * nu
     coeff = lambda s, d: (
@@ -239,7 +245,7 @@ def check_inputs():
     assert F(".75") * (1 - 2 * c) ** 2 + pol(H0) > 0
     assert (1 - 2 * c) / 4 > F(5, 16) * nu
     assert pol(H0) > -F("1.25") * F(".12") ** 2
-    for eps, extra in [(F(1, 234), -F('.000282'))]:
+    for eps, extra in RANGES:
         G = a0 / 2 + extra
         assert 2 * G + m - hi / 2 > a0 + F(".375") * q + F("1.0625") * eps
         loss = (1 - x - lo + F(".03")) / 2 - x / 4 - (H0 - eps / 2) / 8 + 3 * eps / 16
@@ -367,7 +373,7 @@ def simple():
     p = F(".034")
     q = F(".013")
     # The function is concave in H, then concave in nu at either endpoint.
-    for top, extra in [(F(1, 234), -F('.000282'))]:
+    for top, extra in RANGES:
         for nu in [F(0), top]:
             for H in [F(".353"), x - nu / 2]:
                 R = 1 - hi - 7 * H / 4
