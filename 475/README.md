@@ -2,7 +2,7 @@
 
 [Graham's rearrangement conjecture](https://www.erdosproblems.com/475) asks whether every subset of the nonzero residues modulo a prime admits an ordering with distinct nonempty partial sums. The results here leave the conjecture for arbitrary primes unresolved.
 
-The auxiliary integer question asks for an order of distinct nonzero steps in $[-m-s,m]$ of total $s>0$, with **all** partial sums including the initial zero distinct and lying in $[-m,m+s]$. A repeated height is equivalent to a consecutive block of sum zero.
+The auxiliary integer question asks for an order of distinct nonzero steps in $[-m-s,m]$ of total $s>0$, with **all** partial sums including the initial zero distinct and lying in $[-m,m+s]$. A repeated height is equivalent to a consecutive block of sum zero. [The reduction](Overlap/Reduction.md) shows why an unrestricted integer proof would suffice. Its [finite check](Overlap/lifts.js) separates structural coverage from a direct search for witnesses.
 
 Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-sum subset, and $t$ for the number of distinct nonempty zero-sum subset sizes. The different bounds below are alternatives. None covers all inputs.
 
