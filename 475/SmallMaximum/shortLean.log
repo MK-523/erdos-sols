@@ -2,3 +2,6 @@
 'Short475.secondTurn' depends on axioms: [propext, Quot.sound]
 'Short475.center' depends on axioms: [propext, Quot.sound]
 'Short475.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Short475.restrictedCenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Short475.disjointRanges' depends on axioms: [propext, Quot.sound]
+'Short475.separated' depends on axioms: [propext, Classical.choice, Quot.sound]

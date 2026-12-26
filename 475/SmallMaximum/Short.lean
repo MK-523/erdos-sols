@@ -31,10 +31,28 @@ theorem crossing (W a b x p w : Int) (_ha : 0 < a) (_hw : a ≤ w)
     p-w+x ≠ p-w+x-b ∧ p-w+x ≠ p-b+x ∧ p-w+x-b ≠ p-b+x ∧
     p-w+x-b+w = p-b+x := by omega
 
+theorem restrictedCenter (q bad runs good left right : Nat) (_hq : 2 ≤ q)
+    (_hb : bad ≤ K q + (3*q-1+(q+1)/2)) (_hr : runs ≤ bad + 1)
+    (_hg : good ≤ runs + left + right) (_hl : left ≤ K q) (_ht : right ≤ K q) :
+    3*q-1+(q+1)/2 ≤ 4*q ∧ good+bad < 15*q := by
+  unfold K at *
+  omega
+
+/-- The possible preimages for the two final landing tests do not overlap. -/
+theorem disjointRanges (W a w v v' : Int) (_hw : a ≤ w)
+    (_hv : W-a < v) (_hv' : v' ≤ W) : v' - w < v := by omega
+
+theorem separated (a z x y : Int) (_lx : z < x) (_ux : x ≤ z+a)
+    (_ly : z < y) (_uy : y ≤ z+a) :
+    x-y < a ∧ y-x < a := by omega
+
 end Short475
 
 #print axioms Short475.pool
 #print axioms Short475.secondTurn
 #print axioms Short475.center
 #print axioms Short475.crossing
+#print axioms Short475.restrictedCenter
+#print axioms Short475.disjointRanges
+#print axioms Short475.separated
 

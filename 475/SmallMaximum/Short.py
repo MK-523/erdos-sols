@@ -1,4 +1,4 @@
-"""Construct and check bounded paths for n >= 28H.
+"""Construct and check bounded paths for n >= 28H and n >= 24H.
 
 H is the maximum cardinality of a zero-sum subset.  The routine solve
 accepts a partition of such a subset into minimal zero-sum sets and
@@ -43,15 +43,17 @@ def designated(C):
     return [next(x for x in C if (x > 0) == bit) for bit in (False, True)]
 
 
-def window(pool, C, p, M, W, stats):
-    """Draw 27q labels from the sorted global T pools, choosing the sign by height."""
+def window(pool, C, p, M, W, stats, restricted):
+    """Draw 23q or 27q labels from the sorted global T pools, choosing the sign by height."""
     q = len(C)
     K = 2*q-2
     pair = designated(C)
     used = [0, 0]
     A, candidates = [], []
     z = p
-    for i in range(27*q):
+    a = min(map(abs,C))
+    required = 3*q-1+(q+1)//2 if restricted else 5*q-1
+    for i in range((23 if restricted else 27)*q):
         sig = z <= M
         if not pool[sig]:
             sig = not sig
@@ -68,8 +70,16 @@ def window(pool, C, p, M, W, stats):
             if 0 <= start-u <= W:
                 P = initial_path(C, u, start, M, W)
                 for v in vertices(start, P):
-                    bans.update((v-start+u, v-start+u-y, v-start-y))
-            assert len(bans) <= 3*q+1
+                    for t in (v-start+u, v-start+u-y, v-start-y):
+                        if restricted:
+                            # The original edge and the candidate must both cross.
+                            if (t > 0) != sig or not 0 <= z+t <= W:
+                                continue
+                            if not ((start > W-a and z < a and z+t > W-a) or
+                                    (start < a and z > W-a and z+t < a)):
+                                continue
+                        bans.add(t)
+            assert len(bans) <= required-K
             j = len(R)-1
             while j >= 0 and R[j] in bans:
                 stats['filtered candidates'] += 1
@@ -84,7 +94,7 @@ def window(pool, C, p, M, W, stats):
         A.append(x)
     good = []
     for sig, rank, passed in candidates:
-        yes = rank > K and used[sig]-rank >= 5*q-1
+        yes = rank > K and used[sig]-rank >= required
         assert not yes or passed
         good.append(yes)
     return A, good
@@ -93,10 +103,12 @@ def window(pool, C, p, M, W, stats):
 def centers(A, good, q):
     """Find an adjacent opposite-sign pair, or good single-edge candidates."""
     K = 2*q-2
-    lo,hi = 4*q, len(A)-(5*q-1)
-    assert hi-lo == 18*q+1
+    restricted = len(A)==23*q
+    required = 3*q-1+(q+1)//2 if restricted else 5*q-1
+    lo,hi = 4*q, len(A)-(4*q if restricted else 5*q-1)
+    assert hi-lo == (15*q if restricted else 18*q+1)
     bad = good[lo:hi].count(False)
-    assert bad <= K+5*q-1
+    assert bad <= K+required
     pairs = [i for i in range(lo, hi-1) if good[i] and good[i+1] and A[i]*A[i+1]<0]
     if pairs:
         return pairs, []
@@ -236,7 +248,7 @@ def side(A, p, F, q, M, W, stats):
     return out+bounded(A, z, M, W)
 
 
-def solve(U, m, cycles, stats=None, rng=None):
+def solve(U, m, cycles, stats=None, rng=None, restricted=False):
     """Use certified minimal cycles whose union has maximum size H."""
     if not __debug__:
         raise RuntimeError('Assertions must be enabled')
@@ -250,14 +262,14 @@ def solve(U, m, cycles, stats=None, rng=None):
     marked = [x for C in cycles for x in C]
     assert all(len(C) >= 2 and sum(C) == 0 for C in cycles)
     assert len(set(marked)) == len(marked) and set(marked) <= set(U)
-    assert len(U) >= 28*len(marked)
+    assert len(U) >= (24 if restricted else 28)*len(marked)
     T = set(U)-set(marked)
     pool = [sorted((x for x in T if (x > 0) == bit), key=abs) for bit in (False, True)]
     out = []
     p = m
     for C in cycles:
         q = len(C)
-        A, good = window(pool, C, p, M, W, stats)
+        A, good = window(pool, C, p, M, W, stats, restricted)
         L,B,R = install(C, A, p, good, M, W, stats, rng)
         assert sorted(L+B+R) == sorted(A+list(C))
         assert sorted(set(B) & set(C)) == sorted(C)
@@ -276,7 +288,7 @@ def solve(U, m, cycles, stats=None, rng=None):
     assert h[-1] == s and min(h) >= -m and max(h) <= M
     assert len(set(h)) == len(h)
     stats['paths'] += 1
-    stats['at equality'] += len(U) == 28*len(marked)
+    stats['at equality'] += len(U) == (24 if restricted else 28)*len(marked)
     stats['multiple windows'] += len(cycles) >= 2
     stats['unit total'] += s == 1
     stats['largest H'] = max(stats['largest H'], len(marked))
@@ -292,7 +304,8 @@ def zero_sizes(A):
     return reach[0]
 
 
-def trials():
+def trials(restricted=False):
+    factor = 23 if restricted else 27
     rng = Random(475)
     stats = Counter()
 
@@ -307,7 +320,7 @@ def trials():
             assert zero_sizes([x//d for x in B]) == 1+(1 << len(B))
         if m is None:
             m = max(max(U), -min(U)-sum(U))
-        solve(U, m, cycles, stats, Random(seed) if seed is not None else rng if vary else None)
+        solve(U, m, cycles, stats, Random(seed) if seed is not None else rng if vary else None, restricted)
 
     # Direct zero-free tests, including highly asymmetric labels.
     run([], [1], 3)
@@ -338,9 +351,9 @@ def trials():
         for sign in (-1, 1):
             for shift in (1, 2, 3, 4, 5):
                 K = 2*q-2
-                A = [100000+11*i for i in range(27*q//2)]
+                A = [100000+11*i for i in range(factor*q//2)]
                 N = [v+(shift if i<K else -shift if i<2*K else 0) for i,v in enumerate(A)]
-                d = 27*q+1
+                d = factor*q+1
                 a = A[-1]+2
                 C = [a, -a] if q == 2 else [a+3, a, -a-2, -a-1]
                 T = [d*x+1 for x in A]+[-d*x+1 for x in N]
@@ -361,7 +374,7 @@ def trials():
     for j in range(800):
         template = templates[j % len(templates)]
         H = sum(map(len, template))
-        n = 27*H+(0 if j%3 else rng.randrange(1, 76))
+        n = factor*H+(0 if j%3 else rng.randrange(1, 76))
         d = n+1
         scale = rng.randrange(1, 2000)
         cycles = [[x*d*scale for x in C] for C in template]
@@ -384,7 +397,7 @@ def trials():
     # positive or negative magnitude bound in the theorem.
     for s in (1, 2):
         for q in range(2, 13):
-            n = 27*q
+            n = factor*q
             d = n+s
             C = [d*x for x in range(1, q)]+[-d*q*(q-1)//2]
             pos = rng.sample(range(5, 5000), (n-1)//2)
@@ -395,9 +408,13 @@ def trials():
     for name in ('single forward', 'single reverse', 'double trough', 'double peak',
                  'restorations', 'filtered candidates', 'reselection rejections',
                  'first rejections', 'second rejections', 'multiple windows', 'double with nonminimum label'):
-        assert stats[name], (name, stats)
+        if not restricted or name in ('single forward','single reverse','double trough',
+                                      'double peak','multiple windows','double with nonminimum label'):
+            assert stats[name], (name, stats)
     print(dict(sorted(stats.items())))
 
 
 if __name__ == '__main__':
-    trials()
+    from sys import argv
+    trials('--restricted' in argv)
+

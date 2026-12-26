@@ -7,3 +7,4 @@ python3 -B Linear.py
 "$LEAN" -DwarningAsError=true Short.lean
 python3 -B Short.py
 node Group.js
+python3 -B Short.py --restricted
