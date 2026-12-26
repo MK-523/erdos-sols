@@ -1,4 +1,4 @@
-name: Check Erdos 778 distance-two proof
+name: Check Erdos 778 four-clique prevention proof
 on:
   push:
     branches: [erdos778-jump]
@@ -27,15 +27,16 @@ jobs:
         run: |
           MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
           lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.SDiff
-      - name: Build and audit the two-star proof
+      - name: Build, audit and test the four-clique bound on a rejected one-row table
         working-directory: '778'
         run: |
-          lake build Erdos778.Jump
-          cat > "$RUNNER_TEMP/JumpAudit.lean" <<'EOF'
-          import Erdos778.Jump
-          #print axioms Erdos778.Jump.shadow_second
-          #print axioms Erdos778.Jump.distance_two
-          #print axioms Erdos778.Jump.simultaneous
+          lake build Erdos778.BlockNine
+          cat > "$RUNNER_TEMP/BlockAudit.lean" <<'EOF'
+          import Erdos778.BlockNine
+          #print axioms Erdos778.Replay.replay_blocks_four
           EOF
-          lake env lean "$RUNNER_TEMP/JumpAudit.lean"
-          lake env leanchecker -v Erdos778.Jump
+          lake env lean "$RUNNER_TEMP/BlockAudit.lean"
+          lake env leanchecker -v Erdos778.BlockNine
+          printf '0 0 0\n' > Weak/k9.txt
+          sed 's/private theorem accepted : check witness = true := by native_decide/example : check witness = false := by native_decide\nvariable (accepted : check witness = true)\ninclude accepted/' NineNative.lean > BlockSmoke.lean
+          lake env lean "$PWD/BlockSmoke.lean"
