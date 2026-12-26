@@ -11,7 +11,7 @@ open Replay
 set_option maxHeartbeats 0
 set_option maxRecDepth 10000
 
-private def witness : Rows := parseRows (include_str "Weak/k9.txt")
+private def witness : Rows 9 := parseRows 9 (include_str "Weak/k9.txt")
 
 theorem not_aliceWinsClique_nine : ¬ AliceWinsClique 9 := by
   apply replay_sound (t := witness)

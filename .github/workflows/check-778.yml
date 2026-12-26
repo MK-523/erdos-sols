@@ -8,6 +8,7 @@ on:
       - '778/lean-toolchain'
       - '778/lakefile.toml'
       - '778/Weak/*.js'
+      - '778/Small/*.js'
       - '778/K9/*.cpp'
       - '778/K9/replay.sh'
       - '.github/workflows/check-778.yml'
@@ -42,6 +43,14 @@ jobs:
           lake build
           lake env lean Audit.lean
           lake env leanchecker -v Erdos778
+      - name: Verify the smaller boards in Lean
+        working-directory: '778'
+        run: |
+          for n in 3 4 5 6 7 8; do
+            node Small/generate.js "$n" > "Small/k$n.txt"
+          done
+          wc -cl Small/k*.txt
+          time lake env lean -s 65536 -j2 "$PWD/SmallNative.lean"
       - name: Generate a strategy and check it independently
         working-directory: '778/Weak'
         run: |
