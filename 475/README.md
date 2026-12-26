@@ -6,6 +6,7 @@ The auxiliary integer question asks for an order of distinct nonzero steps in $[
 
 ## Results
 
+* [Separated zero-subset sizes](OneSize/SeparatedSizes.md) gives full distinctness at every cardinality if consecutive sizes differ by more than the shortest. A weak-gap case is also covered. [Hall.md](OneSize/Hall.md) treats prescribed ranks over prime fields separately.
 * [Positive extras](PositiveExtras/) proves the paired case with additional positive steps of total above the largest pair in Lean. The offset construction gives further families of smaller totals.
 * [An explicit modular range](Flow/) gives the ordering for $p\ge 4.9n$ and $\log n\ge 10^{60}$. This is a written argument with selected numerical checks.
 * [Prescribed lengths](Lengths/) excludes zero-sum intervals at any t chosen lengths once the number of steps exceeds an explicit polynomial in t. A smaller bound applies if many steps of the same sign are small.
