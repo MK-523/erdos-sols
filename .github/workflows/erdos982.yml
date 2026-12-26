@@ -1,0 +1,37 @@
+name: Replay Erdos 982
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/erdos982.yml'
+      - '982/Short.lean'
+      - '982/Long.lean'
+permissions:
+  contents: read
+concurrency:
+  group: erdos982-replay
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    defaults:
+      run:
+        working-directory: '982'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: '982'
+      - name: Exact arithmetic
+        run: python3 -B checkAdditive.py
+      - name: Pinned Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Data.Int.Basic Mathlib.Data.Real.Basic Mathlib.Algebra.BigOperators.Group.Finset.Basic
+      - name: Check proofs
+        run: lake build
