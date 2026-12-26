@@ -1,0 +1,6 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sat Dec 26 02:46:47 UTC 2026
+LEAN_NUM_THREADS=1 leanchecker --fresh -v Binary1189
+replaying Binary1189 with --fresh
+Sat Dec 26 02:51:39 UTC 2026
+Fresh kernel replay passed.

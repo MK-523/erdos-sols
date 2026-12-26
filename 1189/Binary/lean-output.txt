@@ -1,0 +1,20 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking WordSum
+'E1189.Binary.address_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.packed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MarkSupport
+'E1189.Binary.degree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.mark_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparsePop
+'E1189.Binary.sparse_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Binary1189
+'E1189.Binary.sparse_pop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.address_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.packed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Binary.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+All four modules compiled.

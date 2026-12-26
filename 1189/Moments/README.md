@@ -14,6 +14,8 @@ Also $\Phi_k(\{2,\ldots,2^k\})=I(k)$ for every $k\ge0$. In the asymptotic, the r
 
 Evaluating the displayed expression requires no random seed, choice of a covering assignment, or individual coverability test on a set of moduli. All moduli enter through linear factors of one generating polynomial. The cost is very high. This is a finite combinatorial equivalent. A simple smooth asymptotic or a practical deterministic algorithm would require further work.
 
+The [two digit-count formula](../Binary/) replaces the entire interpolation step by two binary digit counts. See also the [comparison with Juan Rusakiewicz Serna’s earlier coefficient method](../Binary/#prior-work-and-scope).
+
 ## The formula
 
 Fix $k$, set $X=\{0,\ldots,2^k-1\}$ and $B=(2^k+2)^k$, and discard all $d>2^k$ from $V$. For weights $w=(w_d)_{d\in V}$ define
@@ -36,7 +38,7 @@ Write $P_B(u)=\prod_{j=1}^B (1-u/j)$. Then
 
 $$
 \boxed{\displaystyle
-\Phi_k(V)=\left[\big(P_B(L_2-L_1)-P_B(L_1)\big)E\right](\mathbf 1).}
+\Phi_k(V)=\left[\big(P_B(L_2-L_1)-P_B(L_1)\big)E\right]\!(\mathbf 1).}
 $$
 
 The 1 in a polynomial of operators denotes the identity operator. Evaluate at the all-ones vector **after** applying all the factors. Equivalently, start at $E$ and for $j=1,\ldots,B$ replace $F$ by $F-LF/j$, once with $L=L_2-L_1$ and once starting over with $L=L_1$. This is [spread](Spread1189.lean) with [elem](Symmetric1189.lean). Its inputs involve only integers, rational arithmetic and subsets of the same point interval. Already $k=5$ gives $2^{32}$ point subsets and $34^5$ factors before any simplification.

@@ -1,0 +1,9 @@
+k=4   full window agrees with folded window
+pool 2..12   k   covering   reducible   irreducible
+              5       1           0           1
+              6       6           6           0
+              7      15          15           0
+              8      20          20           0
+              9      15          15           0
+             10       6           6           0
+             11       1           1           0
