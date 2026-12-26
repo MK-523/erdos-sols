@@ -1,0 +1,64 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Base
+Checking Ramsey
+Checking Upper
+'E552.parityUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fast
+Checking W83
+Checking Bound83
+Checking Defect
+'E552.defect93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Diagonal
+'E552.cycle_circulant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.cycle_at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wave
+'E552.NoRectangle.ofUniqueCommon' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.extraRow' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.extraCol' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.comparable' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.shorterUnique' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.rowSums' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.classCounts' depends on axioms: [propext, Quot.sound]
+'E552.WaveBlock.diagonalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.WaveBlock.refinedContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Frobenius
+'E552.PowerTrace.frobenius61' depends on axioms: [propext, Quot.sound]
+Checking Trace83
+'E552.cycleTrace83' depends on axioms: [propext, Quot.sound]
+'E552.traceContradiction83' depends on axioms: [propext, Quot.sound]
+'E552.cycleLengths83' depends on axioms: [propext, Quot.sound]
+'E552.oddMinimal83' depends on axioms: [propext, Quot.sound]
+'E552.cycleTraceEndgame83' depends on axioms: [propext, Quot.sound]
+Checking MatRec
+'E552.PowerTrace.cycleRec83' depends on axioms: [propext, Quot.sound]
+'E552.PowerTrace.refinedRec83' depends on axioms: [propext, Quot.sound]
+Checking Fold
+'E552.PowerTrace.Folded.blockTrace' depends on axioms: [propext, Quot.sound]
+Checking Interface
+Checking Cycles
+'E552.decompose93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quotient
+'E552.quotientRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.quotientBalance' depends on axioms: [propext, Quot.sound]
+'E552.quotientSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Matrix83
+'E552.PowerTrace.CycleData.obstruction' depends on axioms: [propext, Quot.sound]
+Checking Bridge
+'E552.Cycles93.dataCoarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Refine
+'E552.refine93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Exact83
+'E552.noRegular93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.exact83' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking W98
+Checking W102
+Checking W582
+Checking W584
+Checking Five552
+'E552.exact83' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.exact98' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.exact102' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.exact582' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.exact584' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Five552 with --fresh
+PASS Five552

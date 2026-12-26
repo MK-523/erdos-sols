@@ -42,3 +42,16 @@ jobs:
           sh verify.sh | tee "$RUNNER_TEMP/552-replay.log"
           # The first line contains the architecture and operating system.
           diff -u <(tail -n +2 replay.log) <(tail -n +2 "$RUNNER_TEMP/552-replay.log")
+      - name: Check exact value manifests and inspect the five graphs
+        working-directory: 552/Exact
+        run: |
+          set -eu
+          sha256sum --check --quiet SHA256SUMS
+          node check-witnesses.mjs
+      - name: Replay all five exact Ramsey values in a separate environment
+        shell: bash
+        working-directory: 552/Exact
+        run: |
+          set -euo pipefail
+          sh verify.sh | tee "$RUNNER_TEMP/five-replay.log"
+          diff -u <(tail -n +2 replay.log) <(tail -n +2 "$RUNNER_TEMP/five-replay.log")
