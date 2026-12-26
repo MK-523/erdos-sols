@@ -9,8 +9,7 @@ Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (
 The proposed result for $n\ge4$ is
 
 $$
- D(P)>\max\{0.35185n,\ 0.353n-1/3\},
- \qquad D(P)\ge\frac{19}{54}n .
+ D(P)\ge\frac6{17}n,\qquad D(P)>0.354n-1/3 .
 $$
 
 These are computer-assisted arguments for review. They build on [Yuxuan Zhou's explicit bounds](https://github.com/Puniru01/erdos-1082-note/blob/main/papers/03_lower/ExplicitBounds.tex), which give $D(P)>0.345n$ for every $n\ge4$ and $D(P)>0.35n$ from $510{,}000$ onward, as summarized in [Section 4.1 of his paper](https://aixiv.online/pdf/2612.07813). In particular, the initial affine step reuses his numerical coefficient table. The later estimates use new interval records. No claim of priority or external review is made.
@@ -31,6 +30,7 @@ These are computer-assisted arguments for review. They build on [Yuxuan Zhou's e
 12. [Order54.md](Order54.md) gives at least 20 distances on 54 sites. [Tangent.md](Tangent.md) reduces the uniform $0.3525n$ estimate to thirteen orders between 71 and 196.
 13. [Affine354.md](Affine354.md) proves the current affine bound directly with 59 intervals and 421,515 boxes. [Orders196.md](Orders196.md) treats the intermediate orders using information about the diameter.
 14. [SixSeventeenths.md](SixSeventeenths.md) proves the current uniform estimate, using the previous bounds and a single new local certificate for the last four orders.
+15. [Order34.md](Order34.md) gives at least 13 distances for 34 sites, excluding equality in the uniform estimate at that order.
 
 The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
 
@@ -49,6 +49,7 @@ node check_tangent.cjs
 node check_affine354.cjs
 node check_196.cjs
 node check_617.cjs
+node check_34.cjs
 ```
 
 The JavaScript verifiers were tested in V8 with the repository inputs in memory. The paired, order 37 and uniform 19 checks cover 298,023 boxes, 210,632 boxes and 73,331 terminal triangles respectively. [search_coupled.cjs](search_coupled.cjs) illustrates the numerical coefficient search and is unnecessary for verification.
