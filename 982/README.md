@@ -41,9 +41,10 @@ lake update
 lake build
 ```
 
-The [nine-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51903518455) passed. The geometric input to the general bound is still a written argument. The 522 rectangles and 32 quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
+The [ten-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51905131437) passed. The geometric input to the general bound is still a written argument. The 522 rectangles and 32 quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
 
 * [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
+* [Arm.lean](Arm.lean) proves the discrete gain from vertices and open edges in the quarter-offset proof, starting from the integer row counts.
 * [Coupled.lean](Coupled.lean) and [Finite.lean](Finite.lean) use the earlier constants to derive the coupled estimate from row and chord counts, check the finite corrections, and prove the support cutoff.
 * [Unequal.lean](Unequal.lean) proves the unequal-arm estimate. [Rectangle.lean](Rectangle.lean), [Certificate.lean](Certificate.lean) and [Long.lean](Long.lean) exclude the real long case with the restricted form of (7), using 319 closed rectangles.
 * [Simple.lean](Simple.lean) and [Short.lean](Short.lean) check the initial quadratic reductions and exclude all 32 alternatives in the remaining case from their stated inequalities.
