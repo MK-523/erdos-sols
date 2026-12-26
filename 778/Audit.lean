@@ -1,3 +1,5 @@
+import Erdos778.BlockNine
+import Erdos778.Jump
 import Erdos778.Attack
 import Erdos778.Collision
 import Erdos778.Star
@@ -52,3 +54,7 @@ open Erdos778
 #print axioms Collision.necessary
 
 #print axioms Attack.sound
+#print axioms Jump.shadow_second
+#print axioms Jump.distance_two
+#print axioms Jump.simultaneous
+#print axioms Replay.replay_blocks_four

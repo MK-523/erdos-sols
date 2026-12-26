@@ -39,6 +39,17 @@ The reason is that any edge of $D$ can serve as Alice's winning opening, by perm
 
 There is also a simultaneous necessary condition. Choose any surviving edge $f$ as the first move. [`star_replies`](Erdos778/Star.lean) gives a partition with the correct alternating move counts, with $f$ on the first player's side and equal final scores. Adding $D$ to **either** side separately must raise that side's score by one. This is an existence statement about a partition. It does not say every play ends with that property.
 
+## What happens two vertices below a possible Alice win
+
+[Jump.lean](Erdos778/Jump.lean) formalizes the distance-two restriction in [Malekshahian and Spiro, Proposition 6](https://arxiv.org/abs/2410.18304). If Alice can force a win on $K_n$, Bob can prevent her winning on $K_{n+2}$.
+
+The proof gives more information in the reverse direction. Suppose Alice wins on $n+2$ vertices, with $n\ge 1$. Then on $n$ vertices the second player can force a strict win or a tie with a special property. There must exist a two-coloring of the vertices making some maximum clique of the second player monochromatic but no maximum clique of the first player monochromatic. The theorem is `Jump.shadow_second`. For every prescribed first edge, `Jump.simultaneous` gives an equal-score partition with **two** vertex colorings, distinguishing the two players' maximum cliques in opposite directions.
+
+## Eleven vertices
+
+* [SpokesNative.lean](SpokesNative.lean) proves a strict Alice win from [one partially assigned position](K11/), with 17 edges still free. [The Lean replay](https://github.com/MK-523/erdos-sols/actions/runs/51906303779) checks 35,750 rows by native evaluation. The statement starts with 19 edges of each color.
+* [A broader pairing obstruction](K11/Pairing.md) shows that Alice beats the standard rule of starting on the nine-vertex core, replying within the core, and pairing the two incident edges at each core vertex. This written proof applies to any choices of core replies under those rules. It does not resolve the game against unrestricted replies.
+
 ## A common winning move
 
 [Collision.lean](Erdos778/Collision.lean) proves a second necessary condition for an Alice win. At a given position, ask separately whether each color could force a **strict** win if given the next turn. When each has a winning move and those moves differ, play both. Each side sees the other move as a reply to its own, so the property persists. The Lean theorem `Collision.necessary` shows that some balanced position reachable by these rounds must have exactly one winning move for each player, the same edge for both.
@@ -97,6 +108,8 @@ node Weak/verify.js < Weak/k9.txt
 lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 (cd K9 && sh replay.sh)
 sh K10/replay.sh
+node K11/spokes.js > K11/spokes.txt
+lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
 bash K10/native.sh
 ```
 

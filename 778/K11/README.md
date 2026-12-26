@@ -14,3 +14,14 @@ All other edges among those nine vertices are blue. Neither color has a four-cli
 * [residual.cpp](residual.cpp) independently solves the remaining game without reading the strategy. Compile with `c++ -O3 -std=c++17 residual.cpp -o residual` and run `./residual 23460268834`. The parameter is the red mask with bit $j(j-1)/2+i$ for edge $ij$ with $i<j$. The output `four 0` means Bob cannot force a four-clique. The stronger `tie 0` means he cannot force even a tie. The cache stores and compares entire positions.
 
 A red four-clique needs a red triangle on the nine-vertex graph with all three corresponding spokes red from either $x$ or $y$. A blue four-clique needs either the analogous blue triangle or a blue edge whose endpoints both have blue spokes from **both** $x$ and $y$. There is no red five-clique because $xy$ is blue and no four vertices in the core form a red clique. Both colors already have triangles. These observations justify the terminal test in the C++ search. The JavaScript search can stop as soon as Alice has a four-clique and every possible blue four-clique contains at least one red edge.
+
+## Lean proof
+
+[Attack.lean](../Erdos778/Attack.lean) proves soundness for strict wins from partially assigned boards. [SpokesNative.lean](../SpokesNative.lean) applies it to the position above. The theorems `core_bound`, `position` and `alice_wins_position` establish the two initial clique bounds, the edge counts and identities, and Alice's strict win with 17 moves left. The specific finite checks use Lean's native evaluator. To replay from the parent directory after building, run
+
+```sh
+node K11/spokes.js > K11/spokes.txt
+lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
+```
+
+See also [the paired-spokes obstruction](Pairing.md), which starts with an empty board but constrains Bob's responses.
