@@ -155,13 +155,26 @@ private theorem path (hn : [x,y,z,d,e].Nodup)
       intro B
       exact close hx hy hz (by grind) (by grind) (by grind) (by simp) (by simp) (by simp)
     have free : Spokes T x y z d ∨ Spokes T x y z e := by
-      unfold T at h ⊢
-      revert h
-      refine Sym2.inductionOn q (fun i j => ?_)
-      revert hr
-      refine Sym2.inductionOn r (fun k l => ?_)
-      simp only [Spokes,mem_erase,Ne,Sym2.eq_iff] at sd se ⊢
-      grind
+      have blocked : s(x,z) = r ∨ s(x,z) = q := by
+        have hxy : s(x,z) ≠ s(x,y) := by rw [Ne,Sym2.eq_iff]; grind
+        have hyz' : s(x,z) ≠ s(y,z) := by rw [Ne,Sym2.eq_iff]; grind
+        simp only [T,mem_erase] at h
+        grind
+      -- One reply was spent on xz. Only the other can hit a spoke.
+      have survives (f : Edge n) :
+          Spokes (S.erase f) x y z d ∨ Spokes (S.erase f) x y z e := by
+        refine Sym2.inductionOn f (fun i j => ?_)
+        simp only [Spokes,mem_erase,Ne,Sym2.eq_iff] at sd se ⊢
+        grind (splits := 24)
+      rcases blocked with br | bq
+      · subst r
+        have keep := survives q
+        simp only [T,Spokes,mem_erase,Ne,Sym2.eq_iff] at keep ⊢
+        grind (splits := 24)
+      · subst q
+        have keep := survives r
+        simp only [T,Spokes,mem_erase,Ne,Sym2.eq_iff] at keep ⊢
+        grind (splits := 24)
     rcases free with free | free
     · exact doubleThreat (by simp only [List.nodup_cons,List.mem_cons,List.not_mem_nil,not_or]; grind)
         hx hy hz hd free
