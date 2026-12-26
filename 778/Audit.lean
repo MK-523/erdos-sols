@@ -1,3 +1,4 @@
+import Erdos778.Star
 import Erdos778.ExecAgree
 import Erdos778.Openings
 import Erdos778.Ten
@@ -43,3 +44,6 @@ open Erdos778
 #print axioms Bits.opening_sound
 #print axioms Bits.openings
 #print axioms fast_iff
+#print axioms grant_all
+#print axioms star_second
+#print axioms star_replies
