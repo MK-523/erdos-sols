@@ -1,3 +1,4 @@
+import Erdos778.Assemble
 import Erdos778.StrongTen
 import Erdos778.FourThreshold
 import Erdos778.ExactRoot
