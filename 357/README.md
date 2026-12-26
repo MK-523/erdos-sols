@@ -21,6 +21,10 @@ The finite scan input to the length bound and the counting estimates are outside
 
 With the additional condition $a_i\le A+Ci$ for a fixed $C$ and $A=o(n)$, [InitialScales.lean](Collisions/InitialScales.lean) gives a quadratic lower bound at any fixed positive density. The [dyadic prefix estimate](Collisions/ManyScales.lean) also applies when only some of the prefixes meet a linear bound.
 
+If $2T\le m+1$, [Cubic.lean](Collisions/Cubic.lean) proves that every interval of $w$ integers in $[1,n]$ omits at least $w^3/(896n^2)-1$ values from the list. There is also a [progression version](Collisions/APCubic.lean) allowing insertions and omissions at any offset.
+
+For $R$ disjoint arithmetic stretches of lengths $w_i+2$, [Pieces.lean](Collisions/Pieces.lean) proves $(\sum_i w_i)^2\le R L(2n+T)$ for every integer $L$ with $L^2\ge6400n$. The [periodic variant](Collisions/PieceThreshold.lean) treats stretches whose first differences are periodic. See the [full hypotheses and proof outline](Collisions/#many-disjoint-pieces).
+
 At arbitrary positive density, the half bound is [equivalent in Lean](Collisions/Reduction.lean) to $T/(m+1)\to\infty$ uniformly. A [second equivalence](Collisions/Diagonal.lean) reduces both to finding **one** function $g(m)\to\infty$ such that $g(m)T/(m+1)\to\infty$ uniformly for lists with terms at most $m g(m)$. This estimate is still missing. The [growth implication](Collisions/GrowthBridge.lean) and [replay log](Collisions/Replay.txt) give the precise formal scope.
 
 ## 1. A single fourth moment
