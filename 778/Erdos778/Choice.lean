@@ -144,7 +144,7 @@ theorem base (x : Fin 11)
   let f : Fin 10 → Fin 11 := fun i => (g i).val
   have hi : Function.Injective f := fun _ _ he => g.injective (Subtype.ext he)
   have eq : (boardEdges 10).image (Sym2.map f) = core x := by
-    apply eq_of_subset_of_card_le
+    apply Subset.antisymm
     · intro e he
       apply mem_filter.mpr
       refine ⟨Rooted.image_board hi he,?_⟩
@@ -153,10 +153,21 @@ theorem base (x : Fin 11)
       have hu : f u ≠ x := (mem_erase.mp (g u).property).1
       have hv : f v ≠ x := (mem_erase.mp (g v).property).1
       simp [hu.symm,hv.symm]
-    rw [card_image_of_injective _ (Sym2.map.injective hi)]
-    have eq : ∀ z : Fin 11, (core z).card = 45 := by decide +kernel
-    rw [eq x,card_boardEdges]
-    decide
+    intro e he
+    have pre (w : Fin 11) (hne : w ≠ x) : ∃ i, f i = w := by
+      have hw : w ∈ C := mem_erase.mpr ⟨hne,mem_univ _⟩
+      obtain ⟨i,hi'⟩ := g.surjective ⟨w,hw⟩
+      exact ⟨i,congrArg Subtype.val hi'⟩
+    revert he
+    refine Sym2.inductionOn e (fun u v => ?_)
+    intro h
+    obtain ⟨hm,hn⟩ := mem_filter.mp h
+    have ne := Jump.mem_board.mp hm
+    obtain ⟨i,hu⟩ := pre u (by intro eq; apply hn; simp [eq])
+    obtain ⟨j,hv⟩ := pre v (by intro eq; apply hn; simp [eq])
+    refine mem_image.mpr ⟨s(i,j),Jump.mem_board.mpr (fun he => ne ?_),?_⟩
+    · exact hu.symm.trans ((congrArg f he).trans hv)
+    · rw [Sym2.map_mk,hu,hv]
   rw [←eq]
   exact core_strategy f hi ten
 

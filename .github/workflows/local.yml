@@ -32,5 +32,7 @@ jobs:
       - name: Build, audit and replay
         working-directory: '778'
         run: |
-          lake build Erdos778.Choice
+          lake build Erdos778.Low Erdos778.Choice
+          lake env leanchecker -v Erdos778.Low
           lake env leanchecker -v Erdos778.Choice
+          time lake env lean -s 65536 -j2 "$PWD/ChoiceNative.lean"
