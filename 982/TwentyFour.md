@@ -61,3 +61,27 @@ Consequently an increase in any protected count above its baseline is impossible
 ## 4. Completing the calculation
 
 With these restrictions, [checkOrders.py](checkOrders.py) applies the three-contact enumeration and the outside suffix tests as in [Orders.md](Orders.md). No tuple survives when $n=24$ and $K=10$. Hence the largest pinned count is at least eleven. The rank calculation is a finite necessary-condition test. The reduction from planar geometry is a written proof. Neither it nor the full 24-vertex result is formalized in Lean.
+
+## 5. Extension to a restricted class at order 26
+
+For a 26-gon assume the maximum pinned count is at most eleven. Direct substitution with $B=25-t-s$ and $K=11$ gives exactly the three possible profiles below when $t\ge6$ and $s\le t$.
+
+| Arms | Outside targets | Slack | Consecutive widths tested |
+| --- | ---: | ---: | --- |
+| $(6,4)$ | 15 | 1 | $5,6$ |
+| $(6,6)$ | 13 | 1 | $5,6,7,8$ on either arm |
+| $(6,5)$ | 14 | 3 | $8,7,5,6,7,8$ |
+
+For example at $(6,5)$ the central width is $11-6=5$, the widths on the longer arm start at 6 and those on the shorter arm start at 7. The same chain calculations therefore exclude the first two profiles and force the last to use all three units on the indicated vertex charges. As in §3 the original path in that case has the full specified widths.
+
+There is another restriction in the last profile. In each of the two remaining six-row chains, **every** target of minimum rank in the central row has both a predecessor and a successor in the outside order. The final loop in [checkRanks.cjs](checkRanks.cjs) verifies this directly. For each such target $i$ there is a comparison with some $j$ that strictly increases between consecutive rows and another comparison that strictly decreases. The former forces $j$ before $i$, the latter forces the compared target after $i$. Consequently neither end of the outside list has central rank 1.
+
+For each adjacent contact arc the portion after the near arm, through the next contact inclusive, is an initial or terminal piece of the outside list. Its distances from the current contact strictly increase toward the next contact. Only ranks 2 through 5 can occur there, so each such piece has at most four vertices. For adjacent arc lengths $L,M$ and corresponding near arms $t,s$ this says
+
+$$
+ L-t\le4,\qquad M-s\le4 .
+$$
+
+Now restrict attention to cases with **at least two contact arcs of at least ten edges**. Since the lengths sum to 26 and each is at most eleven, the sorted triples are $(4,11,11),(5,10,11),(6,10,10)$. The order-26 part of [checkOrders.py](checkOrders.py) applies the preceding rank and endpoint restrictions with [the integer tests](Orders.md). No tuple survives in this subcase, giving at least twelve distances there.
+
+This leaves the other five sorted triples $(6,9,11),(7,8,11),(7,9,10),(8,8,10),(8,9,9)$ untreated by this conclusion. The full target at order 26 is thirteen.
