@@ -1,0 +1,42 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking SuffixCredit
+'Credit357.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CollisionCount
+'Credit357.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.dense' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.from_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bands
+'Credit357.band_count_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.band_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Runs
+'Credit357.runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reserve
+'Credit357.high_two_thirds' depends on axioms: [propext, Quot.sound]
+'Credit357.second_two_thirds' depends on axioms: [propext, Quot.sound]
+'Credit357.reserve_bound' depends on axioms: [propext, Quot.sound]
+'Credit357.reserve_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.reserve_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CreditSplit
+'Credit357.split_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SixFive
+'Credit357.six_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.six_five_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.six_five_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RepairDef
+Checking RisingBand
+'Credit357.route_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.route_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.route_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowCode
+'Credit357.ready_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ready_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RepairedRuns
+'Credit357.repaired_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RepairedCount
+'Credit357.repaired_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Threshold
+'Credit357.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.threshold_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.threshold_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean replay passed
