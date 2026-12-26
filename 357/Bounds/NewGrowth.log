@@ -1,0 +1,37 @@
+Verified node 85685 145365 quadruples 72 pairs 2169210 matrix tests 2635 max iterations 5
+Verified node 90000 142346 quadruples 72 pairs 2169210 matrix tests 3580 max iterations 6
+Verified node 95000 138941 quadruples 72 pairs 2169210 matrix tests 6828 max iterations 6
+Verified node 97000 137613 quadruples 72 pairs 2169210 matrix tests 8991 max iterations 6
+Verified node 100000 135656 quadruples 72 pairs 2169210 matrix tests 13948 max iterations 7
+Verified node 105000 132488 quadruples 72 pairs 2169210 matrix tests 26370 max iterations 6
+Verified node 107500 130945 quadruples 72 pairs 2169210 matrix tests 35588 max iterations 7
+Verified node 110000 129431 quadruples 72 pairs 2169210 matrix tests 45658 max iterations 6
+Verified node 122500 121931 quadruples 72 pairs 2169210 matrix tests 120030 max iterations 6
+Verified node 127500 118933 quadruples 72 pairs 2169210 matrix tests 169568 max iterations 6
+Verified node 128000 118653 quadruples 72 pairs 2169210 matrix tests 179598 max iterations 6
+Verified node 130500 117460 quadruples 72 pairs 2169210 matrix tests 212246 max iterations 6
+Verified node 132500 116538 quadruples 72 pairs 2169210 matrix tests 225293 max iterations 6
+Verified node 140000 113082 quadruples 72 pairs 2169210 matrix tests 281651 max iterations 5
+Verified node 143000 111701 quadruples 72 pairs 2169210 matrix tests 301504 max iterations 7
+Verified node 143300 111566 quadruples 72 pairs 2169210 matrix tests 300147 max iterations 7
+Verified node 146000 110613 quadruples 72 pairs 2169210 matrix tests 306752 max iterations 8
+Verified node 148000 109918 quadruples 72 pairs 2169210 matrix tests 312272 max iterations 8
+Verified node 152000 108560 quadruples 72 pairs 2169210 matrix tests 312358 max iterations 8
+Verified node 154000 107904 quadruples 72 pairs 2169210 matrix tests 311742 max iterations 8
+63 sizes, 97344 upper sets, 23524 undominated bounds
+verified 90000 142020 extra 1822 minimum pivot 6815156
+verified 95000 138670 extra 5172 minimum pivot 7487722
+verified 100000 135500 extra 8342 minimum pivot 5960189
+verified 105000 132431 extra 11411 minimum pivot 5829123
+verified 146000 107832 extra 47230 minimum pivot 303270536
+verified 150000 105465 extra 56698 minimum pivot 4873497637
+verified 152000 104691 extra 59794 minimum pivot 3692546325
+verified 154000 104150 extra 61958 minimum pivot 74102133
+Active pairs, in millionths [(0, 231050), (85685, 145365), (90000, 142020), (95000, 138670), (100000, 135500), (105000, 132431), (122500, 121931), (146000, 107832), (150000, 105465), (152000, 104691), (154000, 104150)]
+Weight-five types 2 deficient request cases 8
+Slope price 10479/100000
+Undiscounted logarithm, upper units of 10^-12 151803102741
+Discount 426697967353/7380000000000000
+Discounted logarithm, upper units of 10^-12 151745284589
+Exponential, upper units of 10^-12 1163863744641
+Verified growth base below 1.163864

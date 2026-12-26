@@ -4,7 +4,7 @@ Proofs and computational work on problems from the [Erdős Problems collection](
 
 | Problem | Results | Verification |
 | --- | --- | --- |
-| [357 · Distinct consecutive sums](357/) | [Packing obstruction for shifts](357/Jump.lean) and the length–count equivalence. The sublinear bound remains open. | Lean 4.33.1 and written proofs |
+| [357 · Distinct consecutive sums](357/) | [Computer-assisted bounds](357/Bounds/) and a [packing obstruction](357/Jump.lean). The sublinear bound remains open. | Lean 4.33.1, written proofs and finite computations |
 | [475 · Graham's rearrangement conjecture](475/) | Partial results on [bounded integer paths](475/TwoEnds/Long.md) | Written proofs, Lean arithmetic and Python checks |
 | [552 · Four-cycles versus stars](552/) | [Regular factors, defect graphs, and equivalent tests for unbounded savings](552/Erdos-552-Positive-Loss.md). The unrestricted problem remains open. | Lean 4.33.1 |
 | [778(i) · Clique game](778/) | Strategy lemmas for the unbiased game. The general question remains open. | Lean 4 and Mathlib |

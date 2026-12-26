@@ -2,7 +2,18 @@
 
 For [problem 357](https://www.erdosproblems.com/357), a valid list is a strictly increasing sequence of positive integers at most $n$ whose nonempty consecutive blocks all have different sums. Let $f(n)$ be the largest possible length and $V(n)$ the number of valid lists, including the empty one.
 
-**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. [Jump.lean](Jump.lean) proves an unconditional packing obstruction and a second sufficient criterion. Both estimates proposed as finishing steps are explicit hypotheses. The last refinement about the number of large jumps is a written proof.
+**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. [Jump.lean](Jump.lean) proves an unconditional packing obstruction and a second sufficient criterion. Both estimates proposed as finishing steps are explicit hypotheses. The refinement about the number of large jumps is a written proof.
+
+## Current upper bounds
+
+The [computer-assisted arguments and verifiers](Bounds/) give
+
+$$
+ f(n)\le \frac{27067}{57600}n+\sqrt{2n}+28,\qquad
+ \limsup_{n\to\infty} V(n)^{1/n}<1.163863744641.
+$$
+
+The finite scan input to the length bound and the counting estimates are outside the Lean kernel. No claim of priority is made.
 
 ## 1. A single fourth moment
 
@@ -60,7 +71,7 @@ $$
 
 **Finite theorem.** Suppose the list is valid, $d$ is a positive integer, $dm>n$ and $M\ge24d$. Then **every** $h$ of additive order at least $8d$ satisfies
 $$
- L(h)>\frac{M^2}{128d^2}. \tag{3}
+ L(h)>\frac{M^2}{128d^2}. \tag{2}
 $$
 In fact this holds for every set $A$ with distinct nonzero directed differences in any cyclic group of size $q<2dM^2$, subject to $M\ge24d$.
 
@@ -84,9 +95,9 @@ The formal proof obtains the same first inequality by keeping frequency zero in 
 $$
  \frac{M^2}{4d}+\frac{M^2}{8d}+\frac{M^2}{8d}=\frac{M^2}{2d},
 $$
-whereas $M^4/q>M^2/(2d)$. This proves (3).
+whereas $M^4/q>M^2/(2d)$. This proves (2).
 
-**What would finish the problem.** For each fixed $d$, prove that every sufficiently large strictly increasing list with $dm>n$ admits just one $h$ of order at least $8d$ with $L(h)\le M^2/(128d^2)$. That is Jump357.Target. The condition permits the shift to depend on the list. For instance it would suffice to find such an $h$ with $\sum_z|U(z+h)-U(z)|^4=o_d(M^5)$ by Hölder. Even the weaker bound on $L(h)$ remains unproved. The obstruction (3) uses no local convexity. To rule it out, one needs more than the size and spacing of the ambient group.
+**What would finish the problem.** For each fixed $d$, prove that every sufficiently large strictly increasing list with $dm>n$ admits just one $h$ of order at least $8d$ with $L(h)\le M^2/(128d^2)$. That is Jump357.Target. The condition permits the shift to depend on the list. For instance it would suffice to find such an $h$ with $\sum_z|U(z+h)-U(z)|^4=o_d(M^5)$ by Hölder. Even the weaker bound on $L(h)$ remains unproved. The obstruction (2) uses no local convexity. To rule it out, one needs more than the size and spacing of the ambient group.
 
 **Lean scope.** Jump357.packing and Jump357.obstruction prove the finite inequalities without any conjectural input. Jump357.finish takes Jump357.Target as an explicit argument. The two statements named Target in this package are alternative assumptions.
 
@@ -124,29 +135,31 @@ This refinement is outside the formal replay. Proving a conflicting upper bound 
 ## 3. A local criterion using three marks
 
 Use the [power-saving result](Shifts/PowerSaving.md) for a hypothetical valid list of length at least $\delta n$. Work now modulo $N=4n^2+1$. It gives two separated sets $P,C$ of prefix marks, each of size $v\asymp_\delta n$, and a labeling $b$ of $P$. For
-$
+$$
  W(t)=\#\{(c,p,c',p')\in C\times P\times C\times P:
   c-p-c'+p'=t,\ b(p)\ne b(p')\}
-$
+$$
 the result gives $W(t)\ge c_\delta n^2$ when the cosine conditions at a bounded number of frequencies hold, apart from $O_\delta(n^{1-\eta})$ shifts for some $\eta>0$. Validity forces $W(0)=0$.
 
 Define the three-mark representation count
-$
+$$
  U(z)=\#\{(c,p,p')\in C\times P\times P:c-p+p'=z,\ b(p)\ne b(p')\}.
-$
+$$
 Then $W(t)=\sum_{c'\in C} U(c'+t)$, and $U(c')=0$ at every $c'\in C$. For each qualifying nonexceptional shift, Hölder gives
-$
+$$
  \sum_{z\in\mathbb Z/N\mathbb Z}|U(z+t)-U(z)|^4
- \ \ge\ \frac{W(t)^4}{v^3}\ \gg_\delta n^5. \tag{4}
-$
+ \ \ge\ \frac{W(t)^4}{v^3}\ \gg_\delta n^5. \tag{3}
+$$
 There are many such shifts even within $1\le t\le H=\lfloor n^{1-\eta/2}\rfloor$. Partition $0,\ldots,H$ according to the phases of the bounded frequency set into arcs of width at most a quarter turn. Subtract the first member of a largest cell from every later member of that cell. This gives $\gg_\delta H$ distinct shifts satisfying the cosine conditions. The exceptions consume only $o(H)$ of them.
 
 Consequently an upper bound
-$
+$$
  \frac1H\sum_{t=1}^H\sum_z |U(z+t)-U(z)|^4=o_\delta(n^5)
-$
-for those windows and labels would contradict (4). This is a possible way to use average information without demanding a Fourier approximation at one prescribed shift. It is a strong requirement. For instance, residue-class fluctuations can contribute to the left side. I do not have this estimate.[The additional Lean modules](Shifts/) include the finite theorem on exceptional shifts and a [comparison family](Shifts/Parabola.md) showing why a strictly convex limit is insufficient. The local argument with labels in this section is a written reduction.
+$$
+for those windows and labels would contradict (3). This is a possible way to use average information without demanding a Fourier approximation at one prescribed shift. It is a strong requirement. For instance, residue-class fluctuations can contribute to the left side. I do not have this estimate.
+
+[The additional Lean modules](Shifts/) include the finite theorem on exceptional shifts and a [comparison family](Shifts/Parabola.md) showing why a strictly convex limit is insufficient. The local argument with labels in this section is a written reduction.
 
 ## Reproduction
 
-Run **sh replay.sh** to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run **sh replay.sh --prebuilt**. [Replay.txt](Replay.txt) records the original eleven-file check with warnings treated as errors. [JumpReport.txt](JumpReport.txt) gives the separate Lean axiom audit for the added module.
+Run `sh replay.sh` to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run `sh replay.sh --prebuilt`. [Replay.txt](Replay.txt) records the original eleven-file check with warnings treated as errors. [JumpReport.txt](JumpReport.txt) gives the separate Lean axiom audit for the added module.

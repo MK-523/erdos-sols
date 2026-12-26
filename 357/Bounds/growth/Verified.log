@@ -1,0 +1,17 @@
+63 sizes, 97344 upper sets, 23524 undominated bounds
+verified 90000 142020 extra 1822 minimum pivot 6815156
+verified 95000 138670 extra 5172 minimum pivot 7487722
+verified 100000 135500 extra 8342 minimum pivot 5960189
+verified 105000 132431 extra 11411 minimum pivot 5829123
+verified 146000 107832 extra 47230 minimum pivot 303270536
+verified 150000 105465 extra 56698 minimum pivot 4873497637
+verified 152000 104691 extra 59794 minimum pivot 3692546325
+verified 154000 104150 extra 61958 minimum pivot 74102133
+Active pairs, in millionths [(0, 231050), (85685, 145365), (90000, 142020), (95000, 138670), (100000, 135500), (105000, 132431), (122500, 121931), (146000, 107832), (150000, 105465), (152000, 104691), (154000, 104150)]
+Weight-five types 2 deficient request cases 8
+Slope price 10479/100000
+Undiscounted logarithm, upper units of 10^-12 151803102741
+Discount 426697967353/7380000000000000
+Discounted logarithm, upper units of 10^-12 151745284589
+Exponential, upper units of 10^-12 1163863744641
+Verified growth base below 1.163864

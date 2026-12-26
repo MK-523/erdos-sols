@@ -1,0 +1,5 @@
+start 0 patterns 65536 {'gaps': 63875, 'two_vs_four': 1062, 'full_run': 599}
+start 1 patterns 32768 {'gaps': 31653, 'two_vs_four': 673, 'full_run': 442}
+start 2 patterns 32768 {'gaps': 31653, 'two_vs_four': 673, 'full_run': 442}
+start 3 patterns 32768 {'gaps': 31653, 'two_vs_four': 673, 'full_run': 442}
+All checks passed.

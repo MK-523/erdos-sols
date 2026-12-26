@@ -1,0 +1,16 @@
+Base states 3966722, transitions 9408237
+W potential verified, height 30
+Phase 0 visits 0 deepest 0
+Phase 1 visits 31728162 deepest 177
+Phase 2 visits 105076387 deepest 194
+Phase 3 visits 162142059 deepest 194
+Phase 4 visits 199053517 deepest 194
+Phase 5 visits 297329775 deepest 194
+Phase 6 visits 380050560 deepest 194
+Phase 7 visits 421444269 deepest 194
+Phase 8 visits 502880899 deepest 194
+Phase 9 visits 563555879 deepest 194
+Phase 10 visits 600491177 deepest 194
+Phase 11 visits 681053707 deepest 194
+W verified 3/10 units per tick, visits 753900763, deepest 194
+All checks passed.

@@ -1,0 +1,9 @@
+Base states 3966722, transitions 9408237
+F potential verified, height 32
+Phase 0 visits 0 depth 0
+Phase 1 visits 113391649 depth 185
+Phase 2 visits 234127273 depth 185
+Phase 3 visits 387786205 depth 185
+Phase 4 visits 531869144 depth 185
+F verified 1/5 units per tick, visits 646789010, deepest 185
+Verified phases from 0 through 4

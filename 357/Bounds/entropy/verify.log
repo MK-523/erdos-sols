@@ -1,0 +1,28 @@
+v24.11.1
+Python 3.14.3
+Verified node 85685 145365 quadruples 72 pairs 2169210 matrix tests 2635 max iterations 5
+Verified node 90000 142346 quadruples 72 pairs 2169210 matrix tests 3580 max iterations 6
+Verified node 95000 138941 quadruples 72 pairs 2169210 matrix tests 6828 max iterations 6
+Verified node 97000 137613 quadruples 72 pairs 2169210 matrix tests 8991 max iterations 6
+Verified node 100000 135656 quadruples 72 pairs 2169210 matrix tests 13948 max iterations 7
+Verified node 105000 132488 quadruples 72 pairs 2169210 matrix tests 26370 max iterations 6
+Verified node 107500 130945 quadruples 72 pairs 2169210 matrix tests 35588 max iterations 7
+Verified node 110000 129431 quadruples 72 pairs 2169210 matrix tests 45658 max iterations 6
+Verified node 122500 121931 quadruples 72 pairs 2169210 matrix tests 120030 max iterations 6
+Verified node 127500 118933 quadruples 72 pairs 2169210 matrix tests 169568 max iterations 6
+Verified node 128000 118653 quadruples 72 pairs 2169210 matrix tests 179598 max iterations 6
+Verified node 130500 117460 quadruples 72 pairs 2169210 matrix tests 212246 max iterations 6
+Verified node 132500 116538 quadruples 72 pairs 2169210 matrix tests 225293 max iterations 6
+Verified node 140000 113082 quadruples 72 pairs 2169210 matrix tests 281651 max iterations 5
+Verified node 143000 111701 quadruples 72 pairs 2169210 matrix tests 301504 max iterations 7
+Verified node 143300 111566 quadruples 72 pairs 2169210 matrix tests 300147 max iterations 7
+Verified node 146000 110613 quadruples 72 pairs 2169210 matrix tests 306752 max iterations 8
+Verified node 148000 109918 quadruples 72 pairs 2169210 matrix tests 312272 max iterations 8
+Verified node 152000 108560 quadruples 72 pairs 2169210 matrix tests 312358 max iterations 8
+Verified node 154000 107904 quadruples 72 pairs 2169210 matrix tests 311742 max iterations 8
+Slope price 13563/125000
+Log bound before discount, upper units 10^-12 152207040807
+Paired-bin discount 373863496721/10250000000000000
+Log bound, upper units 10^-12 152170566320
+Base bound, upper units 10^-12 1164358819895
+Verified growth base below 1.164359

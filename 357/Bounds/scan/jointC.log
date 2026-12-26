@@ -1,0 +1,17 @@
+Base states 3966722, transitions 9408237
+Surcharge 0
+J potential verified, height 30
+Phase 0 visits 0 depth 0
+Phase 1 visits 75529308 depth 213
+Phase 2 visits 202621754 depth 263
+Phase 3 visits 303824502 depth 263
+Phase 4 visits 357270924 depth 263
+Phase 5 visits 526049078 depth 272
+Phase 6 visits 660105380 depth 272
+Phase 7 visits 739596543 depth 272
+Phase 8 visits 863896753 depth 272
+Phase 9 visits 974147245 depth 272
+Phase 10 visits 1034893349 depth 272
+Phase 11 visits 1171225679 depth 272
+J verified 8/25 units per tick, visits 1293198645, deepest 272
+Verified phases from 0 through 11
