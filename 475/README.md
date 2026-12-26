@@ -16,7 +16,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 * [Rank condition](Overlap/Rank.md) gives full distinctness if $n\ge13(r+1)+11$ for the rank $r$ of the zero-set indicators over any field. This includes binary rank. The proof has separate, stronger bounds in terms of the two sign counts.
 * [Small absolute mass](Overlap/Mass.md) gives full distinctness for $n\ge 204000\cdot 2^{35}k(16k+2)^2$, where $k=\lceil\sum_{x\in U}|x|/m\rceil$. [Reordering short windows](Overlap/MassNear.md) improves the asymptotic sufficient length to $C k^2\log^{19}(k+2)$, allowing arbitrary sign counts and overlaps.
 * [Linked pairs](Overlap/Linked.md) permits overlaps when each minimal zero-sum subset contains two labels with identical incidence across all minimal subsets. [Construction tests](Overlap/check.py) include an example where every selected pair consists of two large negatives.
-* [A common label](Overlap/Common.md) handles arbitrary overlaps when one label meets every nonempty zero-sum subset. It includes an exact criterion for avoiding the final height on a zero-sum-free set.
+* [A common label](Overlap/Common.md) handles arbitrary overlaps when one label meets every nonempty zero-sum subset. The main theorem is [verified in Lean](Overlap/Large.lean). The written proof includes an exact criterion for avoiding the final height on a zero-sum-free set.
 * [Disjoint minimal zero-sum subsets](SmallMaximum/Disjoint.md) gives full distinctness without any size cutoff. [Lean verifies the full disjoint case](SmallMaximum/Formal/) from the input assumptions. The written argument also covers some overlapping families.
 * [Small maximum size](SmallMaximum/Restricted.md) gives full distinctness when $n\ge24H$. No restrictions on the gaps between sizes are needed. [A wider band](SmallMaximum/Slack.md) allows $n\ge3H$ under an additional bound on the magnitudes.
 * [Near-quadratic bound](Lengths/NearQuadratic.md) gives full distinctness when $n\ge(t+2)^2\exp(C\sqrt{\log(t+2)})$ for an absolute constant $C$. It also treats $t$ arbitrary prescribed lengths. The [simpler proof](Lengths/Lengths.md) gives an explicit degree-9 polynomial threshold.
@@ -31,7 +31,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Verification
 
-* [Overlap](Overlap/) includes Lean proofs of separated-height avoidance, the common-label theorem for a distinguished step of magnitude at most $m$, and the gluing argument for a supplied split with a forced earlier step. Run `./check.sh` there for Lean 4.33.1 and Python checks. The full linked-pair construction is a written proof.
+* [Overlap](Overlap/) includes Lean proofs of separated-height avoidance, the [full common-label theorem](Overlap/Large.lean), and the gluing argument for a supplied split with a forced earlier step. Run `./check.sh` there for Lean 4.33.1 and Python checks. The full linked-pair construction is a written proof.
 * [Formal](SmallMaximum/Formal/) contains a complete Lean proof for pairwise disjoint minimal zero-sum subsets. Run `./check.sh` there with Lean 4.33.1.
 * [PositiveExtras](PositiveExtras/) includes the complete Lean proof of the exterior construction for paired sets.
 * [SmallMaximum](SmallMaximum/), [Lengths](Lengths/) and [TwoEnds](TwoEnds/) include selected Lean lemmas, Python implementations or finite tests. Run the check script in each directory with Lean 4.33.1 and Python 3. The direct group calculation also uses Node.js.

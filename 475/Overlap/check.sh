@@ -4,7 +4,7 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp"
-for n in Band Join Marks Guard Common; do
+for n in Band Join Marks Guard Common Large; do
     case "$n" in
         Band|Join) src="../SmallMaximum/Formal/$n.lean" ;;
         *) src="$n.lean" ;;
