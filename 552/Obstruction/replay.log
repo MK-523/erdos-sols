@@ -1,4 +1,4 @@
-Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Checking Base
 Checking Upper
 'E552.parityUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -509,6 +509,64 @@ Checking Net11Pack
 Checking Net11Ramsey
 'E552.WalkTest.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.WalkTest.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prune11
+'E552.Counting.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dense11
+'E552.Counting.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.richPins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cover11
+'E552.Cover.expandIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Cover.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chain11
+Checking CountPower11
+'E552.Counting.power' depends on axioms: [propext, Quot.sound]
+Checking Finish11
+'E552.Counting.modest' depends on axioms: [propext, Quot.sound]
+'E552.Counting.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Supply11
+'E552.Counting.thinList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WindowPins11
+'E552.Counting.profilePins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Band11
+'E552.Counting.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.types' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Criterion11
+'E552.Counting.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallLabel11
+'E552.Ball.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallSub11
+'E552.Ball.size' depends on axioms: [propext]
+'E552.Ball.member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.ballSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallEdge11
+'E552.Ball.mem' depends on axioms: [propext, Quot.sound]
+'E552.Ball.nd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallOne11
+'E552.Ball.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallArith11
+'E552.Ball.absorbMany' depends on axioms: [propext, Quot.sound]
+'E552.Ball.absorb' depends on axioms: [propext, Quot.sound]
+'E552.Ball.cost' depends on axioms: [propext, Quot.sound]
+Checking NetBound11
+'E552.Ball.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BallPack11
+'E552.Ball.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Counter11
+'E552.Robust.towerResists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Trim11
+'E552.Counting.trim' depends on axioms: [propext, Quot.sound]
+Checking Apart11
+'E552.Ball.collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Fixed11
+'E552.Ball.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Beyond552
 'E552.Network.recover_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Network.decoded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -591,5 +649,32 @@ Checking Beyond552
 'Square.Layers.towerInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Layers.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Layers.twoFifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.towerResists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Cover.expandIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Cover.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.richPins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.thinList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.profilePins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.ballSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.boundMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Counting.trim' depends on axioms: [propext, Quot.sound]
+'E552.Ball.collection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Beyond552 with --fresh
 PASS Beyond552

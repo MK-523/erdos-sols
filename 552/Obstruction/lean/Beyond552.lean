@@ -12,6 +12,8 @@ import Net11Cover
 import Positive552
 import Net11Ramsey
 import Select11
+import Criterion11
+import Fixed11
 
 #print axioms E552.Network.recover_input
 #print axioms E552.Network.decoded_correct
@@ -95,3 +97,30 @@ import Select11
 #print axioms Square.Layers.towerInterval
 #print axioms Square.Layers.squares
 #print axioms Square.Layers.twoFifths
+#print axioms E552.Robust.towerResists
+#print axioms E552.Robust.simultaneous
+#print axioms E552.Robust.failures
+#print axioms E552.Cover.expandIf
+#print axioms E552.Cover.expand
+#print axioms E552.Counting.prune
+#print axioms E552.Counting.richPins
+#print axioms E552.Counting.thinList
+#print axioms E552.Counting.finish
+#print axioms E552.Counting.supply
+#print axioms E552.Counting.profilePins
+#print axioms E552.Counting.band
+#print axioms E552.Counting.types
+#print axioms E552.Counting.many
+#print axioms E552.Counting.criterion
+#print axioms E552.Ball.ballSize
+#print axioms E552.Ball.dist
+#print axioms E552.Ball.one
+#print axioms E552.Ball.label
+#print axioms E552.Ball.boundMany
+#print axioms E552.Ball.bound
+#print axioms E552.Ball.pack
+#print axioms E552.Counting.trim
+#print axioms E552.Ball.collection
+#print axioms E552.Ball.examples
+#print axioms E552.Ball.fixed
+#print axioms E552.Ball.abundant

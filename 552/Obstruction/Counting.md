@@ -1,6 +1,6 @@
 # Counting regular factors with prescribed three-step walk counts
 
-**Status.** Written proof for review. The [Lean family theorem](lean/Family11.lean) separates one graph per interval of walk counts. This note counts graphs *within* each interval and separates them in edit distance across intervals. The enumeration, asymptotic estimates and packing argument on this page have not been formalized in Lean.
+**Status.** The [Lean counting proof](Families.md) establishes the fixed-loss criterion in Section 5 independently, with an elementary lower bound and exponentially large separated families. The exact single-parent asymptotic and the stronger joint packing estimate on this page remain written arguments for review.
 
 Fix integers $B<b<c$ with $c-b=2a>0$, a fixed nonnegative integer t, and $N=k^2$. All logarithms are natural. A type means an isomorphism class. For graphs F and H on N vertices let
 

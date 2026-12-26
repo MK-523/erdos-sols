@@ -55,3 +55,7 @@ At least $9N/10$ vertices are covered. The [square degree bound](../lean/RegConc
 The proof of the forward implication uses roots at which the lower-degree graphs do not exist, so that the universal statement holds vacuously. In the other direction, if savings were bounded, the [projection theorem](lean/Net11Equiv.lean) would supply a fixed B and graphs with the required classes at every sufficiently large admissible root. Set $p=B$ and $c=6B+3$. This c is odd, so parity allows every k. The theorem above rules out the claimed conversion at all sufficiently large k.
 
 The unresolved step is proving the conversion property, or otherwise excluding the structured witnesses at appropriately chosen roots. The deletion theorem alone excludes a relation between two graphs. It does not exclude either graph individually.
+
+## Where uniform repair fails
+
+[Counter11.lean](lean/Counter11.lean) rules out automatic repair for every $p\ge5$ at arbitrarily late roots with no prime power from $k-W$ through $k+6p-2$, for any fixed $W$. [Fixed11.lean](lean/Fixed11.lean) gives exponentially many separated examples when the right endpoint is shortened and $p$ is sufficiently large. See [the parameters and proofs](Families.md). The repair criterion above only requires arbitrarily late successes for each p.

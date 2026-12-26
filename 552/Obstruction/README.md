@@ -2,11 +2,12 @@
 
 This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean project includes the following results.
 
+* **[Many separated examples and a counting criterion](Families.md).** For every fixed $c\ge18$ there are arbitrarily large $k$ with at least $k^{k^2}$ loss-$c$ graphs having $2(c-17)$ clique classes. Every pair differs in more than $2k^2$ undirected edges after every relabeling. This holds even with no prime powers in $[k-W,k+c-17]$ for any fixed $W$. The [fixed-loss counting test](lean/Criterion11.lean) is equivalent to unbounded Ramsey savings.
 * **[A deletion obstruction proportional to the loss](Robust.md).** Under $4B+2p+3\le c$ and $418c^2\le k$, a loss-c regular graph with $2(c-B)$ specified clique classes in its defect graph must lose at least $ck^2/14$ undirected edges to reach a four-cycle-free graph of minimum degree $k-p$, with unrestricted edge additions. [Repair11.lean](lean/Repair11.lean) gives an equivalent formulation of the open problem.
 * **[Examples at consecutive orders](Interval.md)** and **[the longer interval](Layers.md)** use fields of characteristic two. Lean proves both interval theorems given the field, and supplies an infinite tower of actual fields. The longest range reaches $q^2+d-1$ when $q/2<d\le q-2$ and d is even.
 * **[Sharp incidence mismatch](Sharp.md)** and the finite multiplicity criterion below restrict how potential witnesses can be built.
 
-**Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives an exponential lower bound within each of the intervals below and a fixed-loss counting criterion. That argument uses the permanent bound and a separate proof about relabelings. The Lean family theorem below proves the finite multiplicity criterion independently of the counting argument.
+**Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives sharper single-parent asymptotics and simultaneous packing across intervals. The [formal counting proof](Families.md) uses elementary deletion and works independently of the permanent argument.
 
 ## Sharp incidence mismatch
 
@@ -88,6 +89,8 @@ $\frac{(2c+1)^2(k+c+1)}{16}$
 ordered entries, including diagonal entries. At $q>k+c$ in this range, the total incidence count is already less than $N(d-1/4)$. At the critical order $q=k+c$, the matching construction shows why allowing deletions makes a difference. No plane embedding is assumed in the walk and cut results.
 
 ## Replay
+
+The combined project imports 257 Lean modules and audits 163 declarations in its two entry points. The [GitHub workflow](../../.github/workflows/erdos-552-lean.yml) verifies the input hashes and compares the fresh Linux transcript with the committed replay after the platform line.
 
 The [clean build record](replay.log) ends with a successful fresh kernel replay. From this directory `shasum -a 256 -c SHA256SUMS` checks each input, both module lists, the verification script and the recorded log. The written notes and JavaScript experiments are independent of the Lean build.
 
