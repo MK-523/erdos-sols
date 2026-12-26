@@ -39,6 +39,12 @@ The reason is that any edge of $D$ can serve as Alice's winning opening, by perm
 
 There is also a simultaneous necessary condition. Choose any surviving edge $f$ as the first move. [`star_replies`](Erdos778/Star.lean) gives a partition with the correct alternating move counts, with $f$ on the first player's side and equal final scores. Adding $D$ to **either** side separately must raise that side's score by one. This is an existence statement about a partition. It does not say every play ends with that property.
 
+## A common winning move
+
+[Collision.lean](Erdos778/Collision.lean) proves a second necessary condition for an Alice win. At a given position, ask separately whether each color could force a **strict** win if given the next turn. When each has a winning move and those moves differ, play both. Each side sees the other move as a reply to its own, so the property persists. The Lean theorem `Collision.necessary` shows that some balanced position reachable by these rounds must have exactly one winning move for each player, the same edge for both.
+
+[An explicit position on fourteen vertices](K14Obstruction.md) exhibits this phenomenon even under an involution exchanging colors. Its 2,048 completions are checked by a [standalone JavaScript program](check-k14-obstruction.js). The example starts with assigned edges. It does not establish reachability by such a history from the empty board.
+
 ## Connection to the original game
 
 [Bridge.lean](Erdos778/Bridge.lean) includes the board and minimax definitions from [Formal Conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/ba098c2f3af17e98e35a4a5f0ed8f207ef4be685/FormalConjectures/ErdosProblems/778.lean), under the [Apache 2.0 license](LICENSE-FormalConjectures). The theorem `firstWins_iff` converts the one-edge game from any position with exact remaining fuel. Its corollary `unbiased_iff` covers the initial position for any payoff. The translation uses that a legal nonempty move with bias one is a singleton.

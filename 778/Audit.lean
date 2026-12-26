@@ -1,3 +1,4 @@
+import Erdos778.Collision
 import Erdos778.Star
 import Erdos778.ExecAgree
 import Erdos778.Openings
@@ -47,3 +48,4 @@ open Erdos778
 #print axioms grant_all
 #print axioms star_second
 #print axioms star_replies
+#print axioms Collision.necessary

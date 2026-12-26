@@ -8,3 +8,4 @@ import Erdos778.Openings
 import Erdos778.FastExec
 import Erdos778.ExecAgree
 import Erdos778.Star
+import Erdos778.Collision
