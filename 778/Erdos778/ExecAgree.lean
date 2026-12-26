@@ -113,6 +113,7 @@ private theorem verifyRow_eq : Exec.verifyRow Bits.fours Bits.fiveMasks = Bits.v
   unfold Exec.verifyRow Bits.verifyRow
   simp only [reds_eq, blues_eq, start_eq, jump_eq, alive_eq, positions_eq, free_eq,
     answer_eq, claim_eq]
+  first | rfl | congr 2 <;> first | rfl | apply Subsingleton.elim
 
 theorem fast_iff (a : ByteArray) (r b : ℕ) :
     Exec.verifyOpening Bits.fours Bits.fiveMasks a r b = Bits.verifyOpening a r b := by
