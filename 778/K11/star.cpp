@@ -76,7 +76,8 @@ struct Solver{
  vector<U> goals,extra;
  U possible=0;
  int calls=0,budget,width=45,guards=0,success=0;
- int stopDepth=16;
+ int stopDepth=16,guardLimit=1200,current=0;
+ int first=0;
  // Necessary before commencing an attack with four moves left.
  bool canFinish(U r,U b,int moves){
    Attack h(r,b,goals);
@@ -109,7 +110,7 @@ struct Solver{
  }
  // Alice moves next. Check every dangerous edge, with an explicit blue response.
  bool guard(U r,U b,int d){
-   if(++calls>budget)return false;
+   if(++calls>budget||++current>guardLimit)return false;
    guards++;
    Safety h(r,b,extra);
    if(h.bad||h.threat)return false;
@@ -131,29 +132,32 @@ struct Solver{
  bool bob(U r,U b,int d){
    if(++calls>budget)return false;
    Attack f(r,b,goals);
+   if(d>=4&&pc(b)==1 && !(possible&b) && !canFinish(r,b,4) && d==4)return false;
    if(!d||(!f.now&&(d==1||(d==2&&!f.fork))))return false;
    Safety h(r,b,extra);
    if(h.bad)return false;
    if(f.now&&h.p+h.h<1024)return true;
    if(d>=2&&f.fork&&h.p+3*h.h<1024)return true;
    Moves blue;
-   blue.opt=h.threat?h.threat:((d<=4?possible:F)&~(r|b));
+   blue.opt=h.threat?h.threat:(((d<=4&&(!f.now && !f.fork))?possible:F)&~(r|b));
    if(d==1)blue.opt&=f.now;
    if(d==2&&!f.now)blue.opt&=f.fork;
    for(int i=0;i<E;i++){
      U x=bit(i);
-     blue.key[i]=h.g[i]+((f.now&x)?100000:(f.fork&x)?5000:f.nb[i]?1000:0)+8*f.base[i];
+     blue.key[i]=h.g[i]+((f.now&x)?100000:(f.fork&x)?5000:f.nb[i]?1000:0)+(first==0?10:first==1?0:35)*f.base[i];
+     if(d>4 && !b && h.p>=875 && h.g[i]>=h.h*9/10)blue.key[i]+=1500;
    }
    int tried=0;
    while(blue.opt&&calls<budget){
      int i=blue.take();U x=bit(i),c=b|x;
      if(f.now&x){
        if(h.p-h.g[i]+h.h<1024)return true;
-       if(guard(r,c,stopDepth))return true;
+       current=0;if(guard(r,c,stopDepth))return true;
        continue;
      }
      Attack g(r,c,goals);
      if((d==3&&g.stops)||(d==2&&pc(g.now)<2))continue;
+     if(d==5 && !b && !(possible&x) && !canFinish(r,c,4))continue;
      if(d==4 && g.stops){
        bool winnable=true;
        for(U z=g.stops&possible&~(r|c);z;z&=z-1)
@@ -161,6 +165,7 @@ struct Solver{
        if(!winnable)continue;
      }
      if(++tried>width)break;
+     if(d>4&&!b&&tried>10)break;
      Moves red;red.opt=F&~(r|c);
      for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
      bool ok=true;
@@ -206,53 +211,78 @@ void report(){
  }
  fflush(stdout);
 }
+
+map<State,bool> memo;
+int mode=0,shift=0;
+long long limit=230000000;
+bool solve(State key){
+ auto [r,Y,S]=key;
+ int t=pc(Y);
+ if(total>limit)return false;
+ auto it=memo.find(key);if(it!=memo.end())return it->second;
+ auto out=[&](bool ok){
+    if(!ok&&total<=limit&&hard++<40)
+       printf("fail Y=%d S=%d R=%llu calls=%lld\n",Y,S,(unsigned long long)r,total);
+    memo[key]=ok;
+    return ok;
+ };
+ Stats&s=stats[t][pc(r)];s.tried++;
+ if(t==1&&pc(S)==2&&shift)return out(solve(normal(3,1,0)));
+ auto test=[&](int d,int budget,int variety,int guards){
+    Solver a(Y,S,budget);a.first=variety;a.guardLimit=guards;
+    bool ok=a.bob(r,0,d);
+    if(a.calls>a.budget)s.tmo++;
+    s.used+=a.calls;total+=a.calls;gs+=a.guards;
+    if(ok)s.ok++;
+    return ok;
+ };
+ if(t>=5){
+   if(test(4,cutoff,0,2400))return out(true);
+   if(test(5,t==5?cutoff:2*cutoff,1,400))return out(true);
+ }
+ vector<pair<int,int>> opts;
+ for(int i=0;i<10;i++)if(!((Y|S)>>i&1)){
+   int cost=0;
+   for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))
+     cost+=((mode&&t<5)?10:-10)+100*(Y>>k&1)+(S>>k&1);
+   opts.emplace_back(cost,i);
+ }
+ sort(opts.begin(),opts.end());
+ if(t>=6 && (opts.empty()||t>=phaseLimit)){
+   if(test(5,10*cutoff,2,5000)||test(6,12*cutoff,0,1500))return out(true);
+ }
+ if(t<phaseLimit){
+  for(auto [cost,i]:opts){
+    int B=Y|(1<<i);
+    vector<pair<int,State>> children;
+    for(int k=0;k<10;k++)if(!((B|S)>>k&1))children.emplace_back(-1,normal(r,B,S|(1<<k)));
+    for(U z=F^r;z;z&=z-1){
+      int j=ix(z);
+      int priority=10*pc(B&sm[j]);
+      for(U h=r;h;h&=h-1)priority+=pc(sm[ix(h)]&sm[j]);
+      children.emplace_back(priority,normal(r|(z&-z),B,S));
+    }
+    sort(children.rbegin(),children.rend());
+    children.erase(unique(children.begin(),children.end()),children.end());
+    bool ok=true;
+    for(auto &k:children)if(!solve(k.second)){ok=false;break;}
+    if(ok)return out(true);
+    if(total>limit)return false;
+  }
+ }
+ if(t>=5 && !opts.empty() && t<phaseLimit){
+   if(test(5,10*cutoff,2,5000)||test(6,12*cutoff,0,1500))return out(true);
+ }
+ s.dead++;
+ return out(false);
+}
 int main(int argc,char**argv){
  init();
  if(argc>1)cutoff=atoi(argv[1]);
  if(argc>2)phaseLimit=atoi(argv[2]);
- map<State,int> now;now[{0,0,1}]=1;
- for(int t=0;t<=phaseLimit;t++){
-   map<State,int> next;
-   int dead=0;
-   for(const auto &entry:now){
-     auto [r,Y,S]=entry.first;
-     Stats &s=stats[t][pc(r)];
-     s.tried++;
-
-     if(t==1 && pc(S)==2){
-       // After red y0, blue y1, red y2, use vertex 1 as center.
-       // The two red edges are in the core sharing its only blue leaf.
-       r=3;Y=1;S=0;
-     }
-     if(t>=5){
-       Solver g(Y,S,t==5?2*cutoff:cutoff);
-       bool ok=g.bob(r,0,4);
-       total+=g.calls;s.used+=g.calls;gs+=g.guards;
-       if(g.calls>g.budget)s.tmo++;
-       if(!ok && (pc(r)<=4 || t==5 || t==6 || t==7)){
-         Solver h(Y,S,(t==6?3:1)*cutoff);
-         ok=h.bob(r,0,5);
-         total+=h.calls;s.used+=h.calls;gs+=h.guards;
-       }
-       if(ok){s.ok++;continue;}
-     }
-     int best=10000,j=-1;
-     for(int i=0;i<10;i++)if(!((Y|S)>>i&1)){
-        int cost=0;
-        for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))cost+=-10+100*(Y>>k&1)+(S>>k&1);
-        if(cost<best)best=cost,j=i;
-     }
-     if(j<0||t==phaseLimit){
-       s.dead++;hard++;
-       if(dead++<12 || j<0)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
-       continue;
-     }
-     int B=Y|(1<<j);
-     for(int k=0;k<10;k++)if(!((B|S)>>k&1))next[normal(r,B,S|(1<<k))]++;
-     for(U z=F^r;z;z&=z-1)next[normal(r|(z&-z),B,S)]++;
-   }
-   printf("level %d cases %zu children %zu dead %d time %.2f\n",t,now.size(),next.size(),dead,double(clock())/CLOCKS_PER_SEC);fflush(stdout);
-   now.swap(next);
- }
+ if(argc>3)shift=atoi(argv[3]);
+ if(argc>4)mode=atoi(argv[4]);
+ bool won=solve({0,0,1});
+ printf("SUCCESS %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
  report();
 }
