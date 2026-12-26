@@ -32,8 +32,8 @@ jobs:
       - name: Build, audit and replay
         working-directory: '778'
         run: |
-          lake build Erdos778.RootBlock
-          lake env leanchecker -v Erdos778.RootBlock
+          lake build Erdos778.ExactRoot
+          lake env leanchecker -v Erdos778.ExactRoot
       - name: Check the blocking strategy
         working-directory: '778'
         run: |
