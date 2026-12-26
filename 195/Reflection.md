@@ -49,4 +49,4 @@ At least $n$ indices give the same case. In each case all candidate steps have t
 
 ## Verification
 
-[Reflection.lean](Reflection.lean) contains the reflection alternative as `cover`. Lean checked that theorem in the original working file using only standard axioms. This copy was transcribed from the checked proof and needs a fresh run of `lean 195/Reflection.lean` from the parent directory to confirm the transcription. The counting and density deductions above are written proofs.
+[Reflection.lean](Reflection.lean) contains the reflection alternative as `cover`. The checked-in file passed a clean Lean 4.33.1 run, with only standard axioms. The counting and density deductions above are written proofs.
