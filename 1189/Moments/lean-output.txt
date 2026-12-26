@@ -1,0 +1,31 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Avoidance
+'E1189.Moments.z_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.good_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spare
+'E1189.Moments.spare_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.good_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.spare_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Spread1189
+'E1189.Moments.spread_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Symmetric1189
+'E1189.Moments.elem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Contraction1189
+'E1189.Moments.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.expression_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Moments1189
+'E1189.Moments.z_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.spare_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.elem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.spread_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.expression_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.rational_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.catalog_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.catalog_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Moments.reciprocal_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+All six modules compiled.

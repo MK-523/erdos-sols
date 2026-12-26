@@ -1,0 +1,95 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking AnchorBarrier
+'E1189.Barrier.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.possible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AnchorInteger
+'E1189.Barrier.Split.write' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.Split.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.Change.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.Change.irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ArithmeticGap
+'E1189.ArithmeticGap.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticGap.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticGap.on_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockCount
+'E1189.BlockCount.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.match_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Histogram
+'E1189.BlockCount.key_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.census_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeparateSum
+'E1189.Grouped.separate_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoPivot
+'E1189.Barrier.must_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.no_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PivotRows
+'E1189.Grouped.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PoolScale
+'E1189.Grouped.pool_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.pool_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RecordBound
+'E1189.BlockCount.records_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.records_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.records_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.records_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GroupedCount
+'E1189.Grouped.batch_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.formula_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Example63
+'E1189.Grouped.Example63.key_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.family_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.one_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.batch_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Domain1189
+'E1189.Grouped.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoxScale
+'E1189.Grouped.box_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.pool_sub_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.box_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.box_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoxMember
+'E1189.Grouped.box_iff_with' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.box_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerAllowance
+'E1189.Grouped.covers_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.allowance_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Typical1189
+'E1189.Grouped.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.typical_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseHistogram
+'E1189.BlockCount.sparseCensus_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseSplit
+'E1189.Grouped.tails_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.split_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PackedCensus
+'E1189.Grouped.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.eval_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.packed_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.packed_typical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grouped1189
+'E1189.Barrier.Change.irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Barrier.no_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.ArithmeticGap.score_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.BlockCount.records_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.family_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.family_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.one_record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.Example63.batch_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.typical_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.relative_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.packed_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.evaluations_upper_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.packed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Grouped.packed_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 21 modules compiled.

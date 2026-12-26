@@ -1,0 +1,7 @@
+[0,32)  462 five-sets in 2..12 and all smaller sets  covers={(2, 3, 4, 6, 12): (24, 24, 24)}
+[0,24)  64 subsets  192 signed sums agree with direct counts
+S=(2, 3, 4, 6)  (Z0,Z1,Z2)=(0, 0, 0)
+S=(2, 3, 4, 6, 12)  (Z0,Z1,Z2)=(24, 24, 24)
+S=(2, 3, 4, 6, 12, 24)  (Z0,Z1,Z2)=(576, 600, 624)
+k=5  Z1 moments=(24, 576)  gap moments=(0, 0)  count in V=1
+k=6  Z1 moments=(600, 360000)  gap moments=(24, 576)  count in V=0
