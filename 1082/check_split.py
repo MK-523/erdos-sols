@@ -53,3 +53,4 @@ def read(name):
 
 if __name__=="__main__":
     check(read("positive.txt"),F(351,1000),F(1,3),500,100)
+    check(read("positive4.txt"),F(3514,10000),F(1,3),333,144)
