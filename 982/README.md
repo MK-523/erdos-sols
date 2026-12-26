@@ -4,14 +4,15 @@
 
 Write $D(p)$ for the number of distinct positive distances from $p$ to a finite planar set $P$ of size $n$. Must some vertex of every strictly convex $n$-gon satisfy $D(p)\ge\lfloor n/2\rfloor$?
 
-**Status.** Partial results. The strongest proposed general bound here is $\lceil 4157n/10000-1/4\rceil$. An additional integer argument improves this guarantee by one at twelve orders, including 22 and 24. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
+**Status.** Partial results. The strongest proposed general bound here is $\lceil 4157n/10000-1/4\rceil$. An additional integer argument improves this guarantee by one at fifteen orders, including 22 and 24. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
 
 ## Research notes
 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
 | Arbitrary strictly convex polygon | [Consolidated proof](Piecewise.md) of $\lceil 0.4157n-1/4\rceil$ | [Exact checker](checkPiecewise.py), partial Lean proofs below |
-| $n=22,24,27,34,39,46,51,63,75,92,104,116$ | [Integer bounds](Orders.md) of $10,11,12,15,17,20,22,27,32,39,44,49$ respectively | [Integer checker](checkOrders.py), [hand proof for 22](TwentyTwo.md) and [rank proof for 24](TwentyFour.md) |
+| $n=22,24,27,34,39,46,51,58,63,75,87,92,104,116,128$ | [Integer bounds](Orders.md) of $10,11,12,15,17,20,22,25,27,32,37,39,44,49,54$ respectively | [Integer checker](checkOrders.py), [hand proof for 22](TwentyTwo.md) and [rank proof for 24](TwentyFour.md) |
+| $n=26$ with at least two contact arcs of ten or more edges | [At least twelve distances](TwentyFour.md#5-extension-to-a-restricted-class-at-order-26) | [Rank chains](checkRanks.cjs) and integer checker |
 | $2m$ vertices with enclosing contacts forming an acute triangle and separating arcs of $m-1,m-1,2$ edges, $m\ge4$ | [At least one sharp pin](Saturated.md), including arcs of $10,10,2$ at order 22, plus a restriction on $10,9,3$ | Written proof |
 | $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge 10^{100} L$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and [explicit estimates](EffectiveAnnulus.md) | Written proof |
 | Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
@@ -51,7 +52,7 @@ lake update
 lake build
 ```
 
-The [ten-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51912503754) passed. The geometric input to the general bound is still a written argument. The 370 rectangles and 64 encoded choices of quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
+The [ten-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51913949689) passed. The geometric input to the general bound is still a written argument. The 370 rectangles and 64 encoded choices of quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
 
 * [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
 * [Arm.lean](Arm.lean) proves the discrete gain from vertices and open edges in the quarter-offset proof, starting from the integer row counts.
