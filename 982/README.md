@@ -4,13 +4,14 @@
 
 Write $D(p)$ for the number of distinct positive distances from $p$ to a finite planar set $P$ of size $n$. Must some vertex of every strictly convex $n$-gon satisfy $D(p)\ge\lfloor n/2\rfloor$?
 
-**Status.** Partial results. The strongest proposed general bound here is $\lceil 4157n/10000-1/4\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
+**Status.** Partial results. The strongest proposed general bound here is $\lceil 4157n/10000-1/4\rceil$. An additional integer argument improves this guarantee by one at nine orders, including 22. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
 
 ## Research notes
 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
 | Arbitrary strictly convex polygon | [Consolidated proof](Piecewise.md) of $\lceil 0.4157n-1/4\rceil$ | [Exact checker](checkPiecewise.py), partial Lean proofs below |
+| $n=22,27,34,39,46,51,63,75,92$ | [Integer bounds](Orders.md) of $10,12,15,17,20,22,27,32,39$ respectively | [Integer checker](checkOrders.py) and [hand proof for 22](TwentyTwo.md) |
 | $2m$ vertices with enclosing contacts forming an acute triangle and separating arcs of $m-1,m-1,2$ edges, $m\ge4$ | [At least one sharp pin](Saturated.md), including arcs of $10,10,2$ at order 22, plus a restriction on $10,9,3$ | Written proof |
 | $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge 10^{100} L$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and [explicit estimates](EffectiveAnnulus.md) | Written proof |
 | Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
@@ -19,7 +20,7 @@ Write $D(p)$ for the number of distinct positive distances from $p$ to a finite 
 
 The [reconstruction theorem](Reconstruction.md) extends the field criterion for one sharp pin to ratios of repeated lengths alone. In a counterexample the coordinates up to similarity can be recovered using at most $3n-6$ edges whose lengths repeat at an endpoint. [Further criteria](Val.md) use the rotations of tied pairs, the squared-distance form, and angles at a contact of the enclosing circle.
 
-The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. For example, at $n=32$ the proposed estimate gives 14 compared with 13 from $\lceil0.41525n-1/2\rceil$. At $n=22$ both estimates give 9, whereas the target is 11. The proof builds on [Yüksel’s bisector argument](https://github.com/dorukyksl/erdos-982-general-bound/blob/main/PROOF.md). The [consolidated proof](Piecewise.md) and [one exact checker](checkPiecewise.py) cover all orders directly. The earlier estimates and refinements are retained to document the development. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
+The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. For example, at $n=32$ the proposed estimate gives 14 compared with 13 from $\lceil0.41525n-1/2\rceil$. At $n=22$ both general estimates give 9. The separate [integer proof](TwentyTwo.md) gives 10, one short of the target of 11. The proof builds on [Yüksel’s bisector argument](https://github.com/dorukyksl/erdos-982-general-bound/blob/main/PROOF.md). The [consolidated proof](Piecewise.md) and [one exact checker](checkPiecewise.py) cover all orders directly. A [study of the limiting inequalities](Limits.md) identifies exact scalar obstructions and derives additional geometric corrections. The earlier estimates and refinements are retained to document the development. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
 
 Here $a,b$ are the minimum and maximum radii about any common center, $s$ is the minimum separation and a sharp pin reaches $\lfloor n/2\rfloor$. The [fixed-factor proof](FixedAnnulus.md) and the [independent rotation argument](AnyAnnulus.md) address fixed $L$ for sufficiently large $n$. The [growing-factor proof](GrowingAnnulus.md) also covers $L=o(n)$.
 
@@ -42,6 +43,7 @@ python3 -B checkEight.py
 python3 -B checkJoint.py
 python3 -B checkTails.py
 python3 -B checkPiecewise.py
+python3 -B checkOrders.py
 python3 -B checkSixPins.py
 python3 -B checkWeightedPins.py
 python3 -B checkNine.py
