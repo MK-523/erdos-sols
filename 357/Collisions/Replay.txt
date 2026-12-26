@@ -1,4 +1,4 @@
-Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
 Checking the integer part of ../ListEntropy.lean
 'Count357.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Count357.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,4 +98,134 @@ Checking ManyScales
 Checking Reciprocal
 'Credit357.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.reciprocal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeneralRuns
+'Credit357.gen_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.gen_block_sum' depends on axioms: [propext, Quot.sound]
+'Credit357.gen_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunCount
+'Credit357.survivor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Offset
+'Credit357.length_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.offset_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RunSum
+'Credit357.run_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.run_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.run_sum_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.run_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LongScales
+'Credit357.offset_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.offset_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtendedRuns
+'Credit357.twice_run_offsets' depends on axioms: [propext, Quot.sound]
+'Credit357.interval_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.extended_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExtendedCount
+'Credit357.wide_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ratios
+'Credit357.wide_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.multipliers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ratio_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WideArithmetic
+'Credit357.wide_sum_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.wide_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.wide_optimize' depends on axioms: [propext, Quot.sound]
+'Credit357.wide_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.wide_quadratic_2048' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HighInterval
+'Credit357.ratio_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.interval_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cubic
+'Credit357.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.cubic_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.dense_patch_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Progression
+'Credit357.cell_consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.cell_block_sum' depends on axioms: [propext, Quot.sound]
+'Credit357.centered_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APLabels
+'Credit357.cell_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.cell_multipliers_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CellCount
+'Credit357.cell_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CellArithmetic
+'Credit357.cell_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.cell_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APMatches
+'Credit357.ap_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APDensity
+'Credit357.ap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ap_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ap_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APCubic
+'Credit357.ap_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ap_cubic_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ap_defect_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ProgressionErrors
+'Credit357.cellHoles_subset_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.defects_le_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.ap_many_edits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking APStretch
+'Credit357.clean_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.affine_stretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stride
+'Credit357.stride_increasing' depends on axioms: [propext, Quot.sound]
+'Credit357.subsequence_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.stride_bound_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.stride_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Slices
+'Credit357.slice_diff' depends on axioms: [propext, Quot.sound]
+'Credit357.slice_increasing' depends on axioms: [propext, Quot.sound]
+'Credit357.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.slice_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpanSum
+'Credit357.span_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PieceArithmetic
+'Credit357.piece_arithmetic' depends on axioms: [propext, Quot.sound]
+Checking Piece
+'Credit357.piece_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Pieces
+'Credit357.pieces_square_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.pieces_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.pieces_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Periodic
+'Credit357.periodic_group' depends on axioms: [propext, Quot.sound]
+Checking PeriodicPieces
+'Credit357.periodic_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.periodic_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PieceThreshold
+'Credit357.periodic_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.periodic_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QFibers
+'Credit357.quotient_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.quotient_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QWindows
+'Credit357.window_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QSelect
+'Credit357.quotient_bound_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QSymmetry
+'Credit357.symmetric_sum' depends on axioms: [propext, Quot.sound]
+'Credit357.progression_symmetry' depends on axioms: [propext, Quot.sound]
+'Credit357.progression_centered_sum' depends on axioms: [propext, Quot.sound]
+Checking QDyadic
+'Credit357.q_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Dilates
+'Credit357.dilate_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.escape_gcd' depends on axioms: [propext, Quot.sound]
+'Credit357.dilate_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QSieve
+'Credit357.odd_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.q_force' depends on axioms: [propext, Quot.sound]
+Checking QDensity
+'Credit357.escape_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.many_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking QCenters
+'Credit357.centered_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.centered_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.window_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.gap_symmetry' depends on axioms: [propext, Quot.sound]
+'Credit357.changes_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.changes_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.grouped_changes_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.linear_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean replay passed
