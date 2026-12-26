@@ -1,6 +1,6 @@
 # Erdős 1082 · Distinct distances without collinear triples
 
-[Problem statement](https://www.erdosproblems.com/1082) · [Uniform bound](Uniform19.md) · [Affine bound](Paired.md) · [Earlier checks](verify.py)
+[Problem statement](https://www.erdosproblems.com/1082) · [Uniform bound](SixSeventeenths.md) · [Affine bound](Affine354.md) · [Sharp concentric-circle theorem](AllRadii.md) · [Earlier checks](verify.py)
 
 Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (i) asks whether the number $D(P)$ of distinct positive distances is at least $\lfloor n/2\rfloor$. **The general question is unresolved here.** The stronger pinned assertion in part (ii) has a known counterexample.
 
@@ -27,8 +27,10 @@ These are computer-assisted arguments for review. They build on [Yuxuan Zhou's e
 8. [Coupled.md](Coupled.md) gives a separate proof of the affine bound for every order from two onward. It relates the degree of a point at a given distance to the vector and radius sums of its neighbors. The exact certificate checks 185,976 boxes.
 9. [CenteredTail.md](CenteredTail.md) accounts for the cost of balancing large radii by small ones. Seven finite orders suffice for the uniform estimate $13n/37$.
 10. [Paired.md](Paired.md) strengthens the truncation and certifies $0.353n-1/3$ for all $n\ge2$. [Order37.md](Order37.md) separately gives at least 14 distances for 37 points, using the diameter and three identities at each pin.
-11. [Uniform19.md](Uniform19.md) proves the stated uniform bound with a shorter sparse diameter proof and fourteen remaining orders.
+11. [Uniform19.md](Uniform19.md) proves the earlier $19n/54$ bound with a shorter sparse diameter proof and fourteen remaining orders.
 12. [Order54.md](Order54.md) gives at least 20 distances on 54 sites. [Tangent.md](Tangent.md) reduces the uniform $0.3525n$ estimate to thirteen orders between 71 and 196.
+13. [Affine354.md](Affine354.md) proves the current affine bound directly with 59 intervals and 421,515 boxes. [Orders196.md](Orders196.md) treats the intermediate orders using information about the diameter.
+14. [SixSeventeenths.md](SixSeventeenths.md) proves the current uniform estimate, using the previous bounds and a single new local certificate for the last four orders.
 
 The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
 
@@ -44,6 +46,9 @@ node check_37.cjs
 node check_uniform19.cjs
 node check_54.cjs
 node check_tangent.cjs
+node check_affine354.cjs
+node check_196.cjs
+node check_617.cjs
 ```
 
 The JavaScript verifiers were tested in V8 with the repository inputs in memory. The paired, order 37 and uniform 19 checks cover 298,023 boxes, 210,632 boxes and 73,331 terminal triangles respectively. [search_coupled.cjs](search_coupled.cjs) illustrates the numerical coefficient search and is unnecessary for verification.
@@ -69,7 +74,7 @@ In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.
 * [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
 * [Motion.md](Motion.md) gives a necessary condition involving concentric circles when a positive fraction satisfies the spatial hypothesis in the note. [RadiusTradeoff.md](RadiusTradeoff.md) gives a bound on one circle in terms of the number of radii around its center and treats a bounded-multiplicity case.
 * [SpatialTransfer.md](SpatialTransfer.md), [RotationRank.md](RotationRank.md) and [Center.md](Center.md) give proposed structural restrictions on growing counterexamples, conditional on transferring parts of Avezzano's preprint. These include a common center for all isometries taking any fixed positive fraction of sites into the set, and rotations of bounded rank.
-* [Classification.md](Classification.md) gives a sharp leading constant of $9/8$ for three positive radii about one center and a construction attaining it. [Superlinear.md](Superlinear.md) proposes that $D(P)/n$ tends to infinity whenever every circle contains $o(n)$ sites, using the spatial transfer. Together these would force boundedly many concentric circles for any fixed linear bound on distances.
+* [AllRadii.md](AllRadii.md) gives the sharp leading constant $(R-1)/2+2^{-R}$ for any fixed number $R$ of occupied positive radii about a point, with equality and stability results for angular differences. [Classification.md](Classification.md) gives a sharp leading constant of $9/8$ for three positive radii about one center and a construction attaining it. [Superlinear.md](Superlinear.md) proposes that $D(P)/n$ tends to infinity whenever every circle contains $o(n)$ sites, using the [spatial transfer and its review](TransferReview.md). Together these would force boundedly many concentric circles for any fixed linear bound on distances.
 * [Asymptotic.md](Asymptotic.md) derives the half bound for sufficiently large orders under the stated preprint inputs. This supplies an alternative route to a conclusion already proposed by Zhou. No starting order is obtained.
 * [RankGraph.md](RankGraph.md) uses intersections of cosine-law curves to restrict orbit sizes on radii of bounded multiplicative rank.
 * [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
