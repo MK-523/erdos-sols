@@ -12,6 +12,7 @@ import Net11Cover
 import Positive552
 import Net11Ramsey
 import Select11
+import Counter11
 
 #print axioms E552.Network.recover_input
 #print axioms E552.Network.decoded_correct
@@ -95,3 +96,6 @@ import Select11
 #print axioms Square.Layers.towerInterval
 #print axioms Square.Layers.squares
 #print axioms Square.Layers.twoFifths
+#print axioms E552.Robust.towerResists
+#print axioms E552.Robust.simultaneous
+#print axioms E552.Robust.failures
