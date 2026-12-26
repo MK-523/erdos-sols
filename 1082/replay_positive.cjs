@@ -1,4 +1,4 @@
-// Replay the integer polynomial inequalities in Positive.md and UniformSplit.md.
+// Replay the integer polynomial inequalities in Positive.md, UniformSplit.md and CenteredTail.md.
 // Only the proposal of weights uses floating point. All acceptance tests are exact.
 // This module takes the numerical records as text, without additional dependencies.
 function replay(input, first = 0, last = Infinity) {
@@ -72,7 +72,7 @@ function replay(input, first = 0, last = Infinity) {
     const fields=line.slice(1,-1).split(', ').map(BigInt)
     const finite=fields.length===19
     const [lo,hi]=finite ? fields.splice(0,2) : [0n,0n]
-    ensure(fields.length===17 && (!finite || (57n<=lo && lo<=hi && hi<=755n)))
+    ensure(fields.length===17 && (!finite || (37n<=lo && lo<=hi && hi<=755n)))
     const [l,s,th,sig,,t,T,Z,h,a,b,c,e,f,G,k,eta]=fields
     ensure(l>=0n && l<s && s<=S && th>=0n && th<S && sig>=0n)
     ensure(G>0n && t>0n && T>t && Z>=S && k>=0n && eta>=0n)
@@ -130,7 +130,8 @@ function replay(input, first = 0, last = Infinity) {
     }
     if (!finite) visit([[Z,0n,S],[Z,0n,0n],[0n,Z,0n]],true)
     else if (6n*quad(Z-S)<T*min(hi*s,(hi-6n)*S)) {
-      ensure(Z>=5n*S && 8n*quad(Z-S)>=hi*T*S)
+      ensure((Z>=5n*S && 8n*quad(Z-S)>=hi*T*S) ||
+             (Z>=2n*S && 7n*quad(Z-S)>=hi*T*S))
       const end=S+sqrt((hi-6n)*T*S/6n)+1n
       ensure(6n*quad(end-S)>=(hi-6n)*T*S)
       visit([[Z,0n,S],[end,0n,S],[0n,end,0n]],true,lo)
