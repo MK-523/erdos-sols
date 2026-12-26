@@ -151,4 +151,132 @@ theorem matchChild {M u v : Nat} {i x a b c d : Int}
   unfold Candidate at *
   omega
 
+theorem classify {t : Int → Nat} {M m L n : Nat} {r i x : Int}
+    (inj : Function.Injective t) (old : ∀ a b : Int, a.natAbs < 6*m → M ≤ b.natAbs → t a < t b)
+    (hr : 0 ≤ r) (kr : r ≤ 1)
+    (core : ∀ a : Int, a.natAbs ≤ M+6*m → t a ≤ L)
+    (bound : ∀ a, t a ≤ L → a.natAbs ≤ n)
+    (e : Eligible M r i x) (tx : t x ≤ L)
+    {a b : Int} {u : Nat} (cand : Candidate M i x u a b)
+    (aa : a=x ∨ a.natAbs < 6*m)
+    (bb : b=x ∨ (M ≤ b.natAbs ∧ b.natAbs ≤ M+6*m))
+    (hc : x.natAbs < (2*b-a).natAbs) (hd : x.natAbs < (3*b-2*a).natAbs) :
+    (Eligible M r i (2*b-a) ∧ t (2*b-a) ≤ L) ∨
+    (Eligible M r i (3*b-2*a) ∧ t (3*b-2*a) ≤ L) ∨
+    Hit t n (a,b) ∨ ∃ p, Edge t M L n r i p ∧ decode t L r i p = (a,b) := by
+  unfold Eligible at e
+  unfold Candidate at cand
+  have ta : t a ≤ L := by rcases aa with h|h; rw [h]; exact tx; exact core _ (by omega)
+  have tb : t b ≤ L := by rcases bb with h|h; rw [h]; exact tx; exact core _ h.2
+  have mb : M ≤ b.natAbs := by omega
+  have na := bound _ ta
+  have nb := bound _ tb
+  by_cases d : t (3*b-2*a) ≤ L
+  · exact .inr (.inl ⟨by unfold Eligible; omega,d⟩)
+  by_cases ab : t a < t b
+  · by_cases c : t (2*b-a) ≤ L
+    · by_cases same : r=i
+      · exact .inl ⟨by unfold Eligible; omega,c⟩
+      right; right
+      by_cases bc : t b < t (2*b-a)
+      · exact .inl ⟨by omega,na,nb,ab,bc,by omega⟩
+      have ne : t b ≠ t (2*b-a) := fun h => by have := inj h; omega
+      refine .inr ⟨(b,2*b-a),⟨by change t (2*b-a)<t b; omega,
+        .inl ⟨tb,c,mb,by omega,by omega,by omega⟩⟩,?_⟩
+      simp [decode,tb,same] <;> omega
+    · right; right
+      by_cases cd : t (2*b-a) < t (3*b-2*a)
+      · exact .inl ⟨by omega,na,nb,ab,by omega,cd⟩
+      have ne : t (2*b-a) ≠ t (3*b-2*a) := fun h => by have := inj h; omega
+      refine .inr ⟨(2*b-a,3*b-2*a),⟨by change t (3*b-2*a)<t (2*b-a); omega,
+        .inr ⟨by omega,by omega,by omega,by omega,by omega,by omega⟩⟩,?_⟩
+      simp [decode,c] <;> omega
+  · have ne : t a ≠ t b := fun h => by have := inj h; omega
+    have small : ¬a.natAbs < 6*m := fun h => ab (old a b h mb)
+    have same : r=i := by omega
+    right; right; right
+    exact ⟨(a,b),⟨by change t b<t a; omega,.inl ⟨ta,tb,by omega,mb,by omega,by omega⟩⟩,
+      by simp [decode,ta,same]⟩
+
+def Ticket (m : Nat) (f : Nat → Int) (out : Nat → Int × Int)
+    (j : Nat) (a b : Int) (z : Nat) :=
+    (∃ k, k<m ∧ f k=2*b-a ∧ z=k+m*j) ∨
+    (∃ k, k<m ∧ f k=3*b-2*a ∧ z=m*m+(k+m*j)) ∨
+    (∃ k, out k=(a,b) ∧ z=2*(m*m)+k)
+
+theorem square {m j k : Nat} (a : j<m) (b : k<m) : k+m*j < m*m := by
+  have := Nat.mul_le_mul_left m (show j+1 ≤ m by omega)
+  rw [Nat.mul_succ] at this
+  omega
+
+theorem single {m M : Nat} {i : Int} {f : Nat → Int} {out : Nat → Int × Int}
+    (dist : Distinct f m)
+    {j u k v z : Nat} (hj : j<m) (hk : k<m)
+    {a b c d : Int} (p : Candidate M i (f j) u a b) (q : Candidate M i (f k) v c d)
+    (s : Ticket m f out j a b z) (w : Ticket m f out k c d z) :
+    j=k ∧ u=v := by
+  rcases s with ⟨l,hl,el,zl⟩|⟨l,hl,el,zl⟩|⟨l,el,zl⟩
+  · have sl := square hj hl
+    rcases w with ⟨h,hh,eh,zh⟩|⟨h,hh,eh,zh⟩|⟨h,eh,zh⟩
+    · obtain ⟨rfl,rfl⟩ := uniquePair hl hh (zl.symm.trans zh)
+      exact ⟨rfl,matchChild p q (.inl (el.symm.trans eh))⟩
+    · omega
+    · omega
+  · have sl := square hj hl
+    rcases w with ⟨h,hh,eh,zh⟩|⟨h,hh,eh,zh⟩|⟨h,eh,zh⟩
+    · have := square hk hh; omega
+    · obtain ⟨rfl,rfl⟩ := uniquePair hl hh (show l+m*j=h+m*k by omega)
+      exact ⟨rfl,matchChild p q (.inr (el.symm.trans eh))⟩
+    · omega
+  · rcases w with ⟨h,hh,eh,zh⟩|⟨h,hh,eh,zh⟩|⟨h,eh,zh⟩
+    · have := square hk hh; omega
+    · have := square hk hh; omega
+    · have eq : l=h := by omega
+      subst h
+      obtain ⟨rfl,rfl⟩ := Prod.mk.inj (el.symm.trans eh)
+      have key := matchPair p q
+      exact ⟨dist _ _ hj hk key.1,key.2⟩
+
+/-- Any lists covering all ordered odd-step progressions with first two
+values in the box and all comparisons violating the proposed parities have
+combined size at least m squared. The lists may contain duplicates. -/
+theorem quadratic {t : Int → Nat} {M m L n E H : Nat} {r i : Int}
+    (inj : Function.Injective t) (pos : 0<m) (size : 6*m ≤ M)
+    (old : ∀ a b : Int, a.natAbs < 6*m → M ≤ b.natAbs → t a < t b)
+    (core : ∀ a : Int, a.natAbs ≤ M+6*m → t a ≤ L)
+    (bound : ∀ a, t a ≤ L → a.natAbs ≤ n)
+    (hr : 0 ≤ r) (kr : r ≤ 1) (hi : 0 ≤ i) (ki : i ≤ 1)
+    (edges : Covers (Edge t M L n r i) E) (hits : Covers (Hit t n) H) :
+    m*m ≤ E+H := by
+  obtain ⟨inv,ei⟩ := edges
+  obtain ⟨ap,ha⟩ := hits
+  let out := fun k : Nat => if k<E then decode t L r i (inv k) else ap (k-E)
+  let g := fun j : Nat => (M:Int) + (1-i-M)%2 + 2*j
+  have dg : Distinct g m := by intro u v hu hv e; unfold g at e; omega
+  have pg : ∀ j, j<m → Eligible M r i (g j) ∧ t (g j) ≤ L := by
+    intro j h
+    refine ⟨?_,core _ ?_⟩ <;> simp only [Eligible,g] <;> omega
+  obtain ⟨f,df,pf,high⟩ := top inj L _ m g dg pg
+  apply grid pos (fun j u z => ∃ a b, Candidate M i (f j) u a b ∧ Ticket m f out j a b z)
+  · intro j u hj hu
+    obtain ⟨e,tx⟩ := pf j hj
+    obtain ⟨a,b,p,aa,bb,c,d⟩ := make size hi ki e hu
+    rcases classify inj old hr kr core bound e tx p aa bb c d with
+      ⟨q,h⟩|⟨q,h⟩|hit|⟨w,invw,eq⟩
+    · obtain ⟨k,hk,eq⟩ := high j hj _ q h c
+      have := square hj hk
+      exact ⟨k+m*j,by omega,a,b,p,.inl ⟨k,hk,eq,rfl⟩⟩
+    · obtain ⟨k,hk,eq⟩ := high j hj _ q h d
+      have := square hj hk
+      exact ⟨m*m+(k+m*j),by omega,a,b,p,.inr (.inl ⟨k,hk,eq,rfl⟩)⟩
+    · obtain ⟨k,hk,eq⟩ := ha _ hit
+      refine ⟨2*(m*m)+(E+k),by omega,a,b,p,.inr (.inr ⟨E+k,?_,rfl⟩)⟩
+      simp [out,eq]
+    · obtain ⟨k,hk,fk⟩ := ei _ invw
+      refine ⟨2*(m*m)+k,by omega,a,b,p,.inr (.inr ⟨k,?_,rfl⟩)⟩
+      simp [out,hk,fk,eq]
+  · rintro j u k v z hj _ hk _ ⟨a,b,p,s⟩ ⟨c,d,q,w⟩
+    exact single df hj hk p q s w
+
+#print axioms quadratic
 end Erdos195.Quadratic
