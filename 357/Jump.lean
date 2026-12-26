@@ -160,22 +160,25 @@ theorem obstruction (a : Thin A) (s : Slow A h L) (l : 0 ≤ L)
   linarith only [p,w,mul_le_mul_of_nonneg_right b (sq_nonneg (A.card:ℝ))]
 
 
-/-- Missing input. The list is strictly increasing but validity is not required. -/
-def Target : Prop :=
+/-- A bound on the total number of difference coincidences, including trivial ones. -/
+def LowEnergy (A : Finset G) : Prop :=
+  hits A A A A 0 ≤ A.card * (A.card + A.card)
+
+/-- Missing input, restricted to low energy. Without this restriction the proposed
+    assertion fails for prefix marks 0, 1, 4, ..., m². See Squares.md. -/
+def LowEnergyTarget : Prop :=
   ∀ d : ℕ, 0 < d → ∃ cutoff, ∀ n ≥ cutoff, ∀ m T,
-    Finish357.StrictData n m T → n < d*m →
+    Finish357.StrictData n m T → n < d*m → LowEnergy (Finish357.points n m T) →
     ∃ (h : ZMod (Finish357.modulus n m)) (L : ℝ), 0 ≤ L ∧
       16*(d:ℝ)*(↑(8*d:ℕ):ℝ)*L ≤ ((m:ℝ)+1)^2 ∧
       Set.InjOn (fun i : ℕ => i • h) ↑(range (8*d)) ∧
       Slow (Finish357.points n m T) h L
 
-theorem sufficient (hyp : Target) : Sublinear := by
+theorem sufficient (hyp : LowEnergyTarget) : Sublinear := by
   intro d hd
   obtain ⟨u,hu⟩ := hyp d hd
   refine ⟨max u (d*(24*d)), fun n hn m T g => ?_⟩
   by_contra! dense
-  obtain ⟨h,L,l,b,inj,s⟩ := hu n (le_trans (le_max_left _ _) hn) m T
-    ⟨g.1,g.2.1,g.2.2.1⟩ dense
   have low : d*(24*d) ≤ n := le_trans (le_max_right _ _) hn
   have big : 24*d < m := Nat.lt_of_mul_lt_mul_left (lt_of_le_of_lt low dense)
   have w := to_marks g
@@ -190,7 +193,11 @@ theorem sufficient (hyp : Target) : Sublinear := by
   have rng : ∀ i ∈ range (m+1), i ≤ m := fun i hi => Nat.le_of_lt_succ (mem_range.mp hi)
   have card : (Finish357.points n m T).card = m+1 :=
     (Finish357.short_card a large rng).trans (card_range _)
-  apply obstruction (A:=Finish357.points n m T) (Finish357.short_thin a large rng) s l hd rfl inj
+  have thin : Thin (Finish357.points n m T) := Finish357.short_thin a large rng
+  have energy : LowEnergy (Finish357.points n m T) := hbound thin _
+  obtain ⟨h,L,l,b,inj,s⟩ := hu n (le_trans (le_max_left _ _) hn) m T
+    ⟨g.1,g.2.1,g.2.2.1⟩ dense energy
+  apply obstruction (A:=Finish357.points n m T) thin s l hd rfl inj
   · rw [card]; omega
   · rw [card,Nat.cast_add,Nat.cast_one]
     have dd : 1 ≤ (d:ℝ) := by exact_mod_cast hd
@@ -202,7 +209,7 @@ theorem sufficient (hyp : Target) : Sublinear := by
   · rw [card,Nat.cast_add,Nat.cast_one]
     exact b
 
-theorem finish (hyp : Target) :
+theorem finish (hyp : LowEnergyTarget) :
     Asymptotics.IsLittleO Filter.atTop (fun n : ℕ => (f n:ℝ)) (fun n : ℕ => (n:ℝ))
       ∧ Subexponential := by
   have s := equivalent.mp (sufficient hyp)

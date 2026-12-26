@@ -2,7 +2,7 @@
 
 For [problem 357](https://www.erdosproblems.com/357), a valid list is a strictly increasing sequence of positive integers at most $n$ whose nonempty consecutive blocks all have different sums. Let $f(n)$ be the largest possible length and $V(n)$ the number of valid lists, including the empty one.
 
-**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. [Jump.lean](Jump.lean) proves an unconditional packing obstruction and a second sufficient criterion. Both estimates proposed as finishing steps are explicit hypotheses. The refinement about the number of large jumps is a written proof.
+**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. [Jump.lean](Jump.lean) proves an unconditional packing obstruction and a second sufficient criterion. Both estimates proposed as finishing steps are explicit hypotheses. The [unrestricted version of the second estimate fails](Squares.md). The refinement about the number of large jumps is a written proof.
 
 ## Current upper bounds
 
@@ -97,9 +97,17 @@ $$
 $$
 whereas $M^4/q>M^2/(2d)$. This proves (2).
 
-**What would finish the problem.** For each fixed $d$, prove that every sufficiently large strictly increasing list with $dm>n$ admits just one $h$ of order at least $8d$ with $L(h)\le M^2/(128d^2)$. That is Jump357.Target. The condition permits the shift to depend on the list. For instance it would suffice to find such an $h$ with $\sum_z|U(z+h)-U(z)|^4=o_d(M^5)$ by Hölder. Even the weaker bound on $L(h)$ remains unproved. The obstruction (2) uses no local convexity. To rule it out, one needs more than the size and spacing of the ambient group.
+**Correction to the proposed finishing step.** The unrestricted estimate for all dense increasing lists is false. The [odd-number example](Squares.md) has square prefix marks. Its $L(h)$ is at least a constant times $M^2\log M$ for every nonzero shift. It already has collisions, so it does not affect the packing theorem.
 
-**Lean scope.** Jump357.packing and Jump357.obstruction prove the finite inequalities without any conjectural input. Jump357.finish takes Jump357.Target as an explicit argument. The two statements named Target in this package are alternative assumptions.
+**What would finish the problem.** It suffices to consider lists with $R(0)\le2M^2$. For each fixed $d$, show that every sufficiently large strictly increasing list satisfying this extra bound and $dm>n$ admits a single shift $h$ of order at least $8d$ for which $L(h)\le M^2/(128d^2)$. Every valid list meets the added energy condition. The packing theorem would give a contradiction. This restricted estimate is unproved.
+
+**How strong is this step?** The restricted version is equivalent, asymptotically, to showing $R(0)>2M^2$ for all such dense increasing lists without the extra bound. One direction follows immediately if there are no lists of low energy. For the other, note
+$$
+ R(0)=2M^2-M+\sum_{t\ne0}r(t)(r(t)-1).
+$$
+If $R(0)\le2M^2$ then $r(t)\le1+\sqrt M$ for $t\ne0$. The proof of (2) still works, replacing $3M$ by $3M+2M^{3/2}$, which is at most $M^2/(8d)$ for large $M$ at fixed $d$. Thus a small shift is impossible for *any* such low-energy list of sufficient size. This equivalence is a written observation. A direct proof that the total number of ordered pairs of distinct positive blocks with equal sum exceeds $M/2$ would already suffice. The original problem needs only one collision.
+
+**Lean scope.** Jump357.packing and Jump357.obstruction prove the finite inequalities under the stated hypotheses on the set, without any conjectural input. Jump357.finish takes Jump357.LowEnergyTarget as an explicit argument. Finish357.Target and Jump357.LowEnergyTarget are alternative sufficient assumptions.
 
 ### A refinement using the number of large jumps
 
