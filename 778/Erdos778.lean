@@ -1,1 +1,1 @@
-import Erdos778.Game
+import Erdos778.Test
