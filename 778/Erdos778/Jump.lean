@@ -206,6 +206,7 @@ theorem core_exists (h : u ≠ v) : ∃ f : Fin n → Fin (n+2), Core u v f := b
     unfold C
     rw [card_erase_of_mem (mem_erase.mpr ⟨h.symm,mem_univ _⟩),
       card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin]
+    omega
   let g : Fin n ≃ C := (Fintype.equivFinOfCardEq (α := ↥C) (by simpa using hc)).symm
   refine ⟨fun i => (g i).val,h,fun i j he => g.injective (Subtype.ext he),?_,?_⟩
   · intro i
@@ -440,7 +441,8 @@ theorem red_extension (hn : 1 ≤ n) (h : Core u v f)
     · obtain ⟨e,he,eq⟩ := mem_image.mp he
       have ee : e = s(i,k) :=
         Sym2.map.injective h.inj (eq.trans (Sym2.map_mk _ _ _).symm)
-      exact ⟨ee ▸ he,hik⟩
+      rw [ee] at he
+      exact ⟨he,hik⟩
     exact False.elim (h.off i k (hs.sub he))
   have spoke (z : Fin (n+2)) (hz : z ∈ T) (hz' : z = u ∨ z = v)
       (i : Fin n) (hi : i ∈ S) : s(z,f i) ∈ A := by
