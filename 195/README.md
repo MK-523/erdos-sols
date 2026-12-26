@@ -2,7 +2,17 @@
 
 **Partial results. The unavoidable length is still either 3 or 4.** This directory concerns one-sided enumerations of all integers. A three-term progression is immediate. If the first two values are $a,b$, then $2b-a$ necessarily occurs later. The unresolved step is to avoid both directions at length four or prove that every enumeration fails.
 
-## Strongest construction
+## Sublinear counts and an attained density-one set
+
+[The counting construction](Thin.md) gives one bijection of **all the integers** with $o(N)$ ordered four-term progressions in $[-N,N]$. It has no ordered five-term progression. For any prescribed function $H$, the same construction guarantees $|h|>H(|a|)+2|a|$ at every occurrence with first term $a$ and step $h$.
+
+Removing the last values of those progressions gives a **single set of symmetric density one** with a four-term-free enumeration. [ThinExample.lean](ThinExample.lean) and [DensityOne.lean](DensityOne.lean) verify the unconditional count and deletion claims. The exceptional set can be infinite, so this does not settle the question on all integers.
+
+* [The general series criterion](Sublinear.md) gives $o(N/(\log N\log\log N))$ occurrences, among other examples. A matching limitation for this class of blocks is proved there. [ThinCount.lean](ThinCount.lean) proves the construction under an integer divergence hypothesis. The series translation and the lower bound are written arguments.
+* [The radial construction](Shell.md) proves the step constraint on its own with simpler supports. Its surviving progressions can begin at any fixed integer.
+* [The local triple criterion](LocalTriples.md) gives a different threshold at length three.
+
+## Controlling the direction of every occurrence
 
 There is a single enumeration of $\mathbb Z$ with no increasing four-term arithmetic progression and no decreasing five-term arithmetic progression. The remaining decreasing four-term progressions never have a power-of-two gap. The set of their absolute gaps meets **every** interval of length $N$ in $O(N/\log N)$ points. More generally one can prescribe the allowed direction independently at each binary residue class, with the class of a progression determined by its first term modulo the largest power of two dividing the gap.
 
@@ -21,6 +31,14 @@ Read the construction below first, then [the explicit cutoffs and quantitative e
 There is an [exact test for interleaving two ray orders](Merge.md). Each progression whose within-ray comparisons already line up forces one comparison across the cut. A pair of conflicting requirements suffices to rule out the merge. Conversely, when the two orders avoid four-term progressions internally and there is no such conflict, the explicit rank formula produces a one-sided bijection. [Merge.lean](Merge.lean) proves that no extra finiteness assumption on the cross comparisons is needed.
 
 For [reflected ray orders](Mirror.md) it suffices to try adjacent reflected pairs. A [kernel-checked certificate and dilation argument](prefix/README.md) force at least $\lfloor n/60000\rfloor$ disjoint inversions across every radial cutoff $n$ in this model. The finite core rules out taking the 69 nearest pairs as the first 69 pairs, even when their order is free.
+
+The [record obstruction](Record.md) shows why a single common binary order cannot be used to complete every finite prefix. A method requiring only selected prefixes to be safe remains possible. The [reflection theorem](Reflection.md) forces many ordered triples at two prescribed types of centers.
+
+### Nonbinary first blocks and later comparisons
+
+[Five finite orders](Seeds.md) of sizes 8 through 128 at powers of two eliminate gaps of odd parts one and three for the stated local test. [The gap theorem](GapSpectrum.md) forces each larger odd part in the available range, and [paired starts](GapPairs.lean) give a quadratic lower bound on surviving occurrences. [Triple avoidance in padded windows](Padded.md) suffices in place of binary comparisons.
+
+Even allowing the first block to include **both** signs in arbitrary order with arbitrary holes fails when it contains $[-512,512]$ and the unused parts of the two rays use opposite binary preferences through five times the block radius. [Proof](Mixed.md) and [Lean verification](Mixed.lean).
 
 ### Other constructions
 
