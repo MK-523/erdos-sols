@@ -14,6 +14,7 @@ import Net11Ramsey
 import Select11
 import Criterion11
 import Fixed11
+import Compress11
 
 #print axioms E552.Network.recover_input
 #print axioms E552.Network.decoded_correct
@@ -124,3 +125,6 @@ import Fixed11
 #print axioms E552.Ball.examples
 #print axioms E552.Ball.fixed
 #print axioms E552.Ball.abundant
+#print axioms E552.Ball.obstruction
+#print axioms E552.Ball.compression
+#print axioms E552.Ball.obstruction_windows
