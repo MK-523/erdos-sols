@@ -1,3 +1,4 @@
+import Erdos778.Ten
 import Erdos778.Board
 import Erdos778.Fork
 import Erdos778.Replay
@@ -32,3 +33,9 @@ open Erdos778
 #print axioms blue_four_leaf
 #print axioms immediate_leaf
 #print axioms fork_leaf
+#print axioms Bits.stats_potential
+#print axioms Bits.stats_exposure
+#print axioms Bits.maxExposure_le_gain
+#print axioms Bits.relabel_spec
+#print axioms Bits.guard5_sound
+#print axioms Bits.opening_sound

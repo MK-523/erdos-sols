@@ -38,3 +38,9 @@ For each five-set with no blue edge, let $f$ be its number of free edges and ass
 4. **Defense after an explicit completion.** From an Alice turn, try every free $e$. If $P+g(e)<1$, case 1 applies after that move. Otherwise verify a legal blocking response and recurse. The verifier rejects any red five-clique and checks the fully colored case. The blue four-clique persists throughout.
 
 The proof of the outcome uses the verifier together with the cutoffs. It makes no priority claim and does not decide the general problem.
+
+## Lean verification in progress
+
+[Ten.lean](../Erdos778/Ten.lean) proves `Bits.opening_sound`, the soundness of the compact opening-table checker. [Board.lean](../Erdos778/Board.lean) and [Bits.lean](../Erdos778/Bits.lean) relate the edge masks to the original finite board. [FastPerm.lean](../Erdos778/FastPerm.lean) verifies the permutations. [Guard.lean](../Erdos778/Guard.lean) proves the defense after completing a four-clique using the [verified potential and gains](../Erdos778/FastWeights.lean). The [exporter](export.cpp) expands two-move threats into explicit continuations.
+
+The general soundness proof does not establish acceptance of any specific input. The two C++ programs above provide the separate finite check.

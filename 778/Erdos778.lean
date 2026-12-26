@@ -3,3 +3,4 @@ import Erdos778.Mirror
 
 import Erdos778.Board
 import Erdos778.Fork
+import Erdos778.Ten
