@@ -144,3 +144,38 @@ $$
  R^2\ge |SC|^2+z^2+2|SC|z/R>h^2+z^2+2hz/R.
 $$
 Consequently $z^2+2(h/R)z<1$. Since $h/R\ge\sqrt3/2>3/4$, this implies $z<1/2$, a contradiction.
+
+
+## A restriction when the next arc is one edge shorter
+
+The following additional conclusion applies when $m\ge4$ and the arcs $SP,SQ,PQ$ have $q,q-1,3$ edges respectively. Under the same enclosing-circle hypotheses, if every vertex determines at most $q=m-1$ distances, then
+$$
+ |PQ|<|SP|.
+$$
+In particular this excludes the equilateral contact triangle for arcs $(10,9,3)$ at order 22.
+
+Write the cyclic order as $S,A_1,\ldots,A_q=P,U,V,Q=B_{q-1},\ldots,B_1$ and put $C=A_{q-1}$. The $q$-edge chain forces $SP=R$ to be the largest distance at both $S$ and $P$, so $PQ\le R$. Suppose $PQ=R$. Transfer the tie $PS=PQ$ in reverse order $P,C,S,Q$. The $q$ distances from $C$ to $A_{q-2},\ldots,A_1,S,Q$ strictly increase and exhaust the values at $C$. In particular $PB_1=R$ is impossible, since the tie $PS=PB_1=PQ$ would transfer in reverse order $P,C,S,B_1,Q$ and insert a further distance between $CS,CQ$.
+
+Put $r_j=SA_j$. If $SQ<R$, the $q-1$ increasing distances on the $SQ$ chain must be $r_1,\ldots,r_{q-1}$. This would give $SB_1=r_1$. But
+$$
+ \angle PSB_1>\angle PSQ=\angle SQP>\angle PSA_j\qquad (1\le j<q).
+$$
+The first comparison follows by ray order, the equality from $SP=PQ$, and the last comparison from (2) in triangle $SPA_j$. Thus $SB_1=r_1$ implies $PB_1>PA_1$ by the cosine law, forcing $PB_1=R$, already impossible.
+
+It follows that $SQ=R$ and the contact triangle is equilateral. Again $SB_1=r_1$ is impossible, so the single skipped rank on this chain is the first and $SB_1=r_2$. The same angular comparison now gives $PB_1>PA_2$, hence $PB_1=PA_1$. Transferring in reverse order $P,C,A_1,B_1$ yields $CB_1>CA_1$, forcing $CB_1\ge CS$.
+
+Normalize $R=2$ and take $S$ as origin. The tie $SP=SQ$ transfers in positive order $S,A_1,P,Q$, so $A_1$ sees strictly increasing distances to $A_2,\ldots,P,Q$. Hence $A_1A_2\le r_1$ and $r_2\le2r_1$. Since $\angle SA_1P\ge120^\circ$, the cosine law and strict triangle inequality give
+$$
+ R^2-PA_1^2\ge r_1(r_1+PA_1)>2r_1.
+$$
+The relations $PB_1=PA_1$, $CB_1\ge CS$ imply
+$$
+ (P-C)\cdot B_1\ge(R^2-PA_1^2)/2>r_1.
+$$
+Thus $PC>1/2$ by $|B_1|=r_2\le2r_1$.
+
+Finally $SU>\sqrt3$, because $U$ lies beyond the chord $PQ$ of the equilateral triangle. Also $SU<R$, since a three-way tie at $S$ among $P,U,Q$ would transfer to $A_1$ and produce $q+1$ distinct distances to $A_2,\ldots,P,U,Q$. Consequently $SC=r_{q-1}\ge SU>\sqrt3$. The angle $\angle SCP\ge120^\circ$ gives
+$$
+ 4\ge SC^2+PC^2+SC\cdot PC>3+PC^2+\sqrt3\,PC,
+$$
+forcing $PC<1/2$, a contradiction.
