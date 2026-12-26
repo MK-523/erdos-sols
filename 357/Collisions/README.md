@@ -85,19 +85,19 @@ For example, all terms of a list of length $m\le n/3$ can lie above $2n/3$. The 
 
 [QCenters.lean](QCenters.lean) proves **linear_changes**. For each pair of natural numbers $C,t$ there are integers $D>0,N$ such that, whenever $n\ge N$, $n\le Cm$ and $T\le tn$,
 
-$
+$$
  m < D\,\#\{1\le j\le m-2 : a_{j+2}-a_{j+1}\ne a_{j+1}-a_j\}.
-$
+$$
 
-Thus a positive-density family with only $o(m)$ changes of gap has $T/n\to\infty$. In particular this gives the requested half bound for that family. The constants here are much larger than in the disjoint-piece estimates below. Neither periodicity nor a lower bound on the length of each arithmetic piece is required.
+Thus a positive-density family with only $o(m)$ changes of gap has $T/n\to\infty$. In particular $2T>m+1$ eventually for that family. The constants here are much larger than in the disjoint-piece estimates below. Neither periodicity nor a lower bound on the length of each arithmetic piece is required.
 
 ### Matching blocks by swapping lengths
 
 Call $x$ a mean at length $d$ when some block of length $d$ sums to $dx$. Different lengths need not use the same center. For a positive integer $C$, suppose $A\subseteq[1,n]$ has at least $n/C$ distinct integers, each a mean at every odd length in $[H,K]$. For $H\ge2$ put
 
-$
+$$
  B=H!,\quad R=8BC,\quad K\ge B2^R+1,\quad n\ge\max(H,K!).
-$
+$$
 
 [QDensity.lean](QDensity.lean) proves $T>tn$ if $H>8C^2(t+1)$. At least half the selected means admit a divisor that sends them into a short interval.
 
@@ -133,24 +133,24 @@ These estimates can detect collisions even when every term is close to $n$. They
 
 Write $H$ for the number of integers missing from $(a,a+w]$. For any integer $Q\ge1$ satisfying $2a\le Qw$ and $448Q(H+1)\le w$, [HighInterval.lean](HighInterval.lean) proves
 
-$
+$$
  w^2\le 256Q(H+1)T.
-$
+$$
 
 For each $Q\le q<2Q$ try the two inclusive intervals of terms
 
-$
+$$
  [qt-(q+1)k,\,qt+q+(q+1)k],\qquad
  [(q+1)t+1-qk,\,(q+1)t+q+qk].
-$
+$$
 
 They have lengths $(q+1)(2k+1)$ and $q(2k+1)$ and both sums are $q(q+1)(2t+1)(2k+1)/2$. When all the integers in the windows occur, they form consecutive blocks, even if the two windows overlap. The proof counts centers $t$ whose windows fit, charging each omission for the centers it rules out. The difference of the two lengths determines $k$, the shorter length then determines $q$, and the last term identifies $t$. [Ratios.lean](Ratios.lean) permits these counts to be added. [LongScales.lean](LongScales.lean) gives a separate estimate over a dyadic range of lengths.
 
 Choosing $Q=\lfloor 2a/w\rfloor+1$ for $w>0$ gives an inequality with **no occupancy hypothesis**, also true for $w=0$. [Cubic.lean](Cubic.lean) proves
 
-$
+$$
  w^3\le(2a+w)(H+1)\max(448w,256T).
-$
+$$
 
 In particular, if $2T\le m+1$, every interval inside $[1,n]$ satisfies $w^3\le896n^2(H+1)$.
 
@@ -160,17 +160,17 @@ Take $0\le r<d$. In the $w$ cells indexed by $a<x\le a+w$, the expected term is 
 
 [APDensity.lean](APDensity.lean) proves, for $Q\ge 1$, $2a\le Qw$ and $2240dQ(H+1)\le w$,
 
-$
+$$
  w^2\le 3200d^2 Q(H+1)T.
-$
+$$
 
 For $Q\le j<2Q$ let $q=2dj+1$ and $p=2d(j+1)+1$. Use $p(2k+1)$ consecutive progression terms centered at $q(dt+r)$ and $q(2k+1)$ centered at $p(dt+r)$. Both centers belong to the target residue class, and both sums equal $pq(2k+1)(dt+r)$. The integer part of the shorter length divided by the difference of the lengths is $j$. This separates the counts for different ratios. [APMatches.lean](APMatches.lean) and [CellCount.lean](CellCount.lean) give the matching and loss estimates.
 
 [ProgressionErrors.lean](ProgressionErrors.lean) permits replacing $H$ by the size of the symmetric difference between expected and observed terms on the union of these cells. [APCubic.lean](APCubic.lean) proves
 
-$
+$$
  w^3\le (2a+w)(H+1)\max(2240dw,3200d^2T).
-$
+$$
 
 If $d(a+w)\le n$ and $2T\le m+1$, then $w^3\le6400 d n^2(H+1)$. For fixed $d$ and $w$ proportional to $n$, this excludes even a progression altered by $o(n)$ insertions and deletions.
 
@@ -178,9 +178,9 @@ If $d(a+w)\le n$ and $2T\le m+1$, then $w^3\le6400 d n^2(H+1)$. For fixed $d$ an
 
 Select $R$ disjoint stretches of respective lengths $w_i+2$ in the list. Suppose each is an arithmetic progression of positive step $d_i$. These stretches can have different lengths, starting terms and steps, and need not cover the list. Set $W=\sum_i w_i$. For any integer $L$ with $L^2\ge6400n$, [Pieces.lean](Pieces.lean) gives
 
-$
+$$
   \sum_i w_i^2\le L(2n+T),\qquad W^2\le R L(2n+T).
-$
+$$
 
 To see why the steps disappear, apply the cubic inequality to each stretch, dropping its first term so the first quotient is positive, and retaining its last term as a boundary. If $T_i$ is the ordered collision count internal to that stretch, [PieceArithmetic.lean](PieceArithmetic.lean) gives $w_i^2\le L(w_i+d_iw_i+T_i)$. Both $w_i$ and $d_iw_i$ are at most the stretch's span. [SpanSum.lean](SpanSum.lean) bounds the sum of the spans by $n$, and [Slices.lean](Slices.lean) proves $\sum_i T_i\le T$. Apply Cauchy–Schwarz.
 
@@ -188,16 +188,16 @@ To see why the steps disappear, apply the cubic inequality to each stretch, drop
 
 Group the original terms into consecutive groups of $h$ terms, dropping any incomplete final group. Select disjoint stretches of $w_i+2$ **groups**. In the original terms of stretch $i$ assume $a_{j+h}=a_j+D_i$ whenever both indices belong to the stretch, where $D_i>0$. Then successive group sums differ by $hD_i$. [Stride.lean](Stride.lean) shows that the grouped list is strictly increasing and that its collisions inject into the original ones. [PeriodicPieces.lean](PeriodicPieces.lean) therefore gives
 
-$
+$$
  W^2\le R L(2hn+T),\qquad L^2\ge6400hn.
-$
+$$
 
 [PieceThreshold.lean](PieceThreshold.lean) proves the explicit consequence
 
-$
+$$
  n\le CW,\quad 2T\le m+1
  \quad\Longrightarrow\quad n\le(480C^2R)^2h^3 .
-$
+$$
 
 For fixed $C,h$, a list with few collisions therefore needs at least a constant times $\sqrt n$ such pieces to reach this coverage. The case $h=1$ includes arbitrary disjoint arithmetic progressions of consecutive terms.
 
