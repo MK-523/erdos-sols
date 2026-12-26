@@ -10,14 +10,14 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 MAIN=("check_tail","check_finite","check_23","check_100","check_35",
-      "check_shifted","check_3504","check_h8")
+      "check_shifted","check_3504","check_split","check_h8")
 EARLIER=("check_projection","check_coverage","check_affine","check_3501","check_3503")
 REPLAY=("replay","replay_shifted")
 
 def arithmetic():
     # Bounds for the lower endpoint of t used in Integer, Affine and Diameter.
-    C=F(351,1000)
-    assert F(351,1000)*F(18,100)<F(252,1000)**2
+    C=F(352,1000)
+    assert C*F(18,100)<F(252,1000)**2
     assert F(3,2)-1/(46*C)<F(144,100)
     assert F(18,100)<F(425,1000)**2 and F(15,1000)<F(123,1000)**2
     assert (F(27,100)+F(144,100)**2*C/5+F(225,10000)
