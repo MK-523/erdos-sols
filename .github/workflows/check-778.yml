@@ -14,6 +14,8 @@ on:
       - '778/Small/*.js'
       - '778/K10/*.cpp'
       - '778/K10/replay.sh'
+      - '778/K11/*.js'
+      - '778/K11/*.cpp'
       - '778/K9/*.cpp'
       - '778/K9/replay.sh'
       - '.github/workflows/check-778.yml'
@@ -58,6 +60,13 @@ jobs:
           lake build
           lake env lean Audit.lean
           lake env leanchecker -v Erdos778
+      - name: Check the partially assigned board on eleven vertices
+        working-directory: '778'
+        run: |
+          node K11/spokes.js > K11/spokes.txt
+          time lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
+          c++ -std=c++17 -O3 K11/residual.cpp -o "$RUNNER_TEMP/residual"
+          "$RUNNER_TEMP/residual" 23460268834 | grep 'four 0 .*tie 0'
       - name: Verify the smaller boards in Lean
         working-directory: '778'
         run: |

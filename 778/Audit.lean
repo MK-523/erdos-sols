@@ -1,3 +1,4 @@
+import Erdos778.Attack
 import Erdos778.Collision
 import Erdos778.Star
 import Erdos778.ExecAgree
@@ -49,3 +50,5 @@ open Erdos778
 #print axioms star_second
 #print axioms star_replies
 #print axioms Collision.necessary
+
+#print axioms Attack.sound
