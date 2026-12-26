@@ -8,3 +8,4 @@ for m in Merge BandKey Shell Thin ThinOrder
 do
  lean -j2 -o "$build/$m.olean" "$m.lean"
 done
+lean -j2 ThinCount.lean
