@@ -23,9 +23,9 @@ private theorem realize (h : Core u v f) (C : Fin n → Bool) :
     ((univ.filter fun i => C i = false).image fun i => s(v,f i))
   let U := spokes u v f
   have left (i : Fin n) : s(u,f i) ∈ A ↔ C i = true := by
-    simp [A,Sym2.eq_iff,h.inj.eq_iff,h.distinct.symm,(h.outside i).1.symm,(h.outside i).2.symm]
+    simp [A,h.inj.eq_iff,h.distinct.symm,(h.outside i).1.symm,(h.outside i).2.symm]
   have right (i : Fin n) : s(v,f i) ∈ A ↔ C i = false := by
-    simp [A,Sym2.eq_iff,h.inj.eq_iff,h.distinct,(h.outside i).1.symm,(h.outside i).2.symm]
+    simp [A,h.inj.eq_iff,h.distinct,(h.outside i).1.symm,(h.outside i).2.symm]
   have sub : A ⊆ U := union_subset_union
     (image_subset_image (filter_subset _ _)) (image_subset_image (filter_subset _ _))
   refine ⟨A,U \ A,⟨sub,?_,fun _ hx hn => mem_sdiff.mpr ⟨hx,hn⟩⟩,
@@ -116,5 +116,128 @@ theorem reverse_shadow (h : Core u v f) (hs : Shadow a b)
   · exact Or.inl hlt
   refine Or.inr ⟨heq,fun hm => hnot ?_⟩
   simpa using flip_mono hm
+
+section Trace
+
+variable {E : Type} [DecidableEq E] {j : E → E} {S T : Finset E}
+
+/-- An ordered legal finish of the spoke stage. At every ordinary turn
+red chooses x and blue must take j x. The remaining move sets exclude
+both claimed cells. The only possible leftover is one last red move
+whose mate blue has already claimed with the spare turn. -/
+inductive PairTrace (j : E → E) : Finset E → Finset E → Prop where
+  | last {D : Finset E} (hD : D.card ≤ 1) : PairTrace j D ∅
+  | take {x : E} {R B : Finset E} (ne : j x ≠ x)
+      (fresh : x ∉ R ∪ B) (mateFree : j x ∉ R ∪ B)
+      (rest : PairTrace j R B) :
+      PairTrace j (insert x R) (insert (j x) B)
+
+private def Across (j : E → E) (S T : Finset E) : Prop :=
+  ∀ x ∈ S, j x ∈ T ∧ j (j x) = x
+
+private theorem Across.erase (h : Across j S T) {x : E} (hx : x ∈ S) :
+    Across j (S.erase x) (T.erase (j x)) := by
+  intro z hz
+  obtain ⟨hne,hz⟩ := mem_erase.mp hz
+  obtain ⟨hm,hi⟩ := h z hz
+  exact ⟨mem_erase.mpr ⟨fun he => hne (hi.symm.trans ((congrArg j he).trans
+    (h x hx).2)),hm⟩,hi⟩
+
+/-- List the intact pairs first, then take the lone unpaired move if
+one was set aside. -/
+private theorem make_trace (ha : Across j S T) (hb : Across j T S)
+    (hd : Disjoint S T) {D : Finset E} (hD : D.card ≤ 1)
+    (hs : Disjoint D S) (ht : Disjoint D T) : PairTrace j (S ∪ D) T := by
+  induction S using Finset.induction_on generalizing T with
+  | empty =>
+    have hT : T = ∅ := by
+      apply eq_empty_of_forall_notMem
+      exact fun x hx => notMem_empty _ (hb x hx).1
+    rw [hT,empty_union]
+    exact .last hD
+  | @insert x S hx ih =>
+    have hx' : x ∈ insert x S := mem_insert_self ..
+    obtain ⟨hy,hi⟩ := ha x hx'
+    have ha' := ha.erase hx'
+    have hb' := hb.erase hy
+    rw [erase_insert hx] at ha'
+    rw [hi,erase_insert hx] at hb'
+    have hd' := hd.mono (subset_insert x S) (erase_subset (j x) T)
+    have hs' := hs.mono_right (subset_insert x S)
+    have ht' := ht.mono_right (erase_subset (j x) T)
+    have rest := ih ha' hb' hd' hs' ht'
+    have hxT := disjoint_left.mp hd hx'
+    have hyS := disjoint_right.mp hd hy
+    have hxD := disjoint_right.mp hs hx'
+    have hyD := disjoint_right.mp ht hy
+    have hne : j x ≠ x := fun e => hxT (e ▸ hy)
+    have hfree : x ∉ (S ∪ D) ∪ T.erase (j x) := by
+      simp [hx,hxD,hxT]
+    have hmate : j x ∉ (S ∪ D) ∪ T.erase (j x) := by
+      have hys : j x ∉ S := fun e => hyS (mem_insert_of_mem e)
+      simp [hys,hyD]
+    have full := PairTrace.take hne hfree hmate rest
+    rw [insert_erase hy] at full
+    rw [insert_union]
+    exact full
+
+private theorem traces {U : Finset E} (hj : Paired j U) (hs : Split j U S T)
+    (hu : S ∪ T = U) (hd : Disjoint S T) {e : E} (he : e ∈ T) :
+    PairTrace j S T ∧ PairTrace j S (T.erase e) := by
+  have subT : T ⊆ U := by rw [←hu]; exact subset_union_right
+  have ha : Across j S T := by
+    intro x hx
+    exact ⟨hs.blue _ (hj x (hs.sub hx)).1 ((hs.opposite x (hs.sub hx)).mp hx),
+      (hj x (hs.sub hx)).2.1⟩
+  have hb : Across j T S := by
+    intro x hx
+    have hu' := subT hx
+    obtain ⟨hm,hi,_⟩ := hj x hu'
+    refine ⟨(hs.opposite _ hm).mpr ?_,hi⟩
+    rw [hi]
+    exact disjoint_right.mp hd hx
+  constructor
+  · simpa using make_trace ha hb hd (D := ∅) (by simp) (by simp) (by simp)
+  obtain ⟨he',hi⟩ := hb e he
+  have ha' := ha.erase he'
+  rw [hi] at ha'
+  have hD : Disjoint ({j e} : Finset E) (T.erase e) :=
+    disjoint_singleton_left.mpr fun hh => disjoint_left.mp hd he' (mem_erase.mp hh).2
+  have tr := make_trace ha' (hb.erase he) (hd.mono (erase_subset _ _) (erase_subset _ _))
+    (D := {j e}) (by simp) (by simp) hD
+  rw [union_comm, singleton_union, insert_erase he'] at tr
+  exact tr
+
+end Trace
+
+/-- A strict win against the paired-spoke rule after a core-first game.
+For every choice of a first blue spoke e, the partition can be played
+by red both when red starts the spokes and when blue has taken e.
+The two traces differ in the timing of the pair containing e. -/
+def BeatsPairs (u v : Fin (n+2)) (f : Fin n → Fin (n+2)) (a b : Finset (Edge n)) : Prop :=
+  ∀ e ∈ spokes u v f, ∃ A B,
+    Split (mate u v) (spokes u v f) A B ∧ A ∪ B = spokes u v f ∧ Disjoint A B ∧ e ∈ B ∧
+    PairTrace (mate u v) A B ∧ PairTrace (mate u v) A (B.erase e) ∧
+    bonus s(u,v) (a.image (Sym2.map f) ∪ A) (b.image (Sym2.map f) ∪ B)
+
+theorem beatsPairs_iff (h : Core u v f) (hn : 1 ≤ n) : BeatsPairs u v f a b ↔ Shadow a b := by
+  constructor
+  · intro w
+    obtain ⟨A,B,hs,_,_,_,_,_,hw⟩ := w _ (left_spoke u v f ⟨0,hn⟩)
+    exact shadow_of_bonus hn h hs hw
+  · intro hs e he
+    obtain ⟨A,B,hs',hu,hd,hb,hw⟩ := reverse_shadow h hs he
+    obtain ⟨t1,t2⟩ := traces h.paired hs' hu hd hb
+    exact ⟨A,B,hs',hu,hd,hb,t1,t2,hw⟩
+
+/-- After red's opening uv, blue can play arbitrarily in the core.
+Red stays in the core until it is exhausted, then beats the mandatory
+paired replies exactly when red can force Shadow as second player there. -/
+theorem core_first_iff (h : Core u v f) (hn : 1 ≤ n) :
+    Force (boardEdges n).card false (boardEdges n) (BeatsPairs u v f) ↔
+      Force (boardEdges n).card false (boardEdges n) Shadow := by
+  have he : BeatsPairs u v f = Shadow :=
+    funext fun _ => funext fun _ => propext (beatsPairs_iff h hn)
+  rw [he]
 
 end Erdos778.Jump

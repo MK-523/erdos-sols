@@ -34,6 +34,8 @@ jobs:
           cat > "$RUNNER_TEMP/JumpAudit.lean" <<'EOF'
           import Erdos778.Reverse
           #print axioms Erdos778.Jump.reverse_shadow
+          #print axioms Erdos778.Jump.beatsPairs_iff
+          #print axioms Erdos778.Jump.core_first_iff
           EOF
           lake env lean "$RUNNER_TEMP/JumpAudit.lean"
           lake env leanchecker -v Erdos778.Reverse
