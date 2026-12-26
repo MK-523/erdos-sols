@@ -1,54 +1,91 @@
-# Robustness of the binary cut test
+# Equality in the cut bound and robustness to deleting distance classes
 
-Let $P$ be a smallest counterexample to the unpinned half bound, with no collinear triple. It has even size $n$ since removing any point from an odd counterexample preserves the violation. Removing a point from this even counterexample and using minimality gives $D(P)=n/2-1$.
+Let $P=A\sqcup B$ have even size $n\ge4$ with no three collinear, and write $a=|A|\ge b=|B|>0$. Suppose only that $D(A)\ge\lfloor a/2\rfloor$. Let $u$ count the distinct lengths inside either part, taking the union of their palettes. Let $v$ count the crossing lengths. A length used in both ways is counted twice by $u+v$.
 
-**Claim.** For each partition $P=A\sqcup B$ into nonempty parts, at least two distances occur both inside a part and across the partition. Equivalently, the binary linear system of the cut test still has rank $n-1$ after all comparisons involving any one prescribed length are removed.
+**Theorem.** We have $u+v\ge n/2$. Equality holds exactly for the following two configurations with the indicated partitions.
 
-Write $a=|A|\ge b=|B|$. Write $u$ for the size of the union of the two internal distance palettes, $v$ for the size of the crossing palette, and $h$ for their overlap. Suppose $h\le1$, so $u+v\le n/2$. By minimality, $u\ge\lfloor a/2\rfloor$.
+- A regular $(n-1)$-gon and its center, with the center alone in $B$.
+- A regular $n$-gon, with $A$ and $B$ the two alternating vertex sets.
 
-For any target subset $Y$, let $T(P,Y)$ sum the number of distinct positive distances to $Y$ over pins in $P$. The number $I(P,Y)$ of isosceles triangles counted by a pin and an unordered pair of distinct targets is at most $|Y|(|Y|-1)$, since each perpendicular bisector contains at most two pins. A class of $j\ge1$ targets gives $\binom j2\ge j-1$ such triangles, with equality exactly for $j=1,2$. Consequently
+In both cases the two palettes are disjoint.
 
-$$
- ab\le T(P,B)\le av+bu\le an/2-(a-b)u. \tag{1}
-$$
+## Counting the two palettes
 
-## Unequal parts
-
-Suppose $a>b$. Equation (1) gives $u\le a/2$, hence $u=\lfloor a/2\rfloor$ and $v\le\lceil b/2\rceil$.
-
-If $a$ is even, then so is $b$. Equality holds in (1), $v=b/2$, and every pin in $A$ sees all $v$ crossing distances to $B$, each exactly twice. Thus $\sum_{y\in B}|x-y|^2$ is constant over $x\in A$. By expanding about the centroid of $B$, all of $A$ lies on a circle centered there. Some point of $B$ differs from this centroid since $b\ge2$. That point sees at least $a/2$ distances to $A$ by circle intersection, contradicting $v=b/2$.
-
-Suppose $a$ is odd. Each pin in $A$ sees at most $(a-1)/2$ distances within $A$, so contributes at least $(a-1)/2$ isosceles triangles with targets in $A$. Each pin in $B$ sees at most $(b+1)/2$ distances to $A$. By Cauchy–Schwarz its class sizes have sum of squares at least $2a^2/(b+1)$. Hence
+Let $T(X,Y)$ denote the total number of positive distances from pins in $X$ to targets in $Y$, summed over pins. Write $I(X,Y)$ for the number of pairs of distinct targets in $Y$ equidistant from a pin in $X$, also summed over pins. Since every perpendicular bisector contains at most two pins, $I(P,Y)\le |Y|(|Y|-1)$. For a nonempty class of $s$ targets, $\binom s2\ge s-1$ with equality only for $s=1,2$. Thus
 
 $$
- a(a-1)\ge I(P,A)\ge \frac{a(a-1)}2+\frac{ab}2\left(\frac{2a}{b+1}-1\right).
+ ab\le T(P,B)\le av+bu. \tag{1}
 $$
 
-After clearing denominators this says $(b-1)(a-b-1)\le0$. The positive even difference $a-b$ forces $b=1$. Now $v=1$, so $A$ lies on a circle centered at the one point of $B$. Its set of angular differences has at most $2u+1=a$ members and is therefore a subgroup of order $a$ (all translates by negatives of members of the angular set coincide). A chord equal to the radius would require a ratio of order six, impossible for odd $a$. Thus $D(P)=u+1=n/2$.
+With $2u\ge a-1$ this yields $u+v\ge (n-1)/2+b/(2a)$ and hence $u+v\ge n/2$.
 
-## Equal parts
-
-Suppose $a=b$. Equality holds in (1) and also after interchanging $A,B$. Thus $u+v=a$, all pins see all applicable internal and crossing distances, and each class within either target part has size at most two. This forces $u=\lfloor a/2\rfloor$ and $v=\lceil a/2\rceil$.
-
-For odd $a$, all internal distances occur twice at every pin. Hence each part is concyclic by the sum-of-squares argument, this time using its own centroid. Each part is a regular $a$-gon by the angular-difference argument above.
-
-For even $a$, all crossing distances occur twice at every pin. Thus both parts are concyclic by the same centroid argument used for unequal even parts. The case $a=2$ would require four equidistant points, impossible in the plane, so take $a\ge4$. For the direction set $S$ of either part about its circle center, $|S-S|\le2u+1=a+1$. For $d=s_1-s_2\in S-S$, the sets $S-s_1,S-s_2$ are both in $S-S$, so $|S\cap(S+d)|\ge a-1$. For $d,e\in S-S$ the sets $S\cap(S+d)$ and $S\cap(S+e)$ intersect, proving $d-e\in S-S$. It follows that $S$ is a full regular $a$-gon or is obtained by deleting one vertex of a regular $(a+1)$-gon.
-
-The latter possibility is impossible. Every noncentral opposite pin sees the vertices in equal-distance pairs, so reflection in the line from the center to the pin preserves this set of vertices. A regular polygon with one vertex removed has only one reflection axis through its center. Indeed reflection in any such axis carrying one vertex to another preserves the full regular polygon, and must therefore fix the missing vertex. All opposite pins, including a possible central pin, would lie on this one axis, contradicting no three collinear.
-
-Thus both parts are regular $a$-gons. They have identical radii since their internal palettes coincide, hence they have equal side lengths. Denote the common radius by $R$. For even $a$ the centers coincide because each regular polygon's centroid is its center and its circumcenter is already known to be the opposite centroid.
-
-For odd $a\ge3$ no opposite pin can be at the center since its class would have size $a$. From each $x\in A$ the distances to $B$ occur twice except for one singleton. Reflection in the radial line through $x$ preserves $B$, so its singleton is the unique vertex on that line. Let $s$ be the signed radial coordinate of $x$ about the center of $B$, taking the singleton's direction as positive. Then
+For another bound, $I(A,A)\ge a(a-1)-au$ gives $I(B,A)\le au$. Each pin in $B$ sees the $a$ targets in at most $v$ classes, so Cauchy–Schwarz gives
 
 $$
- a(s^2+R^2)+(s-R)^2=2\sum_{d\text{ crossing}} d^2 .
+ \frac{ab}2\left(\frac av-1\right)\le I(B,A)\le au.
 $$
 
-This is a fixed quadratic in $s$. Thus $A$ lies on at most two circles around the center of $B$. If $a\ge5$, intersection with the circumcircle of $A$ forces the centers to agree.
+Put $u_0=\lfloor a/2\rfloor$. It follows that
 
-When $a=3$, divide lengths by $R$ and write $w=s/R$. The two crossing squared distances are $(w-1)^2$ and $w^2+w+1$. Their fixed palette contains the internal squared side length $3$ because $h=1$. This gives $w\in\{1+\sqrt3,1-\sqrt3,-2\}$, excluding $w=1$ since the parts are disjoint. The other squared value is respectively $6+3\sqrt3,6-3\sqrt3,9$. These are distinct, so $w$ is fixed, giving concentricity in this case too.
+$$
+ u+v\ge u+\frac{ab}{b+2u}\ge u_0+\frac{ab}{b+2u_0}. \tag{2}
+$$
 
-Finally, two disjoint concentric regular $a$-gons on the same circle would have their union of $2a$ points on one circle, which determines at least $a$ distances by considering any pin. This contradicts $D(P)=a-1$ and completes the proof.
+The second step uses $b+2u\ge n-1>\sqrt{2ab}$ for $n\ge4$, so the function is strictly increasing.
+
+## Unequal parts at equality
+
+Suppose $u+v=n/2$ and $a>b$. For even $a$, the right side of (2) exceeds $n/2$ by $b(a-b)/(2n)$. For odd $a$ it exceeds $n/2$ by $(b-1)(a-b-1)/(2(n-1))$. Since $a-b$ is positive and even, equality requires $b=1$ and $u=u_0$. Then $v=1$, so $A$ lies on a circle about the point of $B$. Its set $S$ of directions has $|S-S|\le 2u+1=a$ in the additive circle group. All translates $S-s$, $s\in S$, therefore equal $S-S$, making $S-S$ a subgroup and $S$ its coset. Thus $A$ is regular. A chord length equal to the radius would require an angular difference of order six, impossible for odd $a$.
+
+## Equal parts at equality
+
+Suppose $u+v=a=b$. There is equality in (1) and also after interchanging the parts. Thus every pin sees all its applicable internal and crossing distances. Each class within each target part has size at most two. As a result $u=\lfloor a/2\rfloor$, $v=\lceil a/2\rceil$.
+
+The case $a=2$ is a square. All four crossing distances agree, so the lines of the two internal segments perpendicularly bisect one another, and the two internal distances agree.
+
+For odd $a\ge3$ each internal distance occurs twice at each pin. The sum of squared distances from a pin to its own part is constant. For a finite set $Y$ with centroid $o_Y$, the identity
+$$
+ \sum_{y\in Y}|x-y|^2=|Y||x-o_Y|^2+\sum_{y\in Y}|y-o_Y|^2
+$$
+puts each part on a circle about its own centroid. The angular-difference argument above proves they are regular $a$-gons.
+
+For even $a\ge4$ each crossing distance occurs twice at each pin. The same centroid identity places each part on a circle about the opposite centroid. For the angular set $S$ of either part about its circle center we have $|S-S|\le2u+1=a+1$. If $d=s_1-s_2\in S-S$, the sets $S-s_1,S-s_2\subseteq S-S$ overlap in at least $a-1$ elements, so $|S\cap(S+d)|\ge a-1$. For $d,e\in S-S$ the two subsets $S\cap(S+d)$ and $S\cap(S+e)$ therefore intersect, proving $d-e\in S-S$. Thus $S-S$ is a subgroup. Each part is either a regular $a$-gon or a regular $(a+1)$-gon with one vertex missing.
+
+The latter case cannot occur. Every noncentral opposite pin sees the vertices in equal-distance pairs. Reflection about the radial line through the pin therefore preserves the part, since on a circle, two points equidistant from a noncentral pin are such a reflected pair. A regular polygon with one vertex removed has only one reflection axis through its center. Indeed a reflection carrying one vertex to another preserves the full regular polygon and must hence fix the missing vertex. All opposite pins, including a possible central pin, would lie on that axis, violating no three collinear.
+
+Both parts are now regular $a$-gons. They have the same internal distance set, hence equal side lengths and equal circumradii $R$. In the even case they are concentric since the centroid and circumcenter of a regular polygon agree.
+
+For odd $a\ge3$ no opposite pin can be at the center as its class would have size $a$. Each $x\in A$ sees $B$ in equal-distance pairs except for one singleton. Reflection in the radial line through $x$ preserves $B$, with the singleton the unique vertex on that axis. Let $s$ be the signed radial coordinate of $x$ about the center of $B$, taking the singleton's direction as positive. Then
+
+$$
+ a(s^2+R^2)+(s-R)^2=2\sum_{d\text{ crossing}}d^2.
+$$
+
+The right side sums once over the distinct crossing lengths and is independent of $x$. Thus $s$ has at most two possible values. If the centers differed, the circumcircle of $A$ would meet these two circles about the center of $B$ in at most four points, impossible for $a\ge5$. For $a=3$ put $w=s/R$. The crossing squared lengths divided by $R^2$ are $(w-1)^2$ and $w^2+w+1$. Their absolute difference $3|w|$ and their sum $2w^2-w+2$ determine $w$. Thus all three vertices have one radius about the center of $B$, again proving concentricity.
+
+In all cases the radial line of any vertex of $A$ is a symmetry axis of $B$. The directions along the symmetry axes of a regular polygon are spaced by half a vertex step. Since the polygons are disjoint and have equal radii, their angular offset is a half-step. Their union is a regular $n$-gon with alternating parts. Even and odd chord steps give disjoint palettes. Conversely, both listed configurations with their indicated cuts meet the bound by direct counting.
+
+## Consequences for a smallest counterexample
+
+A smallest counterexample to the unpinned half bound has even size, since removing a point from an odd one would preserve the violation. By minimality it has $D(P)=n/2-1$ and every nontrivial cut satisfies the hypothesis on $A$. If $h$ counts lengths realized both internally and across the partition, the equality classification gives
+$$
+ h=u+v-D(P)\ge2.
+$$
+
+Hence even after dropping any one class of equal-length comparisons, the binary system $x_p+x_q=x_r+x_s$ for all remaining $|p-q|=|r-s|>0$ still has rank $n-1$. A nonconstant solution would otherwise define a cut with at most one mixed length.
+
+Equation (2) gives the stronger quantitative constraint
+$$
+ h\ge u_0+\left\lceil\frac{ab}{b+2u_0}\right\rceil-\frac n2+1 .
+$$
+
+For every positive integer $j$ with $j(j+1)b\ge2a$, the integer inequality $\binom s2\ge js-j(j+1)/2$ also gives $I(B,A)\ge jab-j(j+1)bv/2$. Solving as in (2), with nonnegative coefficient of $u$, gives
+
+$$
+ h\ge u_0+\left\lceil\frac{2a(jb-u_0)}{j(j+1)b}\right\rceil-\frac n2+1 .
+$$
+
+Taking $j=3$ and $b$ nearest to $n/\sqrt{13}$ forces $h\ge (4-\sqrt{13})n/6-O(1)$. Indeed with $x=b/n$, the leading coefficient of $n$ is $(8-13x-1/x)/12$, maximized at $x=1/\sqrt{13}$.
 
 ## A further condition using mixed distances at individual pins
 
