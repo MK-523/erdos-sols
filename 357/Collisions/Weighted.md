@@ -18,7 +18,7 @@ $$
 $$
 The leading coefficient is approximately $0.557317510442$. This forces $T>(m+1)/2$ at every fixed density strictly above this coefficient for all sufficiently large $n$.
 
-**Verification status.** This is a self-contained written proof. The weighted argument and bound (1) have not been formally verified in Lean. The five bands below give an explicit certificate. The proof does not depend on the correctness or optimality of a numerical search. The bound leaves smaller positive densities open.
+**Verification status.** This is a self-contained written proof. The weighted argument and bound (1) have not been formally verified in Lean. The first five bands below give an explicit certificate. Section 6 improves the leading constant to $46976/84375$ using thirteen bands. The proof does not depend on the correctness or optimality of a numerical search. The bound leaves smaller positive densities open.
 
 ## 1. Accounting for ordered collisions
 
@@ -211,4 +211,94 @@ $$
  =\frac{155}{48}+\frac{3\sqrt3}{4}.
 $$
 This proves (1).
+
+
+## 6. A stronger rational bound from thirteen bands
+
+Keeping the same argument but changing the weights gives the stronger estimate
+$$
+ \boxed{14m\le \frac{23488}{3375}n+3T+14\sqrt{2n}+20657.}       \tag{7}
+$$
+Consequently $T\le(m+1)/2$ implies
+$$
+ m\le\frac{46976}{84375}n+\frac{28}{25}\sqrt{2n}+\frac{41317}{25}.
+$$
+The new leading coefficient is $0.556752592592\ldots$. No iteration is needed for this bound.
+
+**Verification status.** A finite linear program suggested the bands. The rational endpoints, coefficients and resulting threshold have been checked separately by exact fraction arithmetic. The tables below suffice to verify the certificate by hand, without assuming the linear program found an optimum. [WeightedCertificate.lean](WeightedCertificate.lean) verifies the combination of the thirteen inequalities, the base estimate and the deficit bound, including the final threshold. These estimates and the collision budget are explicit hypotheses of the arithmetic lemma. The proofs supplying those hypotheses are by hand. In the formal statement the denominator is 243000, $d=2D$, $C_i$ counts the pairs in row $i$, and $r$ is an integer upper bound for the initial loss.
+
+### Revised base weights
+
+In Section 2 replace the weights $2,7$ by $2,12$ and the cap $9$ by $14$, including in the definition of $d$. Call the resulting function $d'$. Its values are
+$$
+ d'(u)=
+ \begin{cases}
+ 14&0<u\le1/3,\\
+ 12&1/3<u\le1/2,\\
+ 2&1/2<u\le2/3,\\
+ 12&2/3<u\le1.
+ \end{cases}
+$$
+The three offers at $b_l\ge8$ now earn at least $3\cdot12/2=18$, and the two full-weight offers for $a_l/n\le1/5$ at $5\le b_l\le7$ earn $24$ outside the same exceptions. The first offers cost at most $2(n/6+1)+12(n/3+1)=13n/3+14$. Thus (3) becomes
+$$
+ \sum_l d'(a_l/n)\le\frac{13}{3}n+12D+14\sqrt{2n}+18284,       \tag{8}
+$$
+where $18284=14(1+1281+24)$.
+
+### Certificate
+
+Use the following copies of (4). For compactness, each row specifies $P=(s,t]$ directly, so $A=(q+1)s$, $B=(q+1)t$ and $Q=((q+1)s/q,(q+1)t/q]$. Each row is multiplied by $c$. Its contribution to the coefficient of $n$ is $c(\alpha_q+1)(t-s)$.
+
+| Row | $q$ | $P$ | $Q$ | $c$ | Coefficient of $n$ |
+| ---: | ---: | --- | --- | ---: | ---: |
+| 1 | 2 | $(1/3,2/5]$ | $(1/2,3/5]$ | 1 | $1/5$ |
+| 2 | 2 | $(14/27,8/15]$ | $(7/9,4/5]$ | 1 | $2/45$ |
+| 3 | 2 | $(8/15,2/3]$ | $(4/5,1]$ | 2 | $4/5$ |
+| 4 | 3 | $(2/5,7/12]$ | $(8/15,7/9]$ | 2 | $11/15$ |
+| 5 | 3 | $(7/12,3/5]$ | $(7/9,4/5]$ | 1 | $1/30$ |
+| 6 | 5 | $(1/2,8/15]$ | $(3/5,16/25]$ | 6 | $2/5$ |
+| 7 | 5 | $(8/15,5/9]$ | $(16/25,2/3]$ | 3 | $2/15$ |
+| 8 | 7 | $(245/486,14/27]$ | $(140/243,16/27]$ | 3 | $7/81$ |
+| 9 | 7 | $(14/27,21/40]$ | $(16/27,3/5]$ | 1 | $7/540$ |
+| 10 | 7 | $(14/25,140/243]$ | $(16/25,160/243]$ | 3 | $196/2025$ |
+| 11 | 9 | $(1/2,63/125]$ | $(5/9,14/25]$ | 3 | $3/125$ |
+| 12 | 9 | $(21/40,8/15]$ | $(7/12,16/27]$ | 1 | $1/60$ |
+| 13 | 9 | $(16/27,3/5]$ | $(160/243,2/3]$ | 3 | $2/45$ |
+
+For $q\ge5$ in this table, $q$ is odd and $P$ lies below $Q$. Section 3 therefore gives (4) even with error $2+1+2=5$ instead of $79$. We use the uniform error $79$ throughout. All rows have $A\ge1$ and the intervals $P$ at fixed $q$ are disjoint. Equalities from different rows are distinct by their common sum or their lengths, and (2) applies to their total number $C$.
+
+For clarity, the next table sums the contributions $c(\alpha_q\mathbf1_P+\mathbf1_Q)$ by value of $q$. This is the entire partition of $(0,1]$ at the endpoints occurring in the certificate and in $d'$.
+
+| Range of $u$ | $d'$ | $q=2$ | $q=3$ | $q=5$ | $q=7$ | $q=9$ | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $(0,1/3]$ | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
+| $(1/3,2/5]$ | 12 | 2 | 0 | 0 | 0 | 0 | 14 |
+| $(2/5,1/2]$ | 12 | 0 | 2 | 0 | 0 | 0 | 14 |
+| $(1/2,63/125]$ | 2 | 1 | 2 | 6 | 0 | 3 | 14 |
+| $(63/125,245/486]$ | 2 | 1 | 2 | 6 | 0 | 0 | 11 |
+| $(245/486,14/27]$ | 2 | 1 | 2 | 6 | 3 | 0 | 14 |
+| $(14/27,21/40]$ | 2 | 3 | 2 | 6 | 1 | 0 | 14 |
+| $(21/40,8/15]$ | 2 | 3 | 2 | 6 | 0 | 1 | 14 |
+| $(8/15,5/9]$ | 2 | 5 | 4 | 3 | 0 | 0 | 14 |
+| $(5/9,14/25]$ | 2 | 5 | 4 | 0 | 0 | 3 | 14 |
+| $(14/25,140/243]$ | 2 | 5 | 4 | 0 | 3 | 0 | 14 |
+| $(140/243,7/12]$ | 2 | 5 | 4 | 0 | 3 | 0 | 14 |
+| $(7/12,16/27]$ | 2 | 5 | 3 | 0 | 3 | 1 | 14 |
+| $(16/27,3/5]$ | 2 | 5 | 3 | 0 | 1 | 3 | 14 |
+| $(3/5,16/25]$ | 2 | 4 | 2 | 6 | 0 | 0 | 14 |
+| $(16/25,160/243]$ | 2 | 4 | 2 | 3 | 3 | 0 | 14 |
+| $(160/243,2/3]$ | 2 | 4 | 2 | 3 | 0 | 3 | 14 |
+| $(2/3,7/9]$ | 12 | 0 | 2 | 0 | 0 | 0 | 14 |
+| $(7/9,4/5]$ | 12 | 1 | 1 | 0 | 0 | 0 | 14 |
+| $(4/5,1]$ | 12 | 2 | 0 | 0 | 0 | 0 | 14 |
+
+The sum of the last column of the first table plus $13/3$ is $140921/20250$. The second table loses three units only in $(63/125,245/486]$. There are at most $(245/486-63/125)n+1$ terms there, so this costs at most $7n/20250+3$. Since $\sum c=30$ and $\max c=6$, the weighted sum of (4) together with (8) gives
+$$
+ \begin{aligned}
+ 14m&\le\frac{140921+7}{20250}n+12D+6C+14\sqrt{2n}
+               +18284+30\cdot79+3\\
+     &\le\frac{23488}{3375}n+3T+14\sqrt{2n}+20657.
+ \end{aligned}
+$$
+Here we used $12D+6C\le12(D+C)\le3T$. This proves (7).
 
