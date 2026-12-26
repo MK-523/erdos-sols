@@ -11,12 +11,12 @@ This means no consecutive block of a prescribed length sums to zero.
 **Theorem.** Let $t\ge1$ be an integer. Any set $\mathcal L\subseteq[1,n]$ of at most $t$ lengths can be avoided in this sense if
 $$
 \begin{aligned}
- K&=8t+8, & H&=16t(K+3)+4K+20,\\
- D&=128tH^2, & h&=4096D^2,\\
- n&\ge (H+1)(h^2+H)+H .
+ K&=8t+8, & H&=32(t+1),\\
+ D&=128tH, & h&=4096D^2,\\
+ n&\ge 2H+H^2+3Hh^2+1 .
 \end{aligned}
 $$
-This is a polynomial in $t$ of degree 22. The prescribed lengths can be chosen for the input and need not be consecutive or small.
+This is a polynomial in $t$ of degree 9. The prescribed lengths can be chosen for the input and need not be consecutive or small.
 
 If at least H steps of one sign have magnitude at most $m/H$, the proof works already for $n\ge H+K+2$. If every possible size of a nonempty zero-sum subset belongs to $\mathcal L$, the order has all vertices distinct, including zero. In particular any fixed number of possible sizes suffices once $n$ is sufficiently large in terms of that number. There is no lower bound on the shortest size. The proof also gives bounded avoidance of the first $t$ lengths regardless of other subset sizes.
 
@@ -78,37 +78,33 @@ Apply Section 2 with two kinds of exclusions. At any new rank avoid every earlie
 
 We need a stopping height $z\le e+B-w$ to place a first reserved step. If the current height is higher, some remaining negative has magnitude $b>w$, since the required drop exceeds $B-w\ge m-w>Kw$. Try a fitting first move other than this particular negative. If still higher than $e+B-w$, follow immediately with $-b$, which fits since the new height is above $e$, and which gives the desired upper bound. At most $1+2(t+1)$ candidates are excluded, including the set-aside move. Our capacity is at least $\lceil(K-1)/2\rceil$, which suffices.
 
-### Fixing the last step
+### Alternating ordinary and reserved steps
 
-Fix any order within each sign of the at most $K$ remaining ordinary steps. Write $Y_j$ for the total magnitude of the last $j$ ordinary negatives, including $Y_0=0$. Choose a reserved step $x_*$ for the very end. We will end with some suffix of those negatives, followed by $x_*$. All the possible heights before this last step or before negatives of the suffix have the form
-$$
- V_j=e-x_*+Y_j\qquad\text{at rank }n-1-j.
-$$
-They are pairwise distinct. Require that none equals $e$ and none conflicts with the prefix at a required distance. This excludes at most $(K+1)(t+1)$ choices for $x_*$. The final height $e$ was already protected. We use these designated future heights for avoidance whether or not all are ultimately used.
+Fix the order of the remaining ordinary positives arbitrarily. Take the remaining ordinary negatives in decreasing order of magnitude. First use one reserved step. While any ordinary steps remain, write $y$ for the height and $x$ for a fresh reserved step. Use these rules.
 
-### Spacing the ordinary steps
+* If $y>e$, take the next negative and then $x$. A negative must remain and it fits. If $y>e+B-w$, the remaining negative mass exceeds $B-w>Kw$, so this largest remaining magnitude exceeds $w$. Otherwise there was already room for $x$.
+* If $y\le e$ and no ordinary positives remain, take the next negative and then $x$. The remaining negative mass equals $y-e+S'$ where $S'$ is the remaining reserved total. It is at most $y-e+A$ since $S'\le m$. Thus the negative fits, and there is room for $x$.
+* If $y\le e$ and ordinary positives remain, try a fresh $x$. When $y+x\le e$, take the next positive followed by $x$. Both fit since the positive is at most $B$. When $y+x>e$, take $x$ first, then one negative and a second fresh reserved step. After $x$ the height is above $e$, so a negative exists and fits, and there is room for the second reserved step since $2w\le B$.
 
-Keep at least $14t$ unused reserved steps besides $x_*$ for a final increasing run. First use one reserved step. Until there are no ordinary positives left, use the following rules with $y$ the current height and $x$ a fresh reserved step other than $x_*$.
+Each iteration uses one ordinary step and at most two reserved steps. Throughout this stage no two ordinary steps occur consecutively.
 
-* If $y>e$, take one ordinary negative and, if necessary, further negatives until the height is at most $e+B-w$. Then take $x$.
-* If $y\le e$ and $y+x\le e$, take one ordinary positive and then $x$.
-* If $y\le e$ and $y+x>e$, take $x$, then take one ordinary negative and further negatives if needed until the height is at most $e+B-w$. Then use another fresh reserved step.
+### Choosing the reserved labels
 
-Whenever a negative is called for the height is above $e$, so one must remain and it fits. A positive ordinary step in the second rule fits together with $x$. In the third rule $x$ fits because $w\le B$. These rules consume at least one ordinary step and at most two reserved steps per iteration.
+With each fresh choice of $x$, test its own landing and both possible single ordinary landings immediately after it, one for each available sign. Check the prescribed distances to the entire past preceding $x$ and to the endpoint $e$ at rank $n$. A landing immediately after $x$ always differs from the landing of $x$ itself. There are at most two histories to consider, according as the next ordinary positive is inserted just before $x$ or not. For each history there are at most three tested landings. Each landing is a fixed translate of $x$ at a known rank, where at most $t$ earlier heights and one final height are prohibited. Thus at most $6(t+1)$ choices fail. An ordinary step taken before a fresh choice was protected by the preceding reserved step. This includes the negative in the last rule.
 
-When there are no ordinary positives left, let $S'$ be the remaining reserved total including $x_*$. While $y+S'>e+B$, take the next ordinary negative. This fits since $S'\le B$ implies $y>e$. Then use all remaining reserved steps except $x_*$ as one increasing run. Use the remaining negatives and finally $x_*$. The increasing run fits by its stopping test and the final descent ends at $e-x_*\ge e-A$.
-
-### Choosing the reserved steps without collisions
-
-After a reserved step the next uninterrupted string of ordinary steps is either empty, a single positive or some number of consecutive negatives. When choosing the reserved step, test its own landing and all these potential following landings against both past vertices and the designated future heights (including $e$), at distances in $\mathcal L$. For this test the past includes the entire word through the position immediately before the proposed reserved step. Comparisons within the new string starting at the reserved landing are automatically safe by strict monotonicity.
-
-There are at most two possible histories immediately before a candidate $x$, because at $y\le e$ the rule may insert the next ordinary positive before $x$ depending on its size. That positive's landing was already protected by the preceding reserved choice. All other intervening ordinary steps were likewise protected, including an arbitrary final negative string before the increasing run. For each history there are at most $K+2$ proposed landings, each a fixed translate of $x$, at a known rank. At each such rank there are at most $t$ earlier and $t$ later heights to exclude. Therefore at most $4t(K+2)$ candidates fail. There are enough choices since at most $1+2K$ reserved steps have been used in this stage and one is set aside. These early tests never concern a vertex as late as the designated suffix, since more than $2K+2$ reserved steps still separate the early part from the end.
-
-At the final increasing run both endpoints have been checked, the last being one of the $V_j$. At every proper internal rank at most $2t$ heights are forbidden by the now fixed exterior. Apply the rank lemma in Rank.md to the distinct remaining positive steps with those forbidden heights translated by minus the starting height. The run has at least $14t$ steps. Its own heights are strictly increasing. This finishes the small-step case.
+The choice is always possible since at most $1+2K$ reserved labels are used in this stage and $H>2K+2+6(t+1)$. At least $14t$ reserved steps remain. Their path increases to $e$ inside the band. The final height has been protected throughout. At each proper internal rank of this last run forbid the at most $t$ past heights at the specified distances, translating by minus the starting height of the run. Apply the rank lemma in [Rank.md](Rank.md) to the remaining distinct positive steps. This finishes the small-step case.
 
 ## 4. When there are few small steps
 
-Now suppose each sign has fewer than $H$ magnitudes at most $m/H$. Use the stated large bound on $n$. Write $p$ for the number of positive steps and $q$ for the number of negatives. The negative mass is less than $pm$ and hence $q\le Hp+H$. Consequently $p\ge h^2+H$. Partition $(0,m]$ into $h$ intervals of width $m/h$. Among positives above $m/H$ choose $h$ in one interval. Call this reserved set $R$, and write $a=\min R>m/H$. The variation of the sum of any fixed number of its members is at most $m$.
+Now suppose each sign has fewer than $H$ magnitudes at most $m/H$. Use the stated large bound on $n$. Write $p,q$ for the numbers of positive and negative steps and $P$ for the sum of the positives.
+
+Divide each range $(m/2^j,m/2^{j-1}]$, $j\ge1$, into $h$ equal half-open intervals. Count only positives above $m/H$. If no interval contains $h$ of them, then each range contains fewer than $h^2$ counted steps and at most $H$ ranges can contribute. Summing their masses by the geometric series gives
+$$
+ p\le H+Hh^2,\qquad P\le m(H+2h^2).
+$$
+The total negative mass is less than $P$. Thus $q\le H+H(H+2h^2)$, contradicting the bound on $n$.
+
+Choose $h$ counted positives in one such interval as the reserved set $R$. With $a=\min R>m/H$ we have $h(\max R-a)<a$. Consequently replacing the reserved steps in any positive prefix by $a$ decreases its sum by strictly less than $a$.
 
 ### The sweep
 
@@ -157,9 +153,16 @@ Put $J(x)=|\{j:T_j<x\}|$. At a vertex with $u$ positives, $J(X_{u-1})\le j\le J(
 $$
  J(X_u^0-m)\le j\le J(X_u^0+m).
 $$
-This also holds at $u=0$, where $j=0$. The width between these two bounds is at most $3H+1$. Thus for a fixed $u$ there are at most $B_0=3H+2$ choices of $j$. For a fixed absolute rank there are also at most $B_0$ choices of $(u,j)$. Indeed take the least possible $u$ at that rank, and note that the lower bound on $j$ cannot decrease at any larger $u$, while the rank $u+j$ stays fixed.
+This also holds at $u=0$, where $j=0$. The width between these two bounds is at most $3H+1$. Thus for a fixed $u$ there are at most $B_0=3H+2$ choices of $j$.
 
-For a fixed interior reserved cut $r$, there are at most two possible positive counts $u$ with $r(u)=r$ by the spacing of the exceptions. Thus at most $2B_0$ possible vertices use that cut. Each has at most $2t$ other ranks to test, with at most $B_0$ vertices per rank. The cut is incident with at most $4tB_0^2\le D$ tests.
+At any fixed absolute rank there are at most **four** possible pairs $(u,j)$. Indeed suppose two orders give $u<u'$ positives, so that $j>j'$. If a reserved positive occurs strictly between the positive positions $u$ and $u'$, then
+$$
+ X'_{u'-1}\ge X^0_u+a>X_u,\qquad
+ j'\ge J(X'_{u'-1})\ge J(X_u)\ge j,
+$$
+a contradiction. Thus $r(u')-r(u)\le1$. Each interior reserved count allows at most two positive counts by the spacing of the exceptions. Count zero occurs only in the fixed early path, with at most one vertex at the given rank, and count $h$ only at the last positive count. Also $j$ is determined once $u$ and the rank are known.
+
+For a fixed interior reserved cut $r$, at most two possible positive counts $u$ have $r(u)=r$, hence there are at most $2B_0$ possible vertices using that cut. Each has at most $2t$ other ranks to test with at most four vertices per rank. The cut is incident with at most $16tB_0\le D$ tests.
 
 ### Counting bans for an individual label
 

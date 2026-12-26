@@ -35,7 +35,7 @@ def walk(P,B,s):
 def comparisons(P,B,R,L,m):
     # P uses None for the reserved slots. Count all pairs realized by at least one order.
     a=min(R)
-    assert min(R)>0 and len(R)*(max(R)-a)<=m
+    assert min(R)>0 and len(R)*(max(R)-a)<a
     s=sum(R)+sum(x for x in P if x)-sum(B)
     assert s>0
     x0=list(accumulate((x or a for x in P),initial=0))
@@ -45,12 +45,14 @@ def comparisons(P,B,R,L,m):
     tests=set()
     U=[x for x in P if x]+R+[-b for b in B]
     replay=[]
+    ranks=defaultdict(set)
     for O in permutations(R):
         it=iter(O)
         W,V=walk([x or next(it) for x in P],B,s)
         assert min(accumulate(W))>=-m and max(accumulate(W))<=m+s
         for i,(u,j) in enumerate(V):
             assert bisect_left(T,x0[u]-m)<=j<=bisect_left(T,x0[u]+m)
+            ranks[i].add((u,j))
             for d in L:
                 if i<d:continue
                 p,q=V[i-d]
@@ -59,6 +61,10 @@ def comparisons(P,B,R,L,m):
                     tests.add((rc[p],rc[u],target))
                 else:assert sum(W[i-d:i])
         replay.append((O,W))
+    for vs in ranks.values():
+        assert len(vs)<=4
+        assert max(rc[u] for u,j in vs)-min(rc[u] for u,j in vs)<=1
+        stats['rank checks']+=1
     passing=0
     for O,W in replay:
         if all(sum(O[i:j])!=z for i,j,z in tests):
@@ -81,11 +87,11 @@ def coefficients():
     for t in list(range(1,501))+[10**500]:
         K,H,D,h,n=constants(t)
         c=2*t*(2*H+3)
-        assert H>max(1+(K+1)*(t+1),2+2*K+max(2*K+2,14*t,4*t*(K+2)))
-        assert D>=max(4*t*(3*H+2)**2,2+2*c+t*(3*H+1))
+        assert H>2+2*K+max(14*t,6*(t+1))
+        assert D>=max(16*t*(3*H+2),2+2*c+t*(3*H+1))
         assert h>=c*(2+t*(3*H+1))+2
         assert h>=4096*D**2 and h>=2*H+2
-        assert n>=H+K+2
+        assert n==2*H+H*H+3*H*h*h+1 and n>=H+K+2
         assert (h//4-6*D)*(h//4-6*D-1)*64>=h*h
     print('n threshold at t=1',constants(1)[-1])
 
@@ -95,4 +101,5 @@ if __name__=='__main__':
     swaps()
     examples()
     print(dict(stats))
+
 

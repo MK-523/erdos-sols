@@ -7,10 +7,10 @@ counts=Counter()
 
 def constants(t):
     K=8*t+8
-    H=16*t*(K+3)+4*K+20
-    D=128*t*H**2
+    H=32*(t+1)
+    D=128*t*H
     h=4096*D**2
-    return K,H,D,h,(H+1)*(h*h+H)+H
+    return K,H,D,h,2*H+H**2+3*H*h*h+1
 
 def verify(w,U,m,s,L):
     assert sorted(w)==sorted(U)
@@ -95,12 +95,7 @@ def small(U,m,L,back):
             break
         else:raise AssertionError('transition')
     P=[x for x in A if x>0]
-    Q=[x for x in A if x<0]
-    for last in R:
-        trial={n-1-j:e-last+y for j,y in enumerate(accumulate([-x for x in Q[::-1]],initial=0))}
-        if all(z!=e and ok(i,z) for i,z in trial.items()):
-            future.update(trial);R.remove(last);break
-    else:raise AssertionError('terminal label')
+    Q=sorted(x for x in A if x<0)
     def take_filler(allow_positive=False):
         z=past[-1]
         for x in R:
@@ -109,7 +104,7 @@ def small(U,m,L,back):
             y=z+x+(P[0] if advance else 0)
             tests=[(at,y)]
             if len(P)>int(advance):tests.append((at+1,y+P[int(advance)]))
-            tests.extend((at+i,y+v) for i,v in enumerate(accumulate(Q),1))
+            if Q:tests.append((at+1,y+Q[0]))
             def prechecked(i,v):
                 if not ok(i,v):return False
                 if advance and i-at+1 in L and v==z+P[0]:return False
@@ -120,14 +115,12 @@ def small(U,m,L,back):
                 return advance
         raise AssertionError('filler labels exhausted')
     take_filler()
-    while P:
-        if past[-1]<=e and take_filler(True):continue
-        assert past[-1]>e
+    while P or Q:
+        if P and past[-1]<=e and take_filler(True):continue
+        assert Q and (not P or past[-1]>e)
         put(Q.pop(0))
-        while past[-1]>high-room:put(Q.pop(0))
+        assert past[-1]<=high-room
         take_filler()
-    mass=sum(R)+last
-    while past[-1]+mass>high:put(Q.pop(0))
     assert len(R)>=14*t
     mark=[set() for _ in range(len(R)+1)]
     at=len(past)-1
@@ -136,13 +129,7 @@ def small(U,m,L,back):
         for d in L:
             j=at+i-d
             if 0<=j<=at:mark[i].add(past[j]-z)
-            j=at+i+d
-            if j>=at+len(R) and j in future:mark[i].add(future[j]-z)
-    # Only the actual suffix remains designated.
-    future={i:x for i,x in future.items() if i>=at+len(R)}
     for x in rank_order(R,mark):put(x)
-    for x in Q:put(x)
-    put(last)
     ans=[-x for x in word[::-1]] if back else word
     verify(ans,U,m,s,L)
     counts['backward' if back else 'forward']+=1
@@ -170,4 +157,5 @@ def tests():
 if __name__=='__main__':
     if not __debug__:raise RuntimeError('Run without -O')
     tests()
+
 
