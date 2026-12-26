@@ -8,7 +8,7 @@
 
 Removing the last values of those progressions gives a **single set of symmetric density one** with a four-term-free enumeration. [ThinExample.lean](ThinExample.lean) and [DensityOne.lean](DensityOne.lean) verify the unconditional count and deletion claims. The exceptional set can be infinite, so this does not settle the question on all integers. Density-one avoidance was [previously known](Thin.md#related-work). Here the count includes all occurrences in the full permutation, even when several share an endpoint.
 
-* [The general series criterion](Sublinear.md) gives $o(N/(\log N\log\log N))$ occurrences, among other examples. A matching limitation for this class of blocks is proved there. [ThinCount.lean](ThinCount.lean) proves the construction under an integer divergence hypothesis. The series translation and the lower bound are written arguments.
+* [The general series criterion](Sublinear.md) gives $o(N/(\log N\log\log N))$ occurrences, among other examples. A matching limitation for this class of blocks is proved there. [ThinCount.lean](ThinCount.lean) proves the construction under an integer divergence hypothesis. [Series.lean](Series.lean) proves the equivalence to unbounded ordinary partial sums for integer budgets. The logarithmic examples and the lower bound are written arguments.
 * [The radial construction](Shell.md) proves the step constraint on its own with simpler supports. Its surviving progressions can begin at any fixed integer.
 * [The local triple criterion](LocalTriples.md) gives a different threshold at length three.
 
@@ -32,7 +32,7 @@ There is an [exact test for interleaving two ray orders](Merge.md). Each progres
 
 For [reflected ray orders](Mirror.md) it suffices to try adjacent reflected pairs. A [kernel-checked certificate and dilation argument](prefix/README.md) force at least $\lfloor n/60000\rfloor$ disjoint inversions across every radial cutoff $n$ in this model. The finite core rules out taking the 69 nearest pairs as the first 69 pairs, even when their order is free.
 
-The [two-block obstruction](Cross.md) rules out independently chosen binary orders in consecutive mixed blocks under the stated coverage assumption. It needs only one comparison between classes in the first block and two in the second. [Orbit.lean](Orbit.lean) also verifies that in the sublinear construction every starting value has arbitrarily large surviving steps $u3^j$ for every fixed odd signed $u$. See [what survives](Orbit.md).
+The [parity obstruction](Split.md) forces an **odd-step** progression in consecutive mixed blocks under the stated coverage assumption. It needs only one parity comparison in each block, with independently chosen preferences and unrestricted orders within both parities. [Orbit.lean](Orbit.lean) also verifies that in the sublinear construction every starting value has arbitrarily large surviving steps $u3^j$ for every fixed odd signed $u$. See [what survives](Orbit.md).
 
 The [record obstruction](Record.md) shows why a single common binary order cannot be used to complete every finite prefix. A method requiring only selected prefixes to be safe remains possible. The [reflection theorem](Reflection.md) forces many ordered triples at two prescribed types of centers.
 

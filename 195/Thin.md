@@ -15,6 +15,7 @@ Consequently one can omit a single set of integers of symmetric density zero and
 | [Thin.lean](Thin.lean) | Finite supports with controlled exits for the map $b\mapsto 3b-2a$, uniformly over the earlier values $a$. |
 | [ThinOrder.lean](ThinOrder.lean) | Growth of nested supports, existence of the block index, injective ranking, and the positions of every surviving occurrence. |
 | [ThinCount.lean](ThinCount.lean) | The theorem `sublinear` constructs a bijection and proves the general integer-budget bound by assigning distinct labels to distinct pairs of initial values. |
+| [Series.lean](Series.lean) | Theorems `seriesDiv` and `divSeries` identify the integer hypothesis with unbounded partial sums. `seriesCount` uses this directly for nondecreasing integer budgets. |
 | [ThinExample.lean](ThinExample.lean) | Theorem `few` discharges the hypotheses for $F(N)=N$. The result is unconditional for every $H$. |
 | [DensityOne.lean](DensityOne.lean) | Theorem `densityOne` gives a bijection and a density-zero exceptional set. Every ordered four-term progression in the full order ends in that exceptional set. |
 
@@ -39,7 +40,16 @@ Deleting the last values works because $|b-a|>2|a|$ forces $|a|<|b|<|c|<|d|$. Ea
 
 ## Series form and scope
 
-For any nondecreasing unbounded integer $F$, the series $\sum F(3^k)/3^k=\infty$ implies `Divergence`. Indeed $\sum_j B_j/3^j$ diverges for every fixed $k,q$ because rounding loses at most a summable geometric series. Partial summation then makes $\sum_j(B_{j+1}-B_j)/3^{j+1}$ diverge. Its partial sums are $D_J/3^J$. This analytic translation, the iterated-logarithm examples and the [matching lower bound within alternating binary blocks](Sublinear.md) are written arguments. The unconditional linear-budget case is proved entirely in Lean.
+For a nondecreasing integer $F$, [Series.lean](Series.lean) proves the equivalence of `Divergence` and unbounded partial sums of $\sum F(3^j)/3^j$. Write $S_0(u)=u_0$ and $S_{j+1}(u)=3S_j(u)+u_{j+1}$. Then $S_j(u)/3^j$ is the corresponding partial sum for the sequence $u$. The formalization uses $S_j(u)>A3^j$ for every threshold $A$ and some $j$, clearing denominators.
+
+Two integer estimates do the work. With $U_j=F(3^j)$ and $B,D$ as above,
+$
+2S_j(B)+B_j=3D_j+3B_0\,3^j,\qquad
+S_{k+j}(U)+q\le qS_j(B)+(S_k(U)+q)3^j.
+$
+The first follows by induction using monotonicity. The second uses $U_{k+j}<qB_j+q$. If $D_j/3^j$ were bounded for even one choice of $k,q$, both inequalities would bound $S_n(U)/3^n$ uniformly. The converse takes $k=0,q=1$. The hypothesis also forces $F$ to be unbounded, since a price $q$ larger than a uniform bound would give $B_j=0$ throughout.
+
+The iterated-logarithm examples and the [matching lower bound within alternating binary blocks](Sublinear.md) are written arguments. The unconditional linear-budget case is proved entirely in Lean.
 
 ## Related work
 

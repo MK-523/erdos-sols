@@ -20,4 +20,4 @@ If $c$ is in block $i$, the preferred parity puts $b$ before $c$. If $c$ is in b
 
 The proof works whenever the indicated parity switch occurs arbitrarily far out. If both parities occur infinitely often as priorities, there are infinitely many switches in both directions. For fully binary blocks with every child preference alternating, the same argument on the residue of $a$ modulo $2^{\nu_2(u)}$ also works for even nonzero $u$. That last observation is a written extension. The Lean statements `forced` and `survivors` cover all odd signed $u$ under the stated alternating root rule.
 
-If the first parity instead eventually stops changing, the [two-block obstruction](Cross.md) applies whenever the favored class in the following block also has a split modulo four. Neither argument requires fixed cutoff shapes.
+If the first parity instead eventually stops changing, the [two-block obstruction](Split.md) still forces odd-step progressions, with no conditions inside either parity. Neither argument requires fixed cutoff shapes.
