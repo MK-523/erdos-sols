@@ -16,7 +16,7 @@ The witness files supply the adjacency lists and bit masks for the red graph on 
 
 For 98, 102, 582 and 584, [Upper.lean](lean/Upper.lean) supplies the parity argument. For example, avoiding a blue star on 582 or 584 leaves at order 607 or 609 requires minimum red degree 25. Disjoint second neighborhoods at a vertex $v$ give $24\deg(v)\le N-1<24\cdot26$. Thus every degree is 25, impossible on an odd number of vertices.
 
-For 83 leaves, [Exact83.lean](lean/Exact83.lean) instead rules out a 9-regular four-cycle-free graph on 93 vertices. The argument uses cycles in the graph of pairs without common neighbors, traces modulo 61 and a quotient argument. [Bound83.lean](lean/Bound83.lean) connects this obstruction to the Ramsey equality.
+For 83 leaves, [Exact83.lean](lean/Exact83.lean) instead rules out a 10-regular four-cycle-free graph on 93 vertices. The 92-vertex witness has degree 9. The argument uses cycles in the graph of pairs without common neighbors, traces modulo 61 and a quotient argument. [Bound83.lean](lean/Bound83.lean) connects this obstruction to the Ramsey equality.
 
 ## Prior work
 
