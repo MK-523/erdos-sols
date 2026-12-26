@@ -9,12 +9,24 @@ on:
       - '778/lakefile.toml'
       - '778/Weak/*.js'
       - '778/Small/*.js'
+      - '778/K10/*.cpp'
+      - '778/K10/replay.sh'
       - '778/K9/*.cpp'
       - '778/K9/replay.sh'
       - '.github/workflows/check-778.yml'
 permissions:
   contents: read
 jobs:
+  ten:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+          sparse-checkout: '778/K10'
+      - name: Verify all four openings on ten vertices
+        run: sh 778/K10/replay.sh
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 55

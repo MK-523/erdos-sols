@@ -2,7 +2,11 @@
 
 Alice starts. Players alternately claim one unclaimed edge of the complete graph until none remain. Bob wins ties. [The question](https://www.erdosproblems.com/778) asks whether Bob can win for every $n\ge 3$.
 
-**Partial progress.** Bob wins for $3\le n\le9$. The general question remains open here.
+**Partial progress.** Bob wins for $3\le n\le10$. The general question remains open here.
+
+## Ten vertices
+
+[The ten-vertex strategy](K10/) ensures a blue four-clique by Bob's twelfth move and no red five-clique. An independent C++ verifier accepted all four opening classes across 17,828,226 visits. The finite table for ten vertices has not been verified in Lean.
 
 ## Results through nine vertices
 
@@ -77,6 +81,7 @@ node Weak/generate.js > Weak/k9.txt
 node Weak/verify.js < Weak/k9.txt
 lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 (cd K9 && sh replay.sh)
+sh K10/replay.sh
 ```
 
 Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The workflow](../.github/workflows/check-778.yml) runs these checks on Ubuntu.

@@ -5,10 +5,7 @@
 #include <unordered_map>
 #include <cstdlib>
 #include <cstdint>
-#include <chrono>
-#include <thread>
 #include <algorithm>
-#include <ctime>
 
 #include <cstring>
 using namespace std;
@@ -39,8 +36,8 @@ inline int indexof(u a,u b){ u h=a*0x2127599bf4325c37ULL + b*0x9e3779b97f4a7c15U
 struct state{u a,b;};
 // Relabeling by degree and neighborhood statistics. Ties remain in vertex order.
 // This misses some isomorphisms, which only costs time.
-const state canon(u a,u b,int *r){
- int dc[10],p[10]; 
+state canon(u a,u b){
+ int dc[10],p[10],r[10];
  for(int i=0;i<N;i++){dc[i]=pcm(a&inc[i])*10+pcm(b&inc[i]);p[i]=i;}
  if(pcm(a)<=12){
    int orig[10];for(int i=0;i<N;i++)orig[i]=dc[i];
@@ -61,8 +58,8 @@ const state canon(u a,u b,int *r){
  for(u m=b;m;m&=m-1){int j=ctz(m);bb|=1ULL<<edge[r[ea[j]]][r[eb[j]]];}
  return{aa,bb};
 }
-long long calls[48],hit[48],c,inner[48],ok[48],expanded[48];
-int path[48],limit=100000000;
+long long c;
+const int limit=100000000;
 
 struct Four {
  u win=0, forks=0, pair=0;
@@ -98,7 +95,7 @@ struct Five{
 
 // Red moves next. Bob defends one live target of size five at a time.
 // If red's move leaves total potential below 1, the ES strategy applies.
-bool stop5(u a,u b,int d){
+bool stop5(u a,u b){
  if(++c>limit)return false;
  Five t(a,b);
  if(t.lost||t.threat)return false;
@@ -111,24 +108,27 @@ bool stop5(u a,u b,int d){
   Five v(a|y,b);if(v.lost)return false;
   int z=max_element(v.g,v.g+45)-v.g;
   if(v.g[z]==0) return false;
-  if(!stop5(a|y,b|(1ULL<<z),d+1))return false;
+  if(!stop5(a|y,b|(1ULL<<z)))return false;
  }
  return true;
 }
 using Key=unsigned __int128;
 struct Hash{size_t operator()(Key k)const{return (u)(k>>64)*0x3811315ff5739a37ULL+(u)k;}};
-unordered_map<Key,int,Hash> actions;
+struct Action{u a,b; int m;};
+unordered_map<Key,Action,Hash> actions;
 const int maxb=12, maxbranch=9;
+// Bob to play. A failed bounded search gives no conclusion.
 bool solve(u a,u b){
  int k=pcm(a),d=2*k-1;
  ++c;
  if(c>limit)return false;
- calls[d]++;
- int pr[10]; state p=canon(a,b,pr);
+ state p=canon(a,b);
  int h=indexof(p.a,p.b)+(d<=13?1<<21:0);
- if(tt[h].v&&tt[h].a==p.a&&tt[h].b==p.b){hit[d]++;return tt[h].v==2;}
+ if(tt[h].v&&tt[h].a==p.a&&tt[h].b==p.b){return tt[h].v==2;}
  auto out=[&](bool r,int m=-1){tt[h]={p.a,p.b,(int8_t)(r+1),(int8_t)m};
-   if(r&&m>=0)actions.emplace((Key(p.a)<<64)|p.b,edge[pr[ea[m]]][pr[eb[m]]]);return r;};
+   if(r&&m>=0)actions.emplace((Key(p.a)<<64)|p.b,Action{a,b,m});
+   return r;
+ };
  u rem=FULL&~(a|b);
  Four f(a,b);
  if(!f.done&&!f.win&&k>=maxb)return out(false);
@@ -164,24 +164,22 @@ bool solve(u a,u b){
  auto bestmove=[](u x,const int *s){
   int j=ctz(x);for(;x;x&=x-1)if(s[ctz(x)]>s[j])j=ctz(x);return j;
  };
- inner[d]++;
  int left=k<6?1:(f.done?1:maxbranch);
  for(;opt&&left-->0;){
-   int i=bestmove(opt,sc);path[d]=i;u x=1ULL<<i;opt^=x;
+   int i=bestmove(opt,sc);u x=1ULL<<i;opt^=x;
    if((f.done||(f.win&x))&&t.s-t.g[i]+maxGain<1024)return out(true,i);
    if(f.done||(x&f.win)){
-     if(stop5(a,b|x,0))return out(true,i);
+     if(stop5(a,b|x))return out(true,i);
      continue;
    }
    bool ok=true;
    for(u r=rem^x;r;){
-      int j=bestmove(r,rv);path[d+1]=j;u y=1ULL<<j;r^=y;
-      expanded[d]++;
+      int j=bestmove(r,rv);u y=1ULL<<j;r^=y;
       if(!solve(a|y,b|x)){ok=false;break;}
    }
    if(ok)return out(true,i);
  }
- 
+
  return out(false);
 }
 int main(int argc,char**argv){
@@ -194,6 +192,6 @@ int main(int argc,char**argv){
  u b=1ULL<<edge[2][3];
  if(!solve(a,b))return 1;
  fprintf(stderr,"case %s calls %lld policy %zu\n",argv[1],c,actions.size());
- for(auto &kv:actions)printf("%llu %llu %d\n",(unsigned long long)(kv.first>>64),
-      (unsigned long long)kv.first,kv.second);
+ for(auto &kv:actions)printf("%llu %llu %d\n",(unsigned long long)kv.second.a,
+      (unsigned long long)kv.second.b,kv.second.m);
 }
