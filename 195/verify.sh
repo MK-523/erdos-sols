@@ -13,7 +13,4 @@ do
   echo "Building $module"
   lean -j2 -o "$build/$module.olean" "$module.lean"
 done
-status=0
-lean -j2 Series.lean || status=1
-lean -j2 Split.lean || status=1
-exit "$status"
+lean -j2 Quadratic.lean
