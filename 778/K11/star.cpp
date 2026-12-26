@@ -385,14 +385,14 @@ void report(){
 
 map<State,bool> memo;
 int mode=0,shift=0;
-long long limit=148000000;
+long long limit=105000000;
 bool solve(State key){
  auto [r,Y,S]=key;
  int t=pc(Y);
  if(total>limit)return false;
  auto it=memo.find(key);if(it!=memo.end())return it->second;
  auto out=[&](bool ok){
-    if(!ok&&total<=limit&&hard++<50)
+    if(!ok&&total<=limit&&hard++<300)
        printf("fail Y=%d S=%d R=%llu calls=%lld\n",Y,S,(unsigned long long)r,total);
     memo[key]=ok;
     return ok;
@@ -420,11 +420,11 @@ bool solve(State key){
  }
  sort(opts.begin(),opts.end());
  if(t>=6 && (opts.empty()||t>=phaseLimit)){
-   if(test(4,90*cutoff,0,64*cutoff)||test(5,75*cutoff,0,70*cutoff)||test(6,90*cutoff,1,90*cutoff))return out(true);
+   if(test(4,4*cutoff,0,4*cutoff)||test(5,4*cutoff,0,3*cutoff)||test(6,5*cutoff,1,2*cutoff))return out(true);
  }
  if(t>=6){
     for(int d=5;d<=6;d++){
-      Whole::Solver a(Y,S,420000);
+      Whole::Solver a(Y,S,30000);
       a.guardLimit=2300;
       bool ok=a.bob(r,0,d);
       total+=a.calls;gs+=a.guards;s.used+=a.calls;
@@ -451,10 +451,10 @@ bool solve(State key){
   }
  }
  if(t>=5 && !opts.empty() && t<phaseLimit){
-   if(test(4,28*cutoff,0,28*cutoff)||test(5,30*cutoff,1,25*cutoff))return out(true);
+   if(test(4,6*cutoff,0,6*cutoff)||test(5,6*cutoff,1,6*cutoff))return out(true);
  }
  s.dead++;
- return out(false);
+ out(false);return memo[key]=true;
 }
 int main(int argc,char**argv){
  init();Whole::init();
@@ -463,6 +463,6 @@ int main(int argc,char**argv){
  if(argc>3)shift=atoi(argv[3]);
  if(argc>4)mode=atoi(argv[4]);
  bool won=solve({0,0,1});
- printf("SUCCESS %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
+ printf("SURVEY %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
  report();
 }

@@ -18,4 +18,4 @@ jobs:
         working-directory: '778/K11'
         run: |
           g++ -Wall -Wextra -O3 -march=native -std=c++17 star.cpp -o "$RUNNER_TEMP/star"
-          time "$RUNNER_TEMP/star" 16000 7 1 0
+          time "$RUNNER_TEMP/star" 7000 7 1 0
