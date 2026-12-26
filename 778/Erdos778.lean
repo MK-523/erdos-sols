@@ -1,2 +1,2 @@
-import Erdos778.Relabel
+import Erdos778.Certificate
 import Erdos778.Mirror

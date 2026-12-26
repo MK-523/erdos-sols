@@ -23,18 +23,24 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: '778'
+      - name: Install the pinned Lean toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fLsS --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned Mathlib and get only the required modules
+        working-directory: '778'
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.SDiff
+      - name: Build, audit and replay
+        working-directory: '778'
+        run: |
+          lake build
+          lake env lean Audit.lean
+          lake env leanchecker -v Erdos778
       - name: Rebuild and check the four strategy tables
         working-directory: '778/K9'
         run: sh replay.sh
-      - uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544
-        with:
-          lake-package-directory: '778'
-          auto-config: 'false'
-          build: 'true'
-          use-mathlib-cache: 'true'
-          use-github-cache: 'false'
-      - name: Check declarations and replay project modules
-        working-directory: '778'
-        run: |
-          lake env lean Audit.lean
-          lake env leanchecker -v Erdos778
