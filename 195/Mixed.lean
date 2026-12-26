@@ -9,6 +9,10 @@ set_option maxRecDepth 4000
 
 def flip {α : Type} (f : Int → α) : Int → α := fun x => f (-x)
 
+@[simp] theorem flip_twice {α : Type} (f : Int → α) : flip (flip f) = f := by
+  funext z
+  simp [flip]
+
 def Look (P : Int → Prop) (t : Int → Nat) (n : Nat) (f : Int → Int) (i : Int) : Prop :=
   0 ≤ i ∧ i ≤ 1 ∧
   ∀ x y, x%2 ≠ y%2 → ¬P (f x) → ¬P (f y) →
@@ -37,7 +41,7 @@ theorem Setup.turn {P t n} (g : Setup P t n) : Setup (flip P) (flip t) n := by
     omega
   · intro z l h
     exact g.core (-z) (by omega) (by omega)
-  · simpa [flip] using g.forward
+  · simpa only [flip_twice] using g.forward
   · rintro ⟨a,b,h,k,l⟩
     apply g.avoid
     refine ⟨-a,-b,h,?_,?_⟩
@@ -53,6 +57,7 @@ def Extreme (P : Int → Prop) (C : Int) :=
 theorem rayValid {P t n C} (g : Setup P t n) (e : Extreme P C) : Valid (Ray P C) := by
   intro f hf
   obtain ⟨r,hr,kr,h⟩ := g.forward C f hf
+  dsimp only at h
   refine ⟨r,hr,kr,?_⟩
   intro a b ha hb ea eb pa pb
   obtain ⟨u,v,c,d,l,m⟩ := hf.far a b ha hb
@@ -140,5 +145,124 @@ theorem noEight {P t n C} (g : Setup P t n) (e : Extreme P C)
     exact all j (by unfold j; omega) (by unfold j; omega)
   exact miss _ (by unfold l r; omega) (by unfold j; omega) p
 
-#print axioms noEight
+theorem peak {P t n} (g : Setup P t n) (i : Int) (hi : 0 ≤ i ∧ i ≤ 1) :
+    ∃ C, Extreme P C ∧ C%2=i := by
+  let Q := fun z : Int => P (-z) ∧ z%2=i
+  have q : Q i := ⟨g.core _ (by omega) (by omega),by omega⟩
+  obtain ⟨C,⟨c,k⟩,mx⟩ := largest Q n ⟨i,hi.1,q⟩
+    (fun z h => by have := g.bound _ h.1; omega)
+  have := mx i q
+  refine ⟨C,⟨by omega,c,?_⟩,k⟩
+  intro z p e
+  have := mx (-z) ⟨by simpa using p,by omega⟩
+  omega
+
+theorem rightShift {P t n C B i} (g : Setup P t n)
+    (h : Look P t n (fun z => z) i)
+    (a : Extreme P C) (b : Extreme (flip P) B)
+    (ci : C%2=i) (bi : B%2=1-i) (le : B ≤ C)
+    (y : Int) (yl : 360 ≤ y) (yh : y ≤ 512) (yb : y%2=B%2) :
+    P (C+2*y) ∨ P (-(2*C+y)) := by
+  unfold Look at h
+  dsimp only at h
+  have pp := a.2.1
+  have py := g.core y (by omega) yh
+  have cn := g.bound _ pp
+  have cc := a.1
+  have yn := g.bound _ py
+  have dn : ¬P (3*y-2*(-C)) := by
+    intro e
+    have := b.2.2 (-(3*y-2*(-C))) (by simpa [flip] using e) (by omega)
+    omega
+  have dm : ¬P (3*(-C)-2*y) := by
+    intro e
+    have := a.2.2 _ e (by omega)
+    omega
+  have ne : t (-C) ≠ t y := fun e => by have := g.inj e; omega
+  by_cases ord : t (-C) < t y
+  · left
+    rw [show C+2*y=2*y-(-C) by omega]
+    apply Classical.byContradiction
+    intro m
+    have r := (h.2.2 (2*y-(-C)) (3*y-2*(-C)) (by omega) m dn).1
+      (by omega) (by omega) (by omega) (by omega)
+    exact g.avoid ⟨_,_,ord,g.first _ _ py m,r⟩
+  · right
+    rw [show -(2*C+y)=2*(-C)-y by omega]
+    apply Classical.byContradiction
+    intro m
+    have r := (h.2.2 (2*(-C)-y) (3*(-C)-2*y) (by omega) m dm).2
+      (by omega) (by omega) (by omega) (by omega)
+    exact g.avoid ⟨y,-C,by omega,g.first _ _ pp m,r⟩
+
+theorem directed {P t n C B i} (g : Setup P t n)
+    (h : Look P t n (fun z => z) i)
+    (a : Extreme P C) (b : Extreme (flip P) B)
+    (ci : C%2=i) (bi : B%2=1-i) (le : B ≤ C) : False := by
+  let L := B/2+1
+  let Q := Ray (flip P) B
+  have cb := b.1
+  have cc := a.1
+  have hb := g.turn.bound _ b.2.1
+  have bd : ∀ z, Q z → z ≤ (n:Int) := by
+    intro z p
+    have := g.turn.bound _ p.2
+    omega
+  have lo : Interval Q L (L+31) := by
+    intro z l u
+    unfold L at l u
+    exact ⟨by omega,g.turn.core _ (by omega) (by omega)⟩
+  obtain ⟨d,hd,kd,miss⟩ := missing n (rayValid g.turn b) bd (by unfold L; omega) lo
+  let y := 360+(2*d-2*C-B-360)%8
+  have e : 360 ≤ y ∧ y ≤ 367 ∧ y%2=B%2 ∧ (2*C+y+B)%8=2*d := by
+    unfold y
+    omega
+  apply noEight g a (C+y) (by omega)
+  intro j jl jh
+  rcases rightShift g h a b ci bi le (y+8*j) (by omega) (by omega) (by omega) with p|p
+  · refine ⟨by omega,?_⟩
+    rwa [show 2*(C+y+8*j)-C=C+2*(y+8*j) by omega]
+  · let z := (2*C+y+8*j+B)/2
+    have eq : 2*z-B = 2*C+(y+8*j) := by unfold z; omega
+    exfalso
+    apply miss z (by unfold L z; omega) (by unfold z; omega)
+    refine ⟨by omega,?_⟩
+    rw [eq]
+    exact p
+
+theorem flipLook {P t n i} (h : Look P t n (fun z => z) i) :
+    Look (flip P) (flip t) n (fun z => z) (1-i) := by
+  unfold Look at h ⊢
+  dsimp only at h ⊢
+  obtain ⟨a,b,h⟩ := h
+  refine ⟨by omega,by omega,?_⟩
+  intro x y ne px py
+  obtain ⟨r,l⟩ := h (-x) (-y) (by omega) px py
+  constructor
+  · intro c u v w
+    exact l (by omega) (by omega) (by omega) (by omega)
+  · intro c u v w
+    exact r (by omega) (by omega) (by omega) (by omega)
+
+theorem mixed_seed {P : Int → Prop} {t : Int → Nat} {n : Nat}
+    (inj : Function.Injective t)
+    (bound : ∀ z, P z → -(n:Int) ≤ z ∧ z ≤ (n:Int))
+    (first : ∀ a b, P a → ¬P b → t a < t b)
+    (core : Interval P (-512) 512)
+    (root : ∃ i, Look P t n (fun z => z) i)
+    (pos : Columns P t n) (neg : Columns (flip P) (flip t) n) : Four t := by
+  apply Classical.byContradiction
+  intro avoid
+  have g : Setup P t n := ⟨inj,bound,first,core,pos,neg,avoid⟩
+  obtain ⟨i,h⟩ := root
+  have u := h.1
+  have v := h.2.1
+  obtain ⟨C,a,ci⟩ := peak g i ⟨u,v⟩
+  obtain ⟨B,b,bi⟩ := peak g.turn (1-i) (by omega)
+  by_cases e : B ≤ C
+  · exact directed g h a b ci bi e
+  · have a' : Extreme (flip (flip P)) C := by simpa only [flip_twice] using a
+    exact directed g.turn (flipLook h) b a' bi (by omega) (by omega)
+
+#print axioms mixed_seed
 end Erdos195.Mixed
