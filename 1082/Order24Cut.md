@@ -5,9 +5,9 @@
 * the $u=D(A)$ lengths within $A$ are disjoint from the palette of lengths between $A$ and $P\setminus A$,
 * $u\ge\lfloor a/2\rfloor$.
 
-Then $a\le8$. If $a=8$ then $u=4$ or $5$, and $A$ is not in convex position when $u=4$.
+Then $a\le8$. If $a=8$ then $u=5$ and exactly six lengths occur between $A$ and the outside. Indeed the crossing count $v$ must satisfy $16(8-v)\le 8u$ as shown below.
 
-The second hypothesis is automatic in a smallest counterexample of order 24. In particular, every class in a norm reduction as in [Residues.md](Residues.md) has at most eight sites at this order. Three classes would have to have sizes $8,8,8$. The argument also applies to a separated palette at a finer scale, provided the disjointness holds with respect to **all** sites outside the subset.
+The second hypothesis is automatic in a smallest counterexample of order 24. In particular, every class in a norm reduction as in [Residues.md](Residues.md) has at most eight sites at this order. Three classes would have to have sizes $8,8,8$, all using the same five internal lengths and the same six crossing lengths from each class to its complement. The argument also applies to a separated palette at a finer scale, provided the disjointness holds with respect to **all** sites outside the subset.
 
 The result places a restriction on a potential counterexample. It leaves open both the existence of such a subset in general and the equal-class case.
 
@@ -27,13 +27,24 @@ At $a=10,11$ this already fails for $u\ge\lfloor a/2\rfloor$. At $a=9$ it gives 
 
 ## Four internal lengths
 
-We use [Altman and Fishburn's classification of equality in the convex polygon bound](https://www.sciencedirect.com/science/article/pii/092577219400020V). A convex nonagon with four distances is regular. A convex octagon with four distances is regular or a regular nonagon with one vertex removed.
+Use [Shinohara, Theorems 1.1(a) and 1.2(a)](https://www.sciencedirect.com/science/article/pii/S0012365X07006498). The first, due to Erdős and Fishburn, allows only four similarity types of nine-point four-distance sets, including the regular nonagon. The second allows the regular octagon, the regular heptagon with its center, eight-point subsets of the nine-point examples and at most one further type.
 
-Consider eight or nine sites in one of these configurations. Each outside pin must repeat a distance to them, since $v\le7$ when they form all of $A$. Their perpendicular bisectors are symmetry axes of the full polygon. For the octagon four of its eight axes already have two sites, so at most eight outside pins are possible. For the nonagon each of its nine axes has one vertex, with possibly one missing, allowing at most ten outside pins. This excludes convex $A$ in both sizes.
+To dispense with any reliance on interpreting the figures, we identify the three nonregular nine-point types explicitly. Two examples have the following coordinates, with $(x,y)$ in this table denoting the point $(x/2,\sqrt3\, y/2)$.
 
-Suppose $a=9$ and $u=4$. The outside pins cost at least $15(9-7)=30$ witnesses. At each internal pin the eight targets in four classes cost at least four, with equality exactly for sizes $(2,2,2,2)$. A pin missing a length costs at least seven, by the minimum at $(3,3,2)$. An interior site of the convex hull of $A$ misses the diameter of $A$. Thus at most two sites are interior, since the slack is $72-30-9\cdot4=6$.
+| $y$ | First set, values of $x$ | Second set, values of $x$ |
+|---:|---|---|
+| $2$ | | $1$ |
+| $1$ | $-2,0,2$ | $-2,0,2$ |
+| $0$ | $-1,1,3$ | $-3,-1,1$ |
+| $-1$ | $-2,0,2$ | $0,2$ |
 
-If there are two interior sites, each of the seven hull pins has the four lengths twice. Hence its sum of squared distances to $A$ is independent of the pin. By the centroid identity this places all seven hull pins on one circle. If there is just one interior site, the eight hull pins have four lengths by the convex polygon bound and are concyclic by the same classification. In either case an interior site sees at least seven concyclic sites in at most three lengths, forcing it to be their center since two distinct circles intersect in at most two points. Two interior sites are therefore impossible. With one, a regular octagon plus its center violates the line condition. In the nonagon with one vertex removed the radius is a new length since an angular gap of $\pi/3$ is unavailable. This excludes $a=9,u=4$.
+The squared lengths $1,3,4,7$ have multiplicities $(16,9,7,4)$ and $(15,9,6,6)$ respectively by the squared-difference formula $((\Delta x)^2+3(\Delta y)^2)/4$. Both sets have at least two disjoint horizontal collinear triples. A third example consists of $r\omega^j$ with $\omega$ a primitive cube root of unity, $j=0,1,2$ and $r\in\{1,1+\sqrt3,-2-\sqrt3\}$. The squared lengths, computed as $(r-s)^2$ or $r^2+rs+s^2$, are $3,6+3\sqrt3,12+6\sqrt3,21+12\sqrt3$. Their ratios distinguish this example from the first two. The three triples at fixed $j$ are collinear. Thus any eight sites of each of the three nonregular types contain a collinear triple.
+
+If $A$ is the regular octagon or is eight or nine vertices of a regular nonagon, each outside pin must repeat a length to them since $v\le7$. Their perpendicular bisectors are symmetry axes of the full polygon. For the octagon four of its eight axes already have two sites, so at most eight outside pins are possible. For the nonagon each of its nine axes has one vertex, with possibly one missing, allowing at most ten outside pins. This excludes all these cases.
+
+For $a=8$ the outside pins cost at least $16$ witnesses, leaving at most $40$ of the possible $56$ for internal pins. The regular heptagon plus its center already costs $7\cdot3+\binom72=42$.
+
+The remaining eight-site type must be Harborth's example in [check_h8.py](check_h8.py), with vertices $(\pm2,0),(0,\pm2)$ and $(\pm t,\pm t)$, $t=1+\sqrt3$, using independent signs. Indeed it has no collinear triple by inspection of the sides and diagonals of the two squares. The four squared lengths are $8,16,4t^2,8t^2$, and all pins have multiplicities $4,2,1$ in some order. It has a square hull, distinguishing it from all the remaining candidates above. Its internal witness count is $8(\binom42+\binom22)=56$, impossible. This excludes $u=4$.
 
 ## The two tight cases
 
