@@ -45,6 +45,8 @@ The proof of the outcome uses the verifier together with the cutoffs. It makes n
 
 [TenNative.lean](../TenNative.lean) proves `Erdos778.not_aliceWinsClique_ten : ¬ AliceWinsClique 10`. [Openings.lean](../Erdos778/Openings.lean) justifies the reductions by symmetry. [ExecAgree.lean](../Erdos778/ExecAgree.lean) proves that the [fast evaluator](../Erdos778/FastExec.lean) computes the same check. Each opening has a separate acceptance proof.
 
+[StrongTen.lean](../Erdos778/StrongTen.lean) retains both score bounds for a single strategy. The [combined run](https://github.com/MK-523/erdos-sols/actions/runs/51910359827) checked `ten_four_both` and `build_four_ten` before applying them in [TenThresholds.lean](../TenThresholds.lean). Run `bash K10/all.sh` from the parent directory to check the whole interval and the threshold for building any four-clique.
+
 | Opening | Table rows | Alice moves checked in rows |
 |---|---:|---:|
 | [02](../Ten02.lean) | 252,862 | 6,567,666 |

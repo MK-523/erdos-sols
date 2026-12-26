@@ -9,6 +9,8 @@ Fix a vertex $y$ **before play begins**. In the unbiased Maker–Breaker game on
 
 The [Lean statements](../RootBlockNative.lean) are `rooted_four_first` and `rooted_four_second`. They quantify over all finite board sizes and every choice of $y$. The upper bounds have direct proofs. The lower bounds share one strategy table for eleven vertices. This variant isolates the difficulty with committing to a center in Erdős 778(i). It says nothing about the size of Breaker's largest clique.
 
+If any four-clique is acceptable, the threshold drops to ten for both move orders. This is [the separate unrooted theorem](../TenThresholds.lean), [checked in Lean](https://github.com/MK-523/erdos-sols/actions/runs/51910359827).
+
 ## Maker's strategy
 
 Take any free edge through $y$ until the next Maker turn on which there is none. Write $Y$ for Maker's neighbors at $y$ and $t=|Y|$. Maker has taken $t$ edges, all through $y$. Breaker has taken $t$ edges if Maker started, or $t+1$ if Breaker started. Of these, $n-1-t$ are incident to $y$. Consequently the number $m$ of Breaker edges among the vertices in $Y$ satisfies

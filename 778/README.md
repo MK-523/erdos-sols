@@ -2,7 +2,18 @@
 
 Alice starts. Players alternately claim one unclaimed edge of the complete graph until none remain. Bob wins ties. [The question](https://www.erdosproblems.com/778) asks whether Bob can win for every $n\ge 3$.
 
-**Partial progress.** Bob wins for $3\le n\le10$. The general question remains open here.
+**Partial progress.** Bob wins for $3\le n\le10$. [Lean checked the full interval](https://github.com/MK-523/erdos-sols/actions/runs/51910359827) as `Erdos778.three_through_ten` in [TenThresholds.lean](TenThresholds.lean). The unrestricted game on eleven vertices and the general question remain open here.
+
+## What it takes to force a four-clique
+
+When only the builder's score matters, the sharp thresholds are
+
+| Four-clique requirement | Builder plays first | Builder plays second |
+|---|---:|---:|
+| Any four vertices | 10 | 10 |
+| [Through a vertex specified in advance](Rooted/) | 11 | 12 |
+
+The first row follows from two second-player strategies. On nine vertices the second player can block all four-cliques, and on ten the second player can build one. Strategy stealing and board restriction settle both move orders at all sizes. See [FourThreshold.lean](Erdos778/FourThreshold.lean) and `Erdos778.unrooted_four` in the combined run. The game in 778(i) also requires a comparison of the two final scores.
 
 ## Ten vertices
 
@@ -104,13 +115,8 @@ lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatoric
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Erdos778
-for n in 3 4 5 6 7 8; do
-  node Small/generate.js "$n" > "Small/k$n.txt"
-done
-lake env lean -s 65536 -j2 "$PWD/SmallNative.lean"
-node Weak/generate.js > Weak/k9.txt
+bash K10/all.sh
 node Weak/verify.js < Weak/k9.txt
-lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 (cd K9 && sh replay.sh)
 sh K10/replay.sh
 node Rooted/generate.js > Rooted/block.txt
@@ -119,7 +125,6 @@ node K11/factor.js
 lake env lean -s 65536 -j2 "$PWD/LocalNative.lean"
 node K11/spokes.js > K11/spokes.txt
 lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
-bash K10/native.sh
 ```
 
-Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The main workflow](../.github/workflows/check-778.yml) runs the checks through the C++ replay on Ubuntu. [A separate workflow](../.github/workflows/lean-k10.yml) runs the full ten-vertex Lean verification.
+Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The main workflow](../.github/workflows/check-778.yml) runs the checks through the C++ replay on Ubuntu. [A separate workflow](../.github/workflows/lean-k10.yml) runs the ten-vertex Lean verification and combines all eight board sizes.
