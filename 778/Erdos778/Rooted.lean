@@ -126,7 +126,7 @@ private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool
       rw [←after_red]
       apply ih (turn := true) sz leg (disjoint_insert_left.mpr ⟨hb,hd⟩) star
       simp only [card_insert_of_notMem hr]
-      simpa using congrArg (fun t => t+1) bal
+      simpa using bal
     | true =>
       by_cases free : ∃ z, z ≠ y ∧ s(y,z) ∈ remaining r b
       · obtain ⟨z,hz,hx⟩ := free
@@ -149,7 +149,9 @@ private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool
           (by simpa [card_insert_of_notMem hb] using bal)
         rw [Force]
         refine ⟨s(y,z),hx,?_⟩
-        simpa only [after_blue,takeL,union_insert,insert_union] using w
+        change Force k false ((remaining r b).erase s(y,z))
+          (fun a _ => HasRoot y (b ∪ insert s(y,z) a))
+        simpa only [after_blue,union_insert,insert_union] using w
       · rw [←size]
         exact start_finish hn hy legal hd star (by simpa using bal.le)
           (fun z hz hx => free ⟨z,hz,hx⟩)

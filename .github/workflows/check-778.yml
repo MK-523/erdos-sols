@@ -30,10 +30,11 @@ jobs:
       - name: Build and audit the rooted clique strategy
         working-directory: '778'
         run: |
-          lake build Erdos778.Rooted
+          lake build Erdos778.RootedEmbed
           cat > "$RUNNER_TEMP/JumpAudit.lean" <<'EOF'
-          import Erdos778.Rooted
+          import Erdos778.RootedEmbed
           #print axioms Erdos778.Rooted.can_build
+          #print axioms Erdos778.Rooted.restrict
           EOF
           lake env lean "$RUNNER_TEMP/JumpAudit.lean"
-          lake env leanchecker -v Erdos778.Rooted
+          lake env leanchecker -v Erdos778.RootedEmbed
