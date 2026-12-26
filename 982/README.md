@@ -4,17 +4,24 @@
 
 Write $D(p)$ for the number of distinct positive distances from $p$ to a finite planar set $P$ of size $n$. Must some vertex of every strictly convex $n$-gon satisfy $D(p)\ge\lfloor n/2\rfloor$?
 
-**Status.** Partial results. The proof below treats a class of configurations at every size. It leaves the general case open. No claim of priority or formal verification is intended.
+**Status.** Partial results. The strongest proposed general bound here is $\lceil 831n/2000-1/3\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
 
 ## Research notes
 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
-| Arbitrary strictly convex polygon | [Proposed lower bound](Uniform4154.md) of $\lceil 0.4154n-1/2\rceil$ | Written reduction with [exact arithmetic checks](check4154.py) |
+| Arbitrary strictly convex polygon | [Base argument](Uniform4155.md) and [additive improvement](Additive.md) to $\lceil 0.4155n-1/3\rceil$ | [Exact checker](checkAdditive.py), partial Lean proofs below |
+| Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
 | Squared radial width at most $6s^2/5$ for minimum separation $s$, $n\ge22$ | [At least half the points meet the target](Annulus.md), with a stronger count in odd order | Written proof |
 | Coordinates in a real number field of odd degree, or the more general valuation condition | [Sum of the pinned counts at least $n^2/2$](Dyadic.md), for sets with no three collinear | Written proof |
 
 The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. The stronger coefficient proposed here requires independent review. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
+
+## Verification
+
+Run `python3 -B checkAdditive.py` with Python 3.9 or newer in this directory. It checks the two finite count expansions, the initial inequalities, all 32 quadratic branches and 319 closed rectangles. The [preceding computation](check4155.py) uses 316 leaves without the additive correction. The [earlier 0.4154 argument](Uniform4154.md) is retained for comparison.
+
+The Lean files were tested with Lean 4.33.1 and Mathlib. [Coordinate.lean](Coordinate.lean) proves the special case below from its stated geometric hypotheses. The general argument has a different verification scope. [Coupled.lean](Coupled.lean) derives (6) from charging assumptions in the base argument. [Unequal.lean](Unequal.lean) derives (8) and the two alternatives. [Rectangle.lean](Rectangle.lean) bounds each polynomial on a rectangle. [Certificate.lean](Certificate.lean) checks the 319 leaves by kernel reduction. The full deduction from convex position has not been formalized.
 
 ## A two-coordinate criterion
 
