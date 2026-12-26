@@ -44,14 +44,19 @@ private theorem every_red (step : ∀ x ∈ remaining r b, Hold (insert x r) b t
     have g := step x hx
     unfold Hold at g
     rw [after_red,card_erase_of_mem hx,hs,Nat.add_sub_cancel] at g
-    simpa only [takeR,union_insert,insert_union] using g
+    change Force k true ((remaining r b).erase x)
+      (fun u v => 4 ≤ score (b ∪ u) ∧ score (r ∪ insert x v) ≤ 4)
+    simpa only [union_insert,insert_union] using g
 
 private theorem some_blue (hx : x ∈ remaining r b) (h : Hold r (insert x b) false) :
     Hold r b true := by
   unfold Hold at *
   rw [after_blue] at h
   rw [← card_erase_add_one hx,Force]
-  exact ⟨x,hx,by simpa only [takeL,union_insert,insert_union] using h⟩
+  refine ⟨x,hx,?_⟩
+  change Force ((remaining r b).erase x).card false ((remaining r b).erase x)
+    (fun u v => 4 ≤ score (b ∪ insert x u) ∧ score (r ∪ v) ≤ 4)
+  simpa only [union_insert,insert_union] using h
 
 /-- Bob already has the required clique. The blocking strategy never
 needs to increase his own score. -/
@@ -256,8 +261,11 @@ theorem strong_ten {a02 a04 a24 a45 : ByteArray}
     (h45 : verifyOpening a45 (1 ||| (1 <<< 14)) 32 = true) :
     Force (boardEdges 10).card false (boardEdges 10)
       (fun b r => 4 ≤ score b ∧ score r ≤ 4) := by
-  have h := hold_start (hold_opening h02) (hold_opening h04)
-    (hold_opening h24) (hold_opening h45)
+  have s02 := hold_opening (a := a02) (r := 1 ||| (1 <<< 1)) (b := 32) h02
+  have s04 := hold_opening (a := a04) (r := 1 ||| (1 <<< 6)) (b := 32) h04
+  have s24 := hold_opening (a := a24) (r := 1 ||| (1 <<< 8)) (b := 32) h24
+  have s45 := hold_opening (a := a45) (r := 1 ||| (1 <<< 14)) (b := 32) h45
+  have h := hold_start s02 s04 s24 s45
   simpa only [Hold,remaining,empty_union,sdiff_empty] using h
 
 end Erdos778.Bits
