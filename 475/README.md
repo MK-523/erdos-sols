@@ -30,6 +30,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Verification
 
+* [Overlap](Overlap/) includes Lean proofs of separated-height avoidance, the common-label theorem for a distinguished step of magnitude at most $m$, and the gluing argument for a supplied split with a forced earlier step. Run `./check.sh` there for Lean 4.33.1 and Python checks. The full linked-pair construction is a written proof.
 * [Formal](SmallMaximum/Formal/) contains a complete Lean proof for pairwise disjoint minimal zero-sum subsets. Run `./check.sh` there with Lean 4.33.1.
 * [PositiveExtras](PositiveExtras/) includes the complete Lean proof of the exterior construction for paired sets.
 * [SmallMaximum](SmallMaximum/), [Lengths](Lengths/) and [TwoEnds](TwoEnds/) include selected Lean lemmas, Python implementations or finite tests. Run the check script in each directory with Lean 4.33.1 and Python 3. The direct group calculation also uses Node.js.
