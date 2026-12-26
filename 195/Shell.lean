@@ -243,12 +243,3 @@ theorem smallStarts (H g : Nat → Nat) (grow : Diverges g) :
 
 #print axioms smallStarts
 end Erdos195.Shell
-#check List.Nodup.subperm
-#check List.Subperm.length_le
-#check List.Nodup.map_on
-#check List.length_product
-#check List.mem_product
-#check List.Nodup.map
-#check List.Nodup.subperm_of_subset
-#check List.subperm_of_subset
-
