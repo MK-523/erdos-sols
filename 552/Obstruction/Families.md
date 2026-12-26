@@ -31,13 +31,13 @@ At the root $q-1$, [the interval construction](lean/Layers11Ramsey.lean) supplie
 
 The proof of the theorem above starts with this construction at loss $b$, then passes to a lower degree. After shortening the lists of cliques in each class, [Trim11.lean](lean/Trim11.lean) preserves $2(b-5)=2(c-B)$ classes. The [deletion obstruction](Robust.md) applies at the new loss.
 
-There is an important distinction between **arbitrarily large** roots and **every sufficiently large admissible** root. Only the latter assertion, with a common class parameter working across all sufficiently large losses, would give bounded savings. To prove unbounded savings, an exclusion at suitably selected roots would suffice.
+There is an important distinction between **arbitrarily large** roots and **every sufficiently large admissible** root. Existence at every sufficiently large root for even one fixed odd loss would give bounded savings. The [uniform class formulation](lean/Net11Equiv.lean) is equivalent to bounded savings. To prove unbounded savings, an exclusion at suitably selected roots would suffice.
 
 ## How the count works
 
 Let $G$ be a loss-$b$ parent with $2(b-B_0)$ classes and let $b>B_0$. Fix $c>b$ with even $N(k-c)$. Write $g=k-b$, $d=k-c$. The estimates below assume $k\ge\mathrm{floorK}(b,c,t)$, the explicit expression in [Band11.lean](lean/Band11.lean). We first count labeled graphs and then account for all relabelings and small changes of edges.
 
-1. **Keep one set of edges throughout.** [WindowPins11.lean](lean/WindowPins11.lean) chooses a single subgraph $K$ of maximum degree at most $z$. Every regular degree-$d$ factor of $G$ containing $K$ satisfies the required walk bounds. In particular $32c^2z\le k$ by [Finish11.lean](lean/Finish11.lean). The prescribed-degree theorem guarantees a factor containing $K$ in every remaining subgraph $R$ with $K\subseteq R\subseteq G$ and minimum degree at least $d+1$.
+1. **Keep one set of edges throughout.** [WindowPins11.lean](lean/WindowPins11.lean) chooses a single subgraph $K$ of maximum degree at most $z$. Every regular degree-$d$ factor of $G$ containing $K$ satisfies the required walk bounds. Outside the exceptional set the general upper bound is $c-b+2B_0+1$, giving $c-b+11$ when $B_0=5$. In particular $32c^2z\le k$ by [Finish11.lean](lean/Finish11.lean). The prescribed-degree theorem guarantees a factor containing $K$ in every remaining subgraph $R$ with $K\subseteq R\subseteq G$ and minimum degree at least $d+1$.
 2. **Find many edges available for deletion.** For any integer $m\ge0$ with $2m+b+2\le c$, perform $mN$ deletions. After $i<mN$ deletions, the sum of degrees in $R$ is $Ng-2i\ge N(d+2)$. Let $A$ contain the vertices still above degree $d+1$. Then $c|A|\ge N$. By [Dense11.lean](lean/Dense11.lean), at least $Nk/(32c^2)$ ordered edges of $R$ lie inside $A$ and outside $K$. The key second moment, with $s=|A|$ and $E$ the ordered edges of $G$ inside $A$, is
    $$sg^2+s^2\le N(s+g)+2Eg.$$
    It follows from the at-most-one-common-neighbor condition. Passing from $G$ to $R$ loses at most $cs$ such incidences. Excluding $K$ costs at most $zN$ more.
