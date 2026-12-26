@@ -45,7 +45,7 @@ theorem simultaneous (L W C : Nat) :
   have even : q%2=0 := by
     have pos := Nat.two_pow_pos (r+t*n)
     have eq : q=2^(2^(r+t*n)-1)*2 := by
-      rw [←Nat.pow_succ,Nat.sub_add_cancel pos]
+      rw [←Nat.pow_succ,Nat.succ_eq_add_one,Nat.sub_add_cancel pos]
     rw [eq]; omega
   have par : k^2*(k-c)%2=0 := by
     rw [Nat.mul_mod,show (k-c)%2=0 by unfold k; omega,Nat.mul_zero] <;> decide
