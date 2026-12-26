@@ -6,6 +6,7 @@ The auxiliary integer question asks for an order of distinct nonzero steps in $[
 
 ## Results
 
+* [Direct group argument](SmallMaximum/Group.md) gives distinct partial sums for any abelian group when $n\ge3H$, with a sharper bound for a given decomposition of a largest zero-sum subset of size $H$.
 * [Small maximum size](SmallMaximum/) proves full bounded distinctness when the largest zero-sum subset has size $H$ and $n\ge200H$. No spacing restriction is needed.
 * [Near-quadratic bound](Lengths/NearQuadratic.md) gives full bounded distinctness for $n\ge (t+2)^2\exp(C\sqrt{\log(t+2)})$ when there are at most $t$ possible zero-subset sizes. The argument also treats $t$ arbitrary prescribed lengths.
 * [Two disjoint zero sets](OneSize/TwoEnds.md) covers the case of sizes $g,2g$ for $n\ge4g+3$, and gives further sufficient conditions for two cycles.
