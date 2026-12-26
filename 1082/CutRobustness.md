@@ -111,3 +111,17 @@ $$
 for every cut. For $a$ a nearest integer to $(5n-1)/8$, the right side is at least $(5n-1)^2/48-1/3-n(\lfloor n/2\rfloor-1)$, of order $n^2/48$.
 
 As a consequence, the graph joining pairs of targets with some equidistant pin must have a connected component larger than $3n/4$. Otherwise one can take a union of components of size between $n/4$ and $3n/4$, using a single such component if available or adding small components until reaching $n/4$. For this cut $Z=0$, whereas the lower bound is positive throughout $n/2\le a\le3n/4$ by concavity and its endpoint values.
+
+## Cuts where no hypothesis on the larger part is needed
+
+If $b\ge7$ and $b\ge n/15$, the lower bound and equality classification above hold without assuming $D(A)\ge\lfloor a/2\rfloor$. The balanced case already used no such assumption. For $b<a\le2b$ use $\binom s2\ge 2s-3$ in the target count. This gives $T(P,A)\ge a(2n-a-1)/3$ and hence
+$$
+ n(u+v)\ge T(P,A)+T(P,B)\ge a(2n-a-1)/3+ab.
+$$
+Subtracting $n^2/2$ leaves a lower bound $[(a-b)(3b-a)-2a]/6>0$. Indeed with $d=a-b$ the numerator is $d(2b-d)-2(b+d)$, concave and positive at both endpoints of $2\le d\le b$.
+
+For $2b\le a\le14b$, the same integer inequality gives $I(A,A)\ge2a(a-1)-3au$. Combining the perpendicular bisector bound with $I(B,A)\ge ab(a/v-1)/2$ yields
+$$
+ 6(u+v)\ge 2a-b-2+ab/v+6v\ge 2a-b-2+2\sqrt{6ab}>3n.
+$$
+For the last step, $2\sqrt{6x}-x-4$ on $2\le x=a/b\le14$ is concave and bounded below by $\sqrt{336}-18>2/7$. This proves the unconditional assertion for these cuts.
