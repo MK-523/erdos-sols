@@ -142,4 +142,155 @@ theorem affine (t : Int → Nat) (x q : Int) (hq : q ≠ 0)
 #print axioms three_blocks
 #print axioms arbitrary_first
 #print axioms affine
+/-!
+It is enough to forbid a few ordered triples in each of the *later*
+windows. Write u x = t (-1-x), v x = t (6+x). Use [0,19] on the left and [0,20] on the right.
+The two windows have independent orders, with no parity assumption.
+-/
+
+def Distinct (t : Int → Nat) : Prop := ∀ x y, t x = t y → x = y
+
+def SmallTripleFree (m : Int) (t : Int → Nat) : Prop :=
+  ∀ x d : Int, 0 ≤ x → x+2*d ≤ m → (d=1 ∨ d=2 ∨ d=3 ∨ d=6 ∨ d=9) →
+    ¬ (t x < t (x+d) ∧ t (x+d) < t (x+2*d)) ∧
+    ¬ (t x > t (x+d) ∧ t (x+d) > t (x+2*d))
+
+theorem different {t : Int → Nat} (inj : Distinct t) (x y : Int)
+    (h : x ≠ y) : t x ≠ t y := fun e => h (inj _ _ e)
+
+def Bent (a b c : Nat) : Prop :=
+  (a < b ↔ c < b) ∧ (b < a ↔ b < c)
+
+theorem bent_of_free {m : Int} {t : Int → Nat} (inj : Distinct t) (free : SmallTripleFree m t)
+    (x d : Int) (h : 0 ≤ x) (he : x+2*d ≤ m) (hd : d=1 ∨ d=2 ∨ d=3 ∨ d=6 ∨ d=9) :
+    Bent (t x) (t (x+d)) (t (x+2*d)) := by
+  have d0 := different inj x (x+d) (by omega)
+  have d1 := different inj (x+d) (x+2*d) (by omega)
+  have := free x d h he hd
+  unfold Bent
+  omega
+
+theorem seven (a b c d e g : Nat) (ab : a ≠ b) (ad : a ≠ d)
+    (h0 : Bent a b c) (h1 : Bent b c d) (h2 : Bent c d e)
+    (h3 : Bent a d g) (h4 : Bent a c e) (h5 : Bent c e g) :
+    a < b ↔ a < d := by
+  constructor
+  · intro ha
+    rcases Nat.lt_or_gt_of_ne ad with h|h
+    · exact h
+    have cd := h1.2.mp (h0.1.mp ha)
+    have ed := h2.1.mp cd
+    have dg := h3.2.mp h
+    have ce := h4.2.mp (Nat.lt_trans cd h)
+    have ge := h5.1.mp ce
+    exact False.elim (Nat.lt_asymm ge (Nat.lt_trans ed dg))
+  · intro ha
+    rcases Nat.lt_or_gt_of_ne ab with h|h
+    · exact h
+    have dc := h1.1.mp (h0.2.mp h)
+    have de := h2.2.mp dc
+    have gd := h3.1.mp ha
+    have ec := h4.1.mp (Nat.lt_trans ha dc)
+    have eg := h5.2.mp ec
+    exact False.elim (Nat.lt_asymm eg (Nat.lt_trans gd de))
+
+/-- In seven equally spaced positions the comparisons of positions 0
+    with positions 1 and 3 agree. We use only steps s, 2s, 3s. -/
+theorem times_three {m : Int} {t : Int → Nat} (inj : Distinct t) (free : SmallTripleFree m t)
+    (x s : Int) (h : 0 ≤ x) (he : x+6*s ≤ m) (hs : s=1 ∨ s=3) :
+    t x < t (x+s) ↔ t x < t (x+3*s) := by
+  have h0 := bent_of_free inj free x s h (by omega) (by omega)
+  have h1 := bent_of_free inj free (x+s) s (by omega) (by omega) (by omega)
+  have h2 := bent_of_free inj free (x+2*s) s (by omega) (by omega) (by omega)
+  have h3 := bent_of_free inj free x (3*s) h (by omega) (by omega)
+  have h4 := bent_of_free inj free x (2*s) h (by omega) (by omega)
+  have h5 := bent_of_free inj free (x+2*s) (2*s) (by omega) (by omega) (by omega)
+  have d0 := different inj x (x+s) (by omega)
+  have d4 := different inj x (x+3*s) (by omega)
+  rw [show x+s+s=x+2*s by omega, show x+s+2*s=x+3*s by omega] at h1
+  rw [show x+2*s+s=x+3*s by omega, show x+2*s+2*s=x+4*s by omega] at h2
+  rw [show 2*(3*s)=6*s by omega] at h3
+  rw [show 2*(2*s)=4*s by omega] at h4
+  rw [show x+2*s+2*s=x+4*s by omega, show x+2*s+2*(2*s)=x+6*s by omega] at h5
+  exact seven _ _ _ _ _ _ d0 d4 h0 h1 h2 h3 h4 h5
+
+/-- The only comparisons required from the two later windows. -/
+def Short (m : Int) (t : Int → Nat) (i : Int) : Prop :=
+  0 ≤ i ∧ i ≤ 1 ∧ ∀ x : Int, 0 ≤ x → x ≤ 2 →
+    (t x < t (x+3) ↔ x%2=i) ∧ (x+18 ≤ m → (t x < t (x+9) ↔ x%2=i))
+
+theorem short_of_free {m : Int} {t : Int → Nat} (inj : Distinct t)
+    (free : SmallTripleFree m t) (hm : 19 ≤ m) : ∃ i, Short m t i := by
+  let i : Int := if t 0 < t 1 then 0 else 1
+  have h : t 0 < t 1 ↔ i=0 := by unfold i; split <;> omega
+  have mi : 0 ≤ i ∧ i ≤ 1 := by unfold i; split <;> omega
+  have h0 : ¬ (t 0 < t 1 ∧ t 1 < t 2) ∧ ¬ (t 0 > t 1 ∧ t 1 > t 2) :=
+    free 0 1 (by omega) (by omega) (by omega)
+  have h1 : ¬ (t 1 < t 2 ∧ t 2 < t 3) ∧ ¬ (t 1 > t 2 ∧ t 2 > t 3) :=
+    free 1 1 (by omega) (by omega) (by omega)
+  have d0 := different inj 0 1 (by omega)
+  have d1 := different inj 1 2 (by omega)
+  have d2 := different inj 2 3 (by omega)
+  refine ⟨i,mi.1,mi.2,?_⟩
+  intro x hx hx'
+  have e : t x < t (x+1) ↔ x%2=i := by
+    have : x=0 ∨ x=1 ∨ x=2 := by omega
+    rcases this with rfl | rfl | rfl <;> simp only [Int.reduceAdd] <;> omega
+  have a : t x < t (x+1) ↔ t x < t (x+3) :=
+    times_three inj free x 1 hx (by omega) (by omega)
+  refine ⟨a.symm.trans e,?_⟩
+  intro hm'
+  have b : t x < t (x+3) ↔ t x < t (x+9) :=
+    times_three inj free x 3 hx (by omega) (by omega)
+  exact b.symm.trans (a.symm.trans e)
+
+def LeftWindow (x : Int) : Prop := -20 ≤ x ∧ x ≤ -1
+def RightWindow (x : Int) : Prop := 6 ≤ x ∧ x ≤ 26
+
+theorem nonbinary (t : Int → Nat) (inj : Distinct t)
+    (ab : Before t (A 5) LeftWindow)
+    (bc : Before t LeftWindow RightWindow)
+    (bl : SmallTripleFree 19 (fun z => t (-1-z)))
+    (cr : SmallTripleFree 20 (fun z => t (6+z))) : Witness t := by
+  have il : Distinct (fun z => t (-1-z)) := by
+    intro x y h
+    have := inj _ _ h
+    omega
+  have ir : Distinct (fun z => t (6+z)) := by
+    intro x y h
+    have := inj _ _ h
+    omega
+  obtain ⟨i,i0,i1,u⟩ := short_of_free il bl (by omega)
+  obtain ⟨j,j0,j1,v⟩ := short_of_free ir cr (by omega)
+  by_cases e : i = j
+  · have a : A 5 j := by unfold A; omega
+    have b : A 5 (j+3) := by unfold A; omega
+    have m : LeftWindow (-1-(2-j)) := by unfold LeftWindow; omega
+    have n : RightWindow (6+j) := by unfold RightWindow; omega
+    rcases Nat.lt_or_gt_of_ne (different inj j (j+3) (by omega)) with h | h
+    · have hz := (v j j0 (by omega)).1.mpr (by omega)
+      exact ⟨j,j+3,6+j,6+(j+3),by omega,by omega,by omega,h,
+        Nat.lt_trans (ab _ _ b m) (bc _ _ m n), hz⟩
+    · have hz := (u (2-j) (by omega) (by omega)).1.mpr (by omega)
+      exact ⟨j+3,j,-1-(2-j),-1-(2-j+3),by omega,by omega,by omega,h,
+        ab _ _ a m, hz⟩
+  · have m : LeftWindow (-1-j) := by unfold LeftWindow; omega
+    have n : RightWindow (6+(2-j)) := by unfold RightWindow; omega
+    have hz := ((v (2-j) (by omega) (by omega)).2 (by omega)).mpr (by omega)
+    have hz' : t (-1-(j+9)) < t (-1-j) := by
+      rcases Nat.lt_or_gt_of_ne (different inj (-1-j) (-1-(j+9)) (by omega)) with h|h
+      · exact False.elim (e (by have := ((u j j0 (by omega)).2 (by omega)).mp h; omega))
+      · exact h
+    exact ⟨-1-(j+9),-1-j,6+(2-j),6+(2-j+9),
+      by omega,by omega,by omega,hz',bc _ _ m n,hz⟩
+
+/-- For a first window with n points, thinning by k leaves the required
+    five points and puts 6k beyond the initial window. -/
+theorem choose_stride (n : Int) (hn : n ≥ 9) :
+    ∃ k : Int, 0 < k ∧ 4*k < n ∧ n ≤ 6*k ∧ 20*k ≤ 5*(n-1) ∧ 26*k+1 ≤ 25*(n-1) := by
+  refine ⟨(n+5)/6,?_⟩
+  omega
+
+#print axioms nonbinary
+#print axioms choose_stride
 end Erdos195.ThreeBlocks
