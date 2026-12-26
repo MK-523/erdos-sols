@@ -81,6 +81,82 @@ Three consequences are verified in Lean.
 
 For example, all terms of a list of length $m\le n/3$ can lie above $2n/3$. The sum of their reciprocals is less than $1/2$, so even the original suffix count has left side less than $B$ for positive $B$. This explains why those tests alone cannot resolve the general case. Such lists can still have many actual collisions.
 
+## Progressions at any offset
+
+These estimates can detect collisions even when every term is close to $n$. They require a sufficiently accurate local progression. They leave open the case of positive density alone.
+
+### Intervals of integers
+
+Write $H$ for the number of integers missing from $(a,a+w]$. For any integer $Q\ge1$ satisfying $2a\le Qw$ and $448Q(H+1)\le w$, [HighInterval.lean](HighInterval.lean) proves
+
+$
+ w^2\le 256Q(H+1)T.
+$
+
+For each $Q\le q<2Q$ try the two inclusive intervals of terms
+
+$
+ [qt-(q+1)k,\,qt+q+(q+1)k],\qquad
+ [(q+1)t+1-qk,\,(q+1)t+q+qk].
+$
+
+They have lengths $(q+1)(2k+1)$ and $q(2k+1)$ and both sums are $q(q+1)(2t+1)(2k+1)/2$. When all the integers in the windows occur, they form consecutive blocks, even if the two windows overlap. The proof counts centers $t$ whose windows fit, charging each omission for the centers it rules out. The difference of the two lengths determines $k$, the shorter length then determines $q$, and the last term identifies $t$. [Ratios.lean](Ratios.lean) permits these counts to be added. [LongScales.lean](LongScales.lean) gives a separate estimate over a dyadic range of lengths.
+
+Choosing $Q=\lfloor 2a/w\rfloor+1$ for $w>0$ gives an inequality with **no occupancy hypothesis**, also true for $w=0$. [Cubic.lean](Cubic.lean) proves
+
+$
+ w^3\le(2a+w)(H+1)\max(448w,256T).
+$
+
+In particular, if $2T\le m+1$, every interval inside $[1,n]$ satisfies $w^3\le896n^2(H+1)$.
+
+### Missing terms and insertions
+
+Take $0\le r<d$. In the $w$ cells indexed by $a<x\le a+w$, the expected term is $dx+r$. A cell consists of the integers from $dx+r$ up to but excluding $d(x+1)+r$. It is defective if its expected term is absent or it has any extra term. Write $H$ for the number of defective cells. This convention also checks for insertions in the last cell.
+
+[APDensity.lean](APDensity.lean) proves, for $Q\ge 1$, $2a\le Qw$ and $2240dQ(H+1)\le w$,
+
+$
+ w^2\le 3200d^2 Q(H+1)T.
+$
+
+For $Q\le j<2Q$ let $q=2dj+1$ and $p=2d(j+1)+1$. Use $p(2k+1)$ consecutive progression terms centered at $q(dt+r)$ and $q(2k+1)$ centered at $p(dt+r)$. Both centers belong to the target residue class, and both sums equal $pq(2k+1)(dt+r)$. The integer part of the shorter length divided by the difference of the lengths is $j$. This separates the counts for different ratios. [APMatches.lean](APMatches.lean) and [CellCount.lean](CellCount.lean) give the matching and loss estimates.
+
+[ProgressionErrors.lean](ProgressionErrors.lean) permits replacing $H$ by the size of the symmetric difference between expected and observed terms on the union of these cells. [APCubic.lean](APCubic.lean) proves
+
+$
+ w^3\le (2a+w)(H+1)\max(2240dw,3200d^2T).
+$
+
+If $d(a+w)\le n$ and $2T\le m+1$, then $w^3\le6400 d n^2(H+1)$. For fixed $d$ and $w$ proportional to $n$, this excludes even a progression altered by $o(n)$ insertions and deletions.
+
+## Many disjoint pieces
+
+Select $R$ disjoint stretches of respective lengths $w_i+2$ in the list. Suppose each is an arithmetic progression of positive step $d_i$. These stretches can have different lengths, starting terms and steps, and need not cover the list. Set $W=\sum_i w_i$. For any integer $L$ with $L^2\ge6400n$, [Pieces.lean](Pieces.lean) gives
+
+$
+  \sum_i w_i^2\le L(2n+T),\qquad W^2\le R L(2n+T).
+$
+
+To see why the steps disappear, apply the cubic inequality to each stretch, dropping its first term so the first quotient is positive, and retaining its last term as a boundary. If $T_i$ is the ordered collision count internal to that stretch, [PieceArithmetic.lean](PieceArithmetic.lean) gives $w_i^2\le L(w_i+d_iw_i+T_i)$. Both $w_i$ and $d_iw_i$ are at most the stretch's span. [SpanSum.lean](SpanSum.lean) bounds the sum of the spans by $n$, and [Slices.lean](Slices.lean) proves $\sum_i T_i\le T$. Apply Cauchy–Schwarz.
+
+### Periodic gaps
+
+Group the original terms into consecutive groups of $h$ terms, dropping any incomplete final group. Select disjoint stretches of $w_i+2$ **groups**. In the original terms of stretch $i$ assume $a_{j+h}=a_j+D_i$ whenever both indices belong to the stretch, where $D_i>0$. Then successive group sums differ by $hD_i$. [Stride.lean](Stride.lean) shows that the grouped list is strictly increasing and that its collisions inject into the original ones. [PeriodicPieces.lean](PeriodicPieces.lean) therefore gives
+
+$
+ W^2\le R L(2hn+T),\qquad L^2\ge6400hn.
+$
+
+[PieceThreshold.lean](PieceThreshold.lean) proves the explicit consequence
+
+$
+ n\le CW,\quad 2T\le m+1
+ \quad\Longrightarrow\quad n\le(480C^2R)^2h^3 .
+$
+
+For fixed $C,h$, a list with few collisions therefore needs at least a constant times $\sqrt n$ such pieces to reach this coverage. The case $h=1$ includes arbitrary disjoint arithmetic progressions of consecutive terms.
+
 ## Written results outside the Lean replay
 
 * [Weighted.md](Weighted.md) gives the sufficient density $46976/84375\approx 0.55675259$ by combining thirteen bands. [WeightedCertificate.lean](WeightedCertificate.lean) verifies the arithmetic deduction given the thirteen inequalities, the weighted base estimate, the collision budget and the small deficit estimate. Their combinatorial proofs are by hand. [Improvement.md](Improvement.md) gives the unweighted argument behind the six-versus-five comparison.
@@ -90,5 +166,5 @@ For example, all terms of a list of length $m\le n/3$ can lie above $2n/3$. The 
 
 ## Replay
 
-From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 27 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the prebuilt run and axiom reports. All conditional results retain their hypotheses.
+From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 62 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the earlier 27-module prebuilt run through `Reciprocal`. The subsequent modules have been checked individually with Lean 4.33.1 and warnings treated as errors. The earlier log does not cover those additions. All conditional results retain their hypotheses.
 
