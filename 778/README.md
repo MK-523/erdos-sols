@@ -39,6 +39,10 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 
 [Potential.lean](Erdos778/Potential.lean) proves a blocking strategy for a list of targets. Give each still-available target requiring $d$ more cells weight $2^{-d}$. When the total is less than one, the player to move can prevent the opponent from completing any target by always taking a cell of maximum incident weight. The file uses exact natural-number weights scaled by a power of two.
 
+## Written result on pairing strategies
+
+[Pairing.md](Pairing.md) shows that for sufficiently large $n$ a winning Bob strategy must depart from any fixed pairing within $O((\log n)^2)$ replies on some line of play. With a new declared pairing allowed after each departure, the argument gives $\Omega(\log n)$ departures in one play. The blocking lemma is verified in Lean. The remaining combinatorics in this note are a written proof.
+
 ## Checking the Lean code
 
 Run the following from this directory with Elan installed. The toolchain and Mathlib revision are pinned.
