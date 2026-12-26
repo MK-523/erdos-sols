@@ -2,6 +2,8 @@
 
 [Lengths.md](Lengths.md) gives an explicit degree-9 polynomial threshold for excluding zero-sum intervals at any t chosen lengths. It includes the initial zero and keeps all partial sums in the prescribed band. This gives full distinctness when the t lengths include every possible zero-subset size. The proof uses [Rank.md](Rank.md) for one monotone part of the construction.
 
+[Polylog.md](Polylog.md) improves the asymptotic sufficient size to $O((t+2)^2\log^{20}(t+2))$. It uses a restricted set of orders in the repair step of [Local.md](Local.md), together with the sweep in [NearQuadratic.md](NearQuadratic.md). These are written arguments.
+
 There is no claim that the threshold is sharp. For t = 1 the general bound is 14,507,109,835,375,550,096,478,337. For inputs with just one possible zero-subset size, the separate [one-size argument](../OneSize/) works at every cardinality.
 
 ## Replaying the checks
