@@ -132,6 +132,8 @@ Apply the same argument to $-h$. All but at most $2\epsilon M$ marks therefore r
 This refinement is outside the formal replay. Proving a conflicting upper bound on the number of large jumps for strictly increasing lists remains open in this work.
 
 
+**Sharpness for cyclic Sidon sets.** [An exact example](Sharpness/) gives $2M$ or $2M-2$ large jumps for every nonzero shift. The same note proves that no rotation of these near-maximal cyclic sets has increasing gaps for large sizes. The example tests the limits of the argument using only distinct differences.
+
 ## 3. A local criterion using three marks
 
 Use the [power-saving result](Shifts/PowerSaving.md) for a hypothetical valid list of length at least $\delta n$. Work now modulo $N=4n^2+1$. It gives two separated sets $P,C$ of prefix marks, each of size $v\asymp_\delta n$, and a labeling $b$ of $P$. For

@@ -1,0 +1,10 @@
+p=5, M=4, shifts=19, 2M-2 jumps=12, 2M jumps=7
+p=7, M=6, shifts=41, 2M-2 jumps=30, 2M jumps=11
+p=11, M=10, shifts=109, 2M-2 jumps=90, 2M jumps=19
+p=13, M=12, shifts=155, 2M-2 jumps=132, 2M jumps=23
+p=17, M=16, shifts=271, 2M-2 jumps=240, 2M jumps=31
+p=19, M=18, shifts=341, 2M-2 jumps=306, 2M jumps=35
+p=23, M=22, shifts=505, 2M-2 jumps=462, 2M jumps=43
+p=29, M=28, shifts=811, 2M-2 jumps=756, 2M jumps=55
+p=31, M=30, shifts=929, 2M-2 jumps=870, 2M jumps=59
+p=37, M=36, shifts=1331, 2M-2 jumps=1260, 2M jumps=71
