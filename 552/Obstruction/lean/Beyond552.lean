@@ -1,3 +1,5 @@
+import Family11
+import Joint11
 import Spec11Main
 import Geom11Ambient
 import Loss11
@@ -31,3 +33,17 @@ import Select11
 #print axioms E552.Frame.positive_blocks
 #print axioms E552.Frame.full_coverage
 #print axioms E552.Frame.bounded_residual
+
+#print axioms E552.Frame.remainder
+#print axioms E552.Reserve.quota
+#print axioms E552.Reserve.joint_bound
+#print axioms E552.Network.iso_walks3
+#print axioms E552.Network.iso_few
+#print axioms E552.Network.iso_score
+#print axioms E552.Reserve.tune
+#print axioms E552.Reserve.low
+#print axioms E552.Reserve.separate
+#print axioms E552.Reserve.catalogue
+#print axioms E552.Reserve.profile_uniform
+#print axioms E552.Reserve.family_uniform
+#print axioms E552.Reserve.multiplicity_test

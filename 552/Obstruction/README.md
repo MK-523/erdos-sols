@@ -2,6 +2,30 @@
 
 This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. All bounds here are necessary conditions or equivalent forms of the problem.
 
+## A necessary multiplicity of graphs
+
+A graph of loss c here is simple and four-cycle-free, with $k^2$ vertices and degree $k-c$. Admissibility means $k^2(k-c)$ is even. The question asks whether $n+\sqrt n-R(C_4,K_{1,n})$ is unbounded.
+
+**Theorem.** If the savings are bounded, there are constants B and L such that for all nonnegative integers $c,t,m$ and all admissible $k\ge\max(L,\mathrm{limit}(c,t))$ with $2(B+1)m\le c$, there are at least **m pairwise nonisomorphic** graphs of loss c. Here $A=128000(c+1)$ and
+
+$\mathrm{limit}(c,t)=1+418c^2+A^4+(Ac)^2+(At)^2.$
+
+The stronger conclusion in [Family11.lean](lean/Family11.lean) assigns each graph a distinct interval of walk counts. This conclusion, quantified as above, is equivalent to bounded savings. The bound permits c and m to grow with k.
+
+**An equivalent obstruction.** Choose any positive integer function $M(B)$. The savings are unbounded if and only if for each B there are arbitrarily large k at which fewer than $M(B)$ isomorphism classes exist at loss $2(B+1)M(B)+1$. See the multiplicity test in [Family11.lean](lean/Family11.lean). The reverse implication uses the theorem with $m=M(B)$ and $t=0$. The forward implication follows from the previously proved nonexistence of regular hosts on selected blocks. The required upper bound on the number of types is still missing.
+
+### Why the graphs differ
+
+For a vertex x, let $Z_t(x)$ count all y with at most t three-step walks from x, including x if applicable. A defect clique is a set of vertices whose open neighborhoods are pairwise disjoint.
+
+1. [Joint11.lean](lean/Joint11.lean) proves a universal local obstruction. If h defect cliques of size at least $k-c+1$ pass through x and only meet there, then
+   $h+Z_t(x)\le 2c+1\qquad(k>3c^2+4c+(2c+2)t).$
+   Puncturing these cliques at x removes at least $h(k-c)$ defect neighbors. Each ordinary neighborhood meets each clique in at most one point. The remaining capacity bounds the number of low-count destinations.
+2. Under bounded savings, first take a graph of loss b with $2(b-B)$ parallel classes as below. Reduce its degree again to loss c while preserving paths. [Tune11.lean](lean/Tune11.lean) shows that every vertex satisfies $Z_0(x)\ge c-b$. At all but at most $4b^2k$ vertices, and at least a $207/209$ fraction, one has
+   $c-b\le Z_0(x)\le Z_t(x)\le c-b+2B+1.$
+   The original cliques persist in the final defect graph. This works for each $B<b<c$ with admissible intermediate and final degrees.
+3. Take $b_i=2(B+1)(i+1)-1$ for $0\le i<m$. Each $b_i$ is odd and admissible at every k. The indicated intervals for the minimum of $Z_0$ are disjoint. [Iso11.lean](lean/Iso11.lean) proves walk-count preservation under graph isomorphisms. [Profile11.lean](lean/Profile11.lean) and [Multiplicity11.lean](lean/Multiplicity11.lean) separate every pair.
+
 ## Three-step walks
 
 Take a simple four-cycle-free graph G of degree k−b on k² vertices and a spanning regular subgraph H of degree k−c. Write p=c−b and suppose p<k−c. Denote by T(x) the endpoints, other than x, of the two-step walks in G from x that start with a deleted edge.
