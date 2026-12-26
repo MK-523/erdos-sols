@@ -13,3 +13,6 @@ import Erdos778.Collision
 import Erdos778.Jump
 import Erdos778.BlockNine
 import Erdos778.Paired
+import Erdos778.StrongTen
+import Erdos778.FourThreshold
+import Erdos778.ExactRoot

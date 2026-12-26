@@ -15,6 +15,7 @@ on:
       - '778/K10/*.cpp'
       - '778/K10/replay.sh'
       - '778/K11/*.js'
+      - '778/Rooted/*.js'
       - '778/K11/*.cpp'
       - '778/K9/*.cpp'
       - '778/K9/replay.sh'
@@ -67,6 +68,11 @@ jobs:
           time lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
           c++ -std=c++17 -O3 K11/residual.cpp -o "$RUNNER_TEMP/residual"
           "$RUNNER_TEMP/residual" 23460268834 | grep 'four 0 .*tie 0'
+      - name: Prove the two prescribed-vertex thresholds
+        working-directory: '778'
+        run: |
+          node Rooted/generate.js > Rooted/block.txt
+          time lake env lean -s 65536 -j2 "$PWD/RootBlockNative.lean"
       - name: Verify the smaller boards in Lean
         working-directory: '778'
         run: |

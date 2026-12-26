@@ -1,3 +1,6 @@
+import Erdos778.StrongTen
+import Erdos778.FourThreshold
+import Erdos778.ExactRoot
 import Erdos778.Paired
 import Erdos778.BlockNine
 import Erdos778.Jump
@@ -63,3 +66,9 @@ open Erdos778
 #print axioms Jump.reverse_shadow
 #print axioms Jump.core_first_iff
 #print axioms Jump.defeats_pairs_of_check
+#print axioms Bits.strong_ten
+#print axioms Rooted.four_threshold
+#print axioms Rooted.build_rooted_four
+#print axioms Rooted.first_iff_of_check
+#print axioms Rooted.second_iff_of_check
+#print axioms RootBlock.sound

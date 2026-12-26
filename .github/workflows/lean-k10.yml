@@ -8,6 +8,10 @@ on:
       - '778/Erdos778/ExecAgree.lean'
       - '778/Erdos778/Openings.lean'
       - '778/Ten*.lean'
+      - '778/Erdos778/StrongTen.lean'
+      - '778/Erdos778/FourThreshold.lean'
+      - '778/NineNative.lean'
+      - '778/SmallNative.lean'
       - '778/K10/*.cpp'
       - '778/K10/*.sh'
       - '.github/workflows/lean-k10.yml'
@@ -45,3 +49,6 @@ jobs:
       - name: Verify four strategies and combine their conclusions
         working-directory: '778'
         run: bash K10/native.sh
+      - name: Combine all board sizes and deduce the exact four-clique threshold
+        working-directory: '778'
+        run: bash K10/all.sh --after-ten
