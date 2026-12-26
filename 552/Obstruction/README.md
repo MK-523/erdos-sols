@@ -1,6 +1,6 @@
 # Obstruction tests for Erdős 552(ii)
 
-This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. All bounds here are necessary conditions or equivalent forms of the problem.
+This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean proofs below give necessary conditions and equivalent forms of the problem. A separate [written construction and finite checker](Interval.md) give examples on consecutive orders at every positive fixed loss.
 
 ## A necessary multiplicity of graphs
 
@@ -80,4 +80,3 @@ ordered entries, including diagonal entries. At $q>k+c$ in this range, the total
 ## Replay
 
 From this directory, with the full Lean 4.33.1 toolchain installed, run `sh verify.sh`. It compiles the parent project and the extra modules in a temporary directory, checks both lists of audited declarations and runs `leanchecker --fresh -v Beyond552`. No prebuilt project objects or Mathlib are needed.
-
