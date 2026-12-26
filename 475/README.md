@@ -6,6 +6,7 @@ The auxiliary integer question asks for an order of distinct nonzero steps in $[
 
 ## Results
 
+* [An explicit modular range](Flow/) gives the ordering for $p\ge 4.9n$ and $\log n\ge 10^{60}$. This is a written argument with selected numerical checks.
 * [Prescribed lengths](Lengths/) excludes zero-sum intervals at any t chosen lengths once the number of steps exceeds an explicit polynomial in t. A smaller bound applies if many steps of the same sign are small.
 * [One possible zero-subset size](OneSize/) gives full bounded distinctness in this case for every m and s. The written proof uses avoidance of one prescribed height per rank.
 * [Two-ended construction](TwoEnds/Long.md) excludes zero-sum intervals of length at least $\lceil(2n+6)/3\rceil$ for $n$ steps. With no consecutive zero-subset sizes the threshold is $\lceil(n+5)/2\rceil$. This proves full distinctness when shorter zero-sum subsets are absent.
