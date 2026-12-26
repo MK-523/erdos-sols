@@ -1,0 +1,321 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Base
+Checking Upper
+'E552.parityUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Defect
+'E552.Defect.of_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.gap_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.closed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Defect.clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ramsey
+Checking Unrestricted
+'E552.Unrestricted.shrinkMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.unrestricted_iff_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.unrestricted_iff_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegBase
+Checking RegDist
+'E552.Reg.diff_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.diff_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.diff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.diff_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresBase
+Checking PresEdit
+'E552.Pres.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.nonreg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresCollide
+'E552.Pres.collide' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegMix
+Checking PresGrow
+'E552.Pres.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.launch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresWide
+Checking RegSharpArith
+'E552.Reg.strong_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RegConclusion
+'E552.Reg.square_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.host_to_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.unrestricted_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.host_to_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.unrestricted_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.bounded_iff_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Prescribe
+'E552.Pres.stable_no_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.improve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.regularize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.even_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.odd_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.all_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PresSplit
+'E552.Pres.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.plus' depends on axioms: [propext, Quot.sound]
+'E552.Pres.evenVol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PosSpecCore
+Checking PosComb
+Checking PosCombLink
+Checking ThinLayers
+Checking ThinBound
+Checking ThinCandidates
+Checking ThinPathsBase
+Checking ThinMatch
+Checking DiamBase
+Checking BlockBase
+Checking BlockCauchy
+'E552.Block.capped_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockThreshold
+Checking NetworkSparse
+'E552.Network.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Network
+'E552.Network.outdegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.indegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkCharge
+Checking NetworkRoutes
+Checking NetworkFlow
+Checking NetworkBoost
+'E552.Network.routes_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.flow_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkBoth
+'E552.Network.reciprocal_iff' depends on axioms: [propext, Quot.sound]
+'E552.Network.reciprocal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.outgoing_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkUpper
+'E552.Network.reciprocal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.large_iff_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.upper_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BatchHall
+Checking FastReach
+Checking FastRepair
+Checking FastAssemble
+Checking BlockMax
+Checking BlockCut
+Checking BlockMoment
+Checking FastScale
+Checking FastPartial
+'E552.FastBlock.partial_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FastChoice
+Checking BatchBase
+Checking DiamMoment
+Checking BatchMarkov
+Checking BalancedMarkov
+Checking BlockExtend
+Checking FastChoose
+Checking DiamRoute
+Checking BatchCharge
+Checking BatchRoutes
+Checking BlockRoutes
+Checking Pins
+'E552.Pres.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.flexible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.bounded_iff_flexible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockPins
+Checking SuperCandidates
+Checking SuperMatch
+Checking SuperPair
+Checking SuperConnect
+Checking PosSelect
+Checking PosNoConflict
+Checking ThinPinsTwo
+'E552.Thin.pin_paths_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThinPaths
+Checking ThinPathsCount
+Checking PosChoice
+Checking PosColours
+Checking PosChoosePaths
+Checking PosTwice
+Checking ThinPair
+Checking SuperMax
+Checking ThinConnect
+Checking ThinPins
+'E552.Thin.pin_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PosSpecSign
+Checking PosSpecThin
+'E552.PosSpec.thin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.thin_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.thin_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThinSharp
+Checking ThinBuild
+'E552.Thin.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SuperBuild
+'E552.Super.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSplit
+Checking Sharp
+'E552.Unrestricted.matchingSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.deleteClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.sharpStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.sharpTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.sharpMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.forceTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.squareSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.uniformSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.unrestricted_iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Congruence
+'E552.Reg.host_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.iff_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.iff_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.factorial_window' depends on axioms: [propext, Quot.sound]
+'E552.Reg.iff_prime_free_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BlockFactor
+'E552.Block.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GrowthStart
+Checking GrowthLimit
+Checking NetworkFactor
+'E552.Network.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkBands
+'E552.Network.band_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkExact
+'E552.Network.exact_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkPrecision
+'E552.Network.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkTriple
+Checking NetworkMean
+Checking NetworkMix
+Checking NetworkPowers
+Checking Synthesis
+'E552.Network.full_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PosFlatCut
+'E552.PosSpec.flat_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrongRamsey
+'E552.Strong.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Strong.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DesignRamsey
+'E552.Design.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Design.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Color
+Checking Incidence
+Checking PowerPeriod
+Checking Periods
+Checking Isolate
+Checking Endpoint
+'E552.Gap.isolated_two_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.endpoint_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Family
+Checking Tower
+Checking TowersGap
+Checking FermatLift
+Checking SmallDivisor
+Checking Windows
+'E552.Gap.tower_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.tower_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.every_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FullPairs
+Checking TriCount
+Checking ExactWindows
+'E552.Gap.exact_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.exact_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+E552.Gap.exact_windows (L w : Nat) :
+  ∃ r t,
+    L < r ∧
+      0 < t ∧
+        ∀ (n : Nat),
+          have q := 2 ^ 2 ^ (r + t * n);
+          RamseyEq ((q - 1) ^ 2) ((q - 1) ^ 2 + q) ∧
+            (∀ (i : Nat), 0 < i → i ≤ w + 1 → ¬IsPrimePower (q - i)) ∧
+              ∀ (c : Nat),
+                c ≤ w →
+                  have k := q - (c + 1);
+                  c < k ∧ (∀ (x : Nat), k ≤ x → x ≤ k + c → ¬IsPrimePower x) ∧ ¬Forces (k ^ 2 + (k - c)) (k ^ 2)
+Checking GapConsequence
+'E552.Gap.exact_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.gap_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Gap.necessary_right_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DesignExamples
+'E552.Design.positive_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DesignCeiling
+'E552.Design.row_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NetworkSpectral
+'E552.Network.product_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.spectral_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrongExamples
+'E552.Strong.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThinProfile
+Checking DiamThree
+Checking PosSpecArith
+Checking PosSpec
+'E552.PosSpec.anti_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.positive_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PosSpecAll
+'E552.PosSpec.every_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalancedScale
+Checking BalancedCap
+Checking BalancedExpand
+Checking BalancedHall
+Checking BalancedExtend
+Checking BalancedChoose
+Checking BatchCauchy
+'E552.Batch.batch_cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BatchDouble
+'E552.Batch.routes_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalancedRoutes
+'E552.Balanced.routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalancedPins
+'E552.Balanced.pin_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalancedFactor
+'E552.Balanced.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Positive552
+'E552.Strong.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Strong.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Strong.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Strong.ratio' depends on axioms: [propext, Quot.sound]
+'E552.Block.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Block.near_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.FastBlock.select_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Super.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Super.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosChoice.transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Thin.choose_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Pres.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Balanced.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Super.minimum_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Thin.sharp_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Thin.profile_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Diam.diameter_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Diam.first_hops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.positive_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.every_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.thin_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosSpec.flat_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosComb.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.PosComb.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.odd_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.iff_prime_free_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Design.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Design.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Design.positive_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Design.row_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.mean_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.statistics' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.spectral_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.reciprocal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.outgoing_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.mix_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Block.limit_tight' depends on axioms: [propext, Quot.sound]
+'E552.Block.start_bound' depends on axioms: [propext, Quot.sound]
+'E552.Network.full_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.band_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.exact_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.sparse_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.flow_boost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.upper_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.large_iff_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.large_common_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.large_triple_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.recover_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.recover_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Network.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Reg.all_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Unrestricted.unrestricted_iff_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Positive552 with --fresh
+PASS Positive552
