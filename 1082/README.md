@@ -1,6 +1,6 @@
 # Erdős 1082 · Distinct distances without collinear triples
 
-[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](Diameter.md) · [Verification script](verify.py)
+[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](Positive.md) · [Verification script](verify.py)
 
 Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (i) asks whether the number $D(P)$ of distinct positive distances is at least $\lfloor n/2\rfloor$. **The general question is unresolved here.** The stronger pinned assertion in part (ii) has a known counterexample.
 
@@ -9,7 +9,7 @@ Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (
 The proposed result for $n\ge4$ is
 
 $$
- D(P)>\max\{0.3504n,\ 0.35064n-0.32\},
+ D(P)>\max\{0.3504n,\ 0.3514n-1/3\},
  \qquad D(P)\ge\frac{349}{996}n .
 $$
 
@@ -22,6 +22,7 @@ These are computer-assisted arguments for review. They build on [Yuxuan Zhou's e
 3. [Integer.md](Integer.md) explains how to use two lower bounds for the same local moment, one exploiting integral degrees. [Radius.md](Radius.md) controls the two largest distances by graph matchings. Together they yield [more than seven twentieths](SevenTwentieths.md) at every order from four onward.
 4. [Affine.md](Affine.md) extends the verification to an unbounded quadrant. [Shifted.md](Shifted.md) uses a signed endpoint correlation to prove the $0.35064n-0.32$ bound.
 5. [Diameter.md](Diameter.md) uses the fact that an exceptionally long distance can involve at most 15 sites in a least counterexample. It covers the remaining orders for $0.3504n$ and proves the rounded bound. The [239 records](rows3504.txt) cover all 1,197 integer orders from 137 through 1,333.
+6. [Positive.md](Positive.md) uses the share of radial variance outside the unit circle to improve the affine estimate. It checks 127 rectangles and 217,448 triangles.
 
 The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
 
@@ -34,7 +35,7 @@ python3 verify.py
 python3 verify.py --all
 ```
 
-The main diameter certificate inspects 157,092 triangles and 2,500 rectangles in a separate radius calculation. [replay.py](replay.py) and [replay_shifted.py](replay_shifted.py) reconstruct the quadratic coefficients by interpolation, multiply the polynomials explicitly and check coverage in reverse order. They share a weight-selection heuristic with the original programs. The latter replay verifies 101,825 terminal triangles for the final inequality. The different counts reflect different subdivisions and counting conventions.
+The main diameter certificate inspects 157,092 triangles and 2,500 rectangles in a separate radius calculation. [replay.py](replay.py) and [replay_shifted.py](replay_shifted.py) reconstruct the quadratic coefficients by interpolation, multiply the polynomials explicitly and check coverage in reverse order. They share a weight-selection heuristic with the original programs. The latter replay verifies 101,825 terminal triangles for the diameter inequality. The different counts reflect different subdivisions and counting conventions.
 
 In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.lean` and `lean Moment.lean`. [Cut.lean](Cut.lean) proves the arithmetic implication for a two-part cut. [Moment.lean](Moment.lean) proves the integral degree penalty, an abstract shifted-moment inequality and the nonpositive cross term on all ordered pairs. The Lean proofs cover only those lemmas. The numerical scripts check inequalities and interval coverage. The geometric reductions, external inputs and the correspondence between proof and code require mathematical review.
 
