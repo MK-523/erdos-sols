@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [erdos778-star-search]
-    paths: ['778/Erdos778/*.lean', '778/Local*.lean', '778/Choice*.lean', '778/K11/factor.js', '.github/workflows/local.yml']
+    paths: ['778/Erdos778/*.lean', '778/Local*.lean', '778/Choice*.lean', '778/StarsNative.lean', '778/K11/stars.js', '778/K11/factor.js', '.github/workflows/local.yml']
 permissions:
   contents: read
 jobs:
@@ -38,3 +38,7 @@ jobs:
           time lake env lean -s 65536 -j2 "$PWD/ChoiceNative.lean"
           lake build Erdos778.Adaptive
           lake env leanchecker -v Erdos778.Adaptive
+          node K11/stars.js
+          time lake env lean -s 65536 -j2 "$PWD/StarsNative.lean"
+          node K11/factor.js
+          time lake env lean -s 65536 -j2 "$PWD/LocalNative.lean"

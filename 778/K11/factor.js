@@ -121,8 +121,9 @@ function build({edges, make, stop, first}) {
     links, count: rows.length, table: rows.join('\n') + '\n'};
 }
 
+module.exports = {build, edge, allBits, pairs, clique, subsets};
 const fs = require('fs');
-for (const [name, part] of Object.entries({attack, outside, mates})) {
+if (require.main === module) for (const [name, part] of Object.entries({attack, outside, mates})) {
   const {table, ...stats} = build(part);
   fs.writeFileSync(__dirname + '/' + name + '.txt', table);
   console.log(name, JSON.stringify(stats));
