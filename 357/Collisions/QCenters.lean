@@ -1,6 +1,6 @@
 import QDensity
 import QSymmetry
-import Stride
+import Periodic
 
 /-! Fixed-radius local symmetry can hold at scattered indices.
 No compatibility between the different neighborhoods is needed. -/
@@ -203,4 +203,125 @@ theorem linear_changes (C t : ℕ) :
 
 #print axioms linear_changes
 
+end Credit357
+
+namespace Credit357
+open Finset
+set_option maxHeartbeats 3600000
+variable {S : ℕ → ℕ} {m n h l : ℕ}
+
+/-- Indices at which the consecutive gap disagrees with the gap h places later. -/
+def mismatches (S : ℕ → ℕ) (m h : ℕ) :=
+  (range (m-h-1)).filter (fun j => gapAt S (j+h) ≠ gapAt S j)
+
+lemma grouped_break (g : Increasing S m n) (hp : 0 < h)
+    (change : l ∈ changes (stride S h) (m/h)) :
+    ∃ j ∈ mismatches S m h, j/h = l ∨ j/h = l+1 := by
+  obtain ⟨mem,ne⟩ := mem_filter.mp change
+  have lim := mem_range.mp mem
+  have room : l+1+2 ≤ m/h := by omega
+  have top : h*(l+1+2) ≤ m :=
+    (Nat.mul_le_mul_left h room).trans (Nat.mul_div_le m h)
+  have identity : h*(l+1+2) = h*l+h+h+h := by
+    rw [show l+1+2 = l+1+1+1 by omega,Nat.mul_succ,Nat.mul_succ,Nat.mul_succ]
+  rw [identity] at top
+  by_contra no
+  have agree (j : ℕ) (a : h*l ≤ j) (b : j < h*l+h+h) (c : j+h+1 < m) :
+      gapAt S (j+h) = gapAt S j := by
+    by_contra ne'
+    have lo : l ≤ j/h := (Nat.le_div_iff_mul_le hp).mpr (by rw [Nat.mul_comm]; exact a)
+    have hi : j/h < l+2 := (Nat.div_lt_iff_lt_mul hp).mpr (by
+      rw [Nat.mul_comm (l+2),show l+2=l+1+1 by omega,Nat.mul_succ,Nat.mul_succ]
+      exact b)
+    exact no ⟨j,mem_filter.mpr ⟨mem_range.mpr (by omega),ne'⟩, by omega⟩
+  let D := termAt S (h*l+h) - termAt S (h*l)
+  have base : termAt S (h*l+h) = termAt S (h*l) + D := by
+    have lt : termAt S (h*l) < termAt S (h*l+h) := g.inc _ _ (by omega) (by omega)
+    unfold D
+    omega
+  have per : ∀ j, h*l ≤ j → j+h < h*(l+1+2) → termAt S (j+h) = termAt S j + D := by
+    rw [identity]
+    intro j
+    induction j with
+    | zero =>
+      intro a _
+      rw [show 0=h*l by omega]
+      exact base
+    | succ j ih =>
+      intro a b
+      by_cases e : j.succ = h*l
+      · rw [e]
+        exact base
+      have prev := ih (by omega) (by omega)
+      have same := agree j (by omega) (by omega) (by omega)
+      have u : termAt S j < termAt S (j+1) := g.inc _ _ (by omega) (by omega)
+      have v : termAt S (j+h) < termAt S (j+h+1) := g.inc _ _ (by omega) (by omega)
+      unfold gapAt at same
+      rw [show j.succ+h = j+h+1 by omega]
+      omega
+  have ap := periodic_group (l:=l) (w:=1) (D:=D) g hp room per
+  have one := ap 1 (by omega)
+  have two := ap 2 (by omega)
+  rw [Nat.mul_one] at one
+  rw [Nat.mul_two] at two
+  apply ne
+  unfold gapAt
+  change termAt (stride S h) (l+2)-termAt (stride S h) (l+1) =
+    termAt (stride S h) (l+1)-termAt (stride S h) l
+  omega
+
+theorem grouped_break_count (g : Increasing S m n) (hp : 0 < h) :
+    (changes (stride S h) (m/h)).card ≤ 2*(mismatches S m h).card := by
+  let A := mismatches S m h
+  have sub : changes (stride S h) (m/h) ⊆
+      A.image (fun j => j/h) ∪ A.image (fun j => j/h-1) := by
+    intro l hl
+    obtain ⟨j,hj,e⟩ := grouped_break g hp hl
+    rcases e with e|e
+    · exact mem_union.mpr (Or.inl (mem_image.mpr ⟨j,hj,e⟩))
+    · exact mem_union.mpr (Or.inr (mem_image.mpr ⟨j,hj,show j/h-1=l by omega⟩))
+  rw [Nat.two_mul]
+  exact (card_le_card sub).trans ((card_union_le _ _).trans
+    (Nat.add_le_add card_image_le card_image_le))
+
+/-- Uniform positive density of mismatches at every fixed lag h.
+The constants can depend on h, the density parameter and the collision cap. -/
+theorem linear_mismatches (C t h : ℕ) (hp : 0 < h) :
+    ∃ D N : ℕ, 0 < D ∧ ∀ (S : ℕ → ℕ) (m n : ℕ), N ≤ n → Increasing S m n →
+      n ≤ C*m → (collisions S m).card ≤ t*n → m < D*(mismatches S m h).card := by
+  obtain ⟨D,N,dp,thm⟩ := linear_changes (h*C*(2*h)) t
+  refine ⟨2*h*D*2,N+C*h+1,Nat.mul_pos (Nat.mul_pos (by omega) dp) (by decide),?_⟩
+  intro S m n large g den low
+  have hm : h ≤ m := by
+    by_contra! small
+    have := Nat.mul_le_mul_left C small.le
+    omega
+  have floor : m ≤ 2*h*(m/h) := by
+    have head := Nat.mod_add_div m h
+    have rem := Nat.mod_lt m hp
+    have one : 1 ≤ m/h := (Nat.le_div_iff_mul_le hp).mpr (by simpa using hm)
+    have u := Nat.mul_le_mul_left h one
+    rw [Nat.mul_one] at u
+    rw [Nat.mul_assoc]
+    omega
+  have stretch := Nat.le_mul_of_pos_left n hp
+  have density : h*n ≤ h*C*(2*h)*(m/h) := by
+    calc
+      _ ≤ h*(C*m) := Nat.mul_le_mul_left _ den
+      _ ≤ h*(C*(2*h*(m/h))) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ floor)
+      _ = _ := by ac_rfl
+  have lim : (collisions (stride S h) (m/h)).card ≤ t*(h*n) :=
+    (stride_bound g hp).trans (low.trans (Nat.mul_le_mul_left _ stretch))
+  have many := thm (stride S h) (m/h) (h*n) (by omega) (stride_increasing g hp) density lim
+  calc
+    _ ≤ 2*h*(m/h) := floor
+    _ < 2*h*(D*(changes (stride S h) (m/h)).card) :=
+      Nat.mul_lt_mul_of_pos_left many (by omega)
+    _ ≤ 2*h*(D*(2*(mismatches S m h).card)) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (grouped_break_count g hp))
+    _ = _ := by ac_rfl
+
+#print axioms grouped_break
+#print axioms grouped_break_count
+#print axioms linear_mismatches
 end Credit357
