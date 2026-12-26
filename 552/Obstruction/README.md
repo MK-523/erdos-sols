@@ -4,6 +4,10 @@ This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). T
 
 **Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives an exponential lower bound within each of the intervals below and a fixed-loss counting criterion. That argument uses the permanent bound and a separate proof about relabelings. The Lean family theorem below proves the finite multiplicity criterion independently of the counting argument.
 
+## Sharp incidence mismatch
+
+[Sharp.md](Sharp.md) gives the two-sided result in [Sharp11Pair.lean](lean/Sharp11Pair.lean). The leading constant for uniform lower bounds is one in units of $c^2(k+c+1)$ as the loss grows. The bound applies for every $k\ge512(2c+1)^6$ and all plane orders $q\le(k-c-2)^2$, with explicit accuracy conditions. The matching examples occur at arbitrarily large roots for each sufficiently large loss. The construction in this proof is separate from the longer consecutive-order result.
+
 ## A necessary multiplicity of graphs
 
 A graph of loss c here is simple and four-cycle-free, with $k^2$ vertices and degree $k-c$. Admissibility means $k^2(k-c)$ is even. The question asks whether $n+\sqrt n-R(C_4,K_{1,n})$ is unbounded.
@@ -77,7 +81,7 @@ For fixed positive c this forces at least a positive constant times $k^{7/4}$ su
 
 $\frac{(2c+1)^2(k+c+1)}{16}$
 
-ordered entries, including diagonal entries. At $q>k+c$ in this range, the total incidence count is already less than $N(d-1/4)$. Below or at the critical order, unrestricted deletion of incidences remains a separate possibility. No plane embedding is assumed in the walk and cut results.
+ordered entries, including diagonal entries. At $q>k+c$ in this range, the total incidence count is already less than $N(d-1/4)$. At the critical order $q=k+c$, the matching construction shows why allowing deletions makes a difference. No plane embedding is assumed in the walk and cut results.
 
 ## Replay
 

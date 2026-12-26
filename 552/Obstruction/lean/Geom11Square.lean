@@ -39,7 +39,7 @@ theorem budget_of {d : Nat} (p : Plane q I) (s : Partition q b B X) (r : Partiti
     omega
 
 /-- Thresholds and the removed-label arithmetic for a square block. -/
-private theorem params (small : 2048≤c) (_kl : c≤k)
+theorem critical_parameters (small : 2048≤c) (_kl : c≤k)
     (large : 512*(2*c+1)^6 ≤ k+c)
     (few : F ≤ ((2*c+1)*(2*c+1))*((k+c)+1)) :
     ∃ b t L, b+k^2=(k+c)*(k+c)+(k+c)+1 ∧ Scale (k+c) (2*c+1) b t F L := by
@@ -79,7 +79,7 @@ theorem square_bound (p : Plane (k+c) I)
     (2*c+1)^2*(k+c+1) ≤ 16*F := by
   rw [Nat.pow_two]
   by_cases few : F ≤ (2*c+1)*(2*c+1)*(k+c+1)
-  · obtain ⟨b,t,L,eq,a⟩ := params small kl large few
+  · obtain ⟨b,t,L,eq,a⟩ := critical_parameters small kl large few
     obtain ⟨B,s⟩ := partition_of (b:=b) pa nx (by rw [sx,eq])
     obtain ⟨D,r⟩ := partition_of (b:=b) pb ny (by rw [sy,eq])
     exact obstruction p s r (budget_of p s r (by omega) u) (budget_of p.dual r s (by omega) v) a
@@ -87,3 +87,4 @@ theorem square_bound (p : Plane (k+c) I)
 
 end Square.Geom
 #print axioms Square.Geom.square_bound
+

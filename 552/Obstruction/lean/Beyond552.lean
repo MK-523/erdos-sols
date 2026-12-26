@@ -1,3 +1,4 @@
+import Sharp11Pair
 import Family11
 import Joint11
 import Spec11Main
@@ -47,3 +48,13 @@ import Select11
 #print axioms E552.Reserve.profile_uniform
 #print axioms E552.Reserve.family_uniform
 #print axioms E552.Reserve.multiplicity_test
+#print axioms Square.Critical.construct
+#print axioms Square.Critical.unbounded
+#print axioms Square.Critical.exactCost
+#print axioms Square.Critical.indexed
+#print axioms Square.Critical.indexed_unbounded
+#print axioms Square.Critical.Ordered.regular
+#print axioms Square.Critical.asym_upper
+#print axioms Square.Geom.sharp_obstruction
+#print axioms Square.Geom.asym_lower
+#print axioms Square.Critical.sharp
