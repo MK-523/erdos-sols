@@ -1,0 +1,6 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Sat Dec 26 01:57:12 UTC 2026
+LEAN_NUM_THREADS=1 leanchecker --fresh -v Relative1189
+replaying Relative1189 with --fresh
+leanchecker exit status 0
+Sat Dec 26 02:04:28 UTC 2026

@@ -1,0 +1,48 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking PackedFamily
+'E1189.PackedFamily.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.PackedFamily.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.PackedFamily.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking IndexBook
+'E1189.PackedFamily.raw_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.PackedFamily.volumeBook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.PackedFamily.book' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FirstGap
+Checking Canonical
+'E1189.Sampling.targets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PairSampling
+'E1189.PairSampling.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.PairSampling.bad_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Padding
+'E1189.Sampling.errors_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.accurate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SampleSize
+'E1189.Sampling.trials_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.trials_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerGrid
+Checking Probe
+'E1189.Sampling.sample_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SeedLimit
+Checking SeedUniform
+Checking AlmostSure1189
+'E1189.Sampling.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.ae_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.trials_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Median1189
+'E1189.Sampling.middle_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.median_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Relative1189
+'E1189.Sampling.targets_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.seed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.sample_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.uniform_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.all_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.ae_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.median_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.trials_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.deterministic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.relative_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Sampling.catalog' depends on axioms: [propext, Classical.choice, Quot.sound]
