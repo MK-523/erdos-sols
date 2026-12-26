@@ -1,4 +1,4 @@
-import Erdos778.Certificate
+import Erdos778.Replay
 import Erdos778.Mirror
 import Erdos778.Potential
 
@@ -19,3 +19,5 @@ open Erdos778
 #print axioms nine_leaf
 #print axioms defend_perm
 #print axioms check_table
+#print axioms nine_pairs_leaf
+#print axioms Replay.replay_sound

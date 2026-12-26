@@ -1,2 +1,2 @@
-import Erdos778.Certificate
+import Erdos778.Replay
 import Erdos778.Mirror
