@@ -33,7 +33,9 @@ theorem all_red (h : ∀ x ∈ remaining r b, Defend (insert x r) b true)
     have g := h x hx
     unfold Defend at g
     rw [after_red,card_erase_of_mem hx,hs,Nat.add_sub_cancel] at g
-    simpa only [takeR,insert_union,union_insert] using g
+    change Force k true ((remaining r b).erase x)
+      (fun u v => score (r ∪ insert x v) ≤ score (b ∪ u))
+    simpa only [insert_union,union_insert] using g
 
 theorem one_blue {x : Edge n} (hx : x ∈ remaining r b)
     (h : Defend r (insert x b) false) : Defend r b true := by
@@ -45,7 +47,9 @@ theorem one_blue {x : Edge n} (hx : x ∈ remaining r b)
     omega
   rw [hs,Force]
   refine ⟨x,hx,?_⟩
-  simpa only [takeL,insert_union,union_insert] using h
+  change Force ((remaining r b).erase x).card false ((remaining r b).erase x)
+    (fun u v => score (r ∪ v) ≤ score (b ∪ insert x u))
+  simpa only [insert_union,union_insert] using h
 
 abbrev Table9 := Finset (Edge 9) → Finset (Edge 9) → Prop
 
