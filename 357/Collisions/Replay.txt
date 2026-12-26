@@ -1,4 +1,7 @@
 Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking the integer part of ../ListEntropy.lean
+'Count357.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking SuffixCredit
 'Credit357.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.half' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,4 +42,33 @@ Checking Threshold
 'Credit357.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.threshold_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.threshold_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Perturb
+'Credit357.next_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Greedy
+'Credit357.thinning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.clean_of_local_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SparseTest
+'Credit357.sparse_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.super_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_iff_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_iff_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.sparse_iff_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reduction
+'Credit357.deflation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_sparse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.one_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Diagonal
+'Credit357.diagonal_super' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.diagonal_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.half_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GrowthBridge
+'Credit357.one_iff_sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.growth_of_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.local_iff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WeightedCertificate
+'Credit357.weighted_certificate' depends on axioms: [propext, Quot.sound]
+'Credit357.weighted_half' depends on axioms: [propext, Quot.sound]
 Lean replay passed
