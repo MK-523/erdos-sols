@@ -4,19 +4,19 @@
 
 Write $D(p)$ for the number of distinct positive distances from $p$ to a finite planar set $P$ of size $n$. Must some vertex of every strictly convex $n$-gon satisfy $D(p)\ge\lfloor n/2\rfloor$?
 
-**Status.** Partial results. The strongest proposed general bound here is $\lceil 831n/2000-1/3\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
+**Status.** Partial results. The strongest proposed general bound here is $\lceil 83101n/200000-1/4\rceil$. The full conjecture remains open in this work. The geometric argument needs independent review. No priority claim is intended.
 
 ## Research notes
 
 | Hypothesis | Result | Verification |
 | --- | --- | --- |
-| Arbitrary strictly convex polygon | [Base argument](Uniform4155.md) and [additive improvement](Additive.md) to $\lceil 0.4155n-1/3\rceil$ | [Exact checker](checkAdditive.py), partial Lean proofs below |
-| $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge C L$ for an absolute $C$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and a count of singleton classes | Written proof |
+| Arbitrary strictly convex polygon | [Quarter-offset bound](Quarter.md) of $\lceil 0.415505n-1/4\rceil$ | [Exact checker](checkSharp.py), partial Lean proofs below |
+| $L=\max(1,(b^2-a^2)/s^2)$ and $n\ge 10^{100} L$ | [At least $n/128$ sharp pins](GrowingAnnulus.md) using reflections and [explicit estimates](EffectiveAnnulus.md) | Written proof |
 | Two coordinate inequalities in an orthonormal frame | Each maximizer of $\lvert x\rvert$ meets the sharp target | [Lean proof](Coordinate.lean) for actual Euclidean distances |
 | Squared radial width at most $6s^2/5$ for minimum separation $s$, $n\ge22$ | [At least half the points meet the target](Annulus.md), with a stronger count in odd order | Written proof |
 | Coordinates in a real number field of odd degree, or the more general valuation condition | [Sum of the pinned counts at least $n^2/2$](Dyadic.md), for sets with no three collinear | Written proof |
 
-The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. The stronger coefficient proposed here requires independent review. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
+The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. For example, at $n=32$ the proposed estimate gives 14 compared with 13 from $\lceil0.41525n-1/2\rceil$. At $n=22$ both estimates give 9, whereas the target is 11. The proof builds on [Yüksel’s bisector argument](https://github.com/dorukyksl/erdos-982-general-bound/blob/main/PROOF.md). Read [the base estimate](Uniform4155.md), [the endpoint contribution](Additive.md) and [the new estimate](Quarter.md) in order. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
 
 Here $a,b$ are the minimum and maximum radii about any common center, $s$ is the minimum separation and a sharp pin reaches $\lfloor n/2\rfloor$. The [fixed-factor proof](FixedAnnulus.md) and the [independent rotation argument](AnyAnnulus.md) address fixed $L$ for sufficiently large $n$. The [growing-factor proof](GrowingAnnulus.md) also covers $L=o(n)$.
 
@@ -32,6 +32,8 @@ Run the following commands in this directory with Python 3.9 or newer and Lean 4
 
 ```sh
 python3 -B checkAdditive.py
+python3 -B checkQuarter.py
+python3 -B checkSharp.py
 python3 -B checkSixPins.py
 python3 -B checkWeightedPins.py
 python3 -B checkNine.py
@@ -39,14 +41,14 @@ lake update
 lake build
 ```
 
-The [nine-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51901602695) passed. The geometric input to the general bound is still a written argument. The following list identifies what Lean proves.
+The [nine-module and finite-check replay](https://github.com/MK-523/erdos-sols/actions/runs/51903518455) passed. The geometric input to the general bound is still a written argument. The 522 rectangles and 32 quadratic branches for the newest bound are checked in Python. The following list identifies what Lean proves, with earlier constants where indicated.
 
 * [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
-* [Coupled.lean](Coupled.lean) and [Finite.lean](Finite.lean) derive the coupled estimate from row and chord counts, check the finite corrections, and prove the support cutoff.
+* [Coupled.lean](Coupled.lean) and [Finite.lean](Finite.lean) use the earlier constants to derive the coupled estimate from row and chord counts, check the finite corrections, and prove the support cutoff.
 * [Unequal.lean](Unequal.lean) proves the unequal-arm estimate. [Rectangle.lean](Rectangle.lean), [Certificate.lean](Certificate.lean) and [Long.lean](Long.lean) exclude the real long case with the restricted form of (7), using 319 closed rectangles.
 * [Simple.lean](Simple.lean) and [Short.lean](Short.lean) check the initial quadratic reductions and exclude all 32 alternatives in the remaining case from their stated inequalities.
 
-The [preceding computation](check4155.py) uses 316 leaves without the additive correction. The [earlier 0.4154 argument](Uniform4154.md) is retained for comparison.
+The [quarter-offset checker](checkQuarter.py) uses $c=.4155$. The [current checker](checkSharp.py) uses $c=.415505$. The [preceding computation](check4155.py) uses 316 leaves without the additive correction. The [earlier 0.4154 argument](Uniform4154.md) is retained for comparison.
 
 ## A two-coordinate criterion
 
