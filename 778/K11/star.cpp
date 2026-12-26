@@ -277,22 +277,32 @@ bool solve(State key){
  return out(false);
 }
 
+
 int main(){
  init();
- vector<State> examples={
- {16671,127,128},{1049167,127,128},{68990009419,127,128},{268435519,127,128}
- };
- for(auto [r,Y,S]:examples){
-   Safety h(r,0,{});
-   printf("source %llu Y%d P%d H%d\n",(unsigned long long)r,Y,h.p,h.h);
-   for(int d=4;d<=6;d++){
-      Solver g(Y,S,12500000);
-      g.guardLimit=12500000;
-      bool can=g.canFinish(r,0,4);
-      bool ok=g.bob(r,0,d);
-      printf("case %llu d%d triangle4 %d result %d calls %d guards %d seconds %.2f\n",(unsigned long long)r,d,can,ok,g.calls,g.guards,double(clock())/CLOCKS_PER_SEC);
-      fflush(stdout);
-      if(ok)break;
+ for(U r: {16671ULL,1049167ULL,268435519ULL}){
+   int S=128,Y=127;
+   for(int k=8;k<=9;k++){
+     auto [rr,W,D]=normal(r,Y|(1<<k),S);
+     map<State,int> children;
+     for(U m=F^rr;m;m&=m-1)children[normal(rr|(m&-m),W,D)]++;
+     for(int l=0;l<N;l++)if(!((W|D)>>l&1))children[normal(rr,W,D|(1<<l))]++;
+     int n=0,pass=0;
+     for(auto &state:children){
+       auto [a,y,z]=state.first;
+       int budget=0,guards=0;bool ok=false;
+       for(int d=4;d<=6;d++){
+         Solver h(y,z,110000);
+         h.guardLimit=(d==4?110000:5000);
+         ok=h.bob(a,0,d);
+         budget+=h.calls;guards+=h.guards;
+         if(ok)break;
+       }
+       if(!ok&&n-pass<5)printf("example %llu (%d nodes %d guards)\n",(unsigned long long)a,budget,guards);
+       n++;pass+=ok;
+     }
+     printf("case %llu add %d passed %d / %d time %.2f\n",(unsigned long long)r,k,pass,n,double(clock())/CLOCKS_PER_SEC);fflush(stdout);
+     if(r<268435456||n==pass)break;
    }
  }
 }
