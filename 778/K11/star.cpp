@@ -219,7 +219,7 @@ int main(int argc,char**argv){
      Stats &s=stats[t][pc(r)];
      s.tried++;
 
-     if(t==1 && S==3){
+     if(t==1 && pc(S)==2){
        // After red y0, blue y1, red y2, use vertex 1 as center.
        // The two red edges are in the core sharing its only blue leaf.
        r=3;Y=1;S=0;
@@ -229,8 +229,8 @@ int main(int argc,char**argv){
        bool ok=g.bob(r,0,4);
        total+=g.calls;s.used+=g.calls;gs+=g.guards;
        if(g.calls>g.budget)s.tmo++;
-       if(!ok && (pc(r)<=4 || t==5 || t==6)){
-         Solver h(Y,S,(t==6?4:1)*cutoff);
+       if(!ok && (pc(r)<=4 || t==5 || t==6 || t==7)){
+         Solver h(Y,S,(t==6?3:1)*cutoff);
          ok=h.bob(r,0,5);
          total+=h.calls;s.used+=h.calls;gs+=h.guards;
        }
@@ -244,7 +244,7 @@ int main(int argc,char**argv){
      }
      if(j<0||t==phaseLimit){
        s.dead++;hard++;
-       if(pc(r)<=4 || dead++<10)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
+       if(dead++<12 || j<0)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
        continue;
      }
      int B=Y|(1<<j);
