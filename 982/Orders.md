@@ -11,13 +11,16 @@ Let $D$ be the largest number of distinct positive distances seen from a vertex 
 | 39 | 17 | 16 | 19 |
 | 46 | 20 | 19 | 23 |
 | 51 | 22 | 21 | 25 |
+| 58 | 25 | 24 | 29 |
 | 63 | 27 | 26 | 31 |
 | 75 | 32 | 31 | 37 |
+| 87 | 37 | 36 | 43 |
 | 92 | 39 | 38 | 46 |
 | 104 | 44 | 43 | 52 |
 | 116 | 49 | 48 | 58 |
+| 128 | 54 | 53 | 64 |
 
-There is also a [short hand proof at order 22](TwentyTwo.md). To replay the certificates, run `python3 -B checkOrders.py` with Python 3.9 or later and assertions enabled. Order 24 also requires Node.js for [the rank calculation](TwentyFour.md), which justifies the additional three units of charge and two excluded profiles used at that order. The [checker](checkOrders.py) uses integers throughout.
+There is also a [short hand proof at order 22](TwentyTwo.md). To replay the certificates, run `python3 -B checkOrders.py` with Python 3.9 or later and assertions enabled. Order 24 and the [restricted test for order 26](TwentyFour.md#5-extension-to-a-restricted-class-at-order-26) also require Node.js for [the rank calculation](TwentyFour.md), which justifies the additional three units of charge and two excluded profiles used at each order. The order-26 test asserts only that at least twelve distances occur if at least two contact arcs have at least ten edges each. The [checker](checkOrders.py) uses integers throughout.
 
 ## Geometry and notation
 
@@ -80,11 +83,25 @@ This follows from convexity. Thus the two one-sided price lists together do not 
 
 ## Which rows receive extra lengths
 
-Call the $Y$ end long if an exclusive point on the arm from $Y$ toward $Z$ has radius at least $b_Y/2$ from $Y$. Define long at $Z$ in the same way. An empty exclusive arm in this direction cannot be long.
+Call the $Y$ end long if an exclusive point on the arm from $Y$ toward $Z$ has radius at least $b_Y/2$ from $Y$. At $Z$ use three states. In state 1 such a point exists on $ZY$, in state 2 there is one on $ZX$ but none on $ZY$, and in state 0 neither exists. In states 1 and 2 call $Z$ long. An empty exclusive arm cannot supply such a point.
 
-At $Y$ the first $c-j$ vertices on $YX$ have radius below $b_Y/2$. When $Y$ is short, so do the first $d-h$ on $YZ$. When $Z$ is short, the first $f-h$ on $ZY$ have radius below $b_Z/2$ from $Z$. Each of these rows at position $i$ has its $i$ backward lengths protected. They are distinct, at most the observer's radius, and shorter than every length to an outside vertex.
+To justify state 2, compare (6) of [the general proof](Piecewise.md) at $Z$ with the two choices of neighbor. For $ZX$ the linear coefficient is at least that for $ZY$, since
 
-At $X$ test the exclusive block $(v,V)$ and the radius block $(w,W)$ separately, both with the plain assignment rule. Two extra tests are available.
+$
+ \sin Y\cos Y-\sin X\cos X=\cos(X+Y)\sin(Y-X)\ge0 .
+$
+
+Here $X\ge Y$ and $X+Y>\pi/2$. The right hand side for $ZX$ is at most that for $ZY$, since $\sin X\ge\sin Y$. Thus a large exclusive radius on $ZX$ gives the very same necessary inequality used for a large radius on $ZY$. Both give the stated bounds for the two arms at $X$.
+
+At $Y$ the first $c-j$ vertices on $YX$ have radius below $b_Y/2$. When $Y$ is short, so do the first $d-h$ on $YZ$. In states 0 and 2 the first $f-h$ on $ZY$ have radius below $b_Z/2$ from $Z$. In state 0 the first $e-k$ on $ZX$ also do. Each of these rows at position $i$ has its $i$ backward lengths protected. They are distinct, at most the observer's radius, and shorter than every length to an outside vertex.
+
+At $X$ test the exclusive block $(v,V)$ and the radius block $(w,W)$ separately, both with the plain assignment rule. In testing the full radius block use the central protected count
+
+$
+ p_0=\max(w,W)+\max(a-w,b-W).
+$
+
+The two radial intervals below and at or above $b_X/3$ are disjoint. In each interval use the longer of the two lists, both strictly increasing. This improves the center in (1) and both incident edges. Two extra tests are available.
 
 * If $Y$ is long, each exclusive vertex at $X$ has radius below $b_X/9$. All assigned exclusive chords are shorter than $2b_X/9$. In a row on the first exclusive arm, the $a-w$ forward near lengths beyond the radius block are greater than $2b_X/9$ and protected. The other arm gives $b-W$. Thus use the assignment rule again with $r=w,W$ on the respective arms. Also retain the $i$ backward lengths in the remaining rows inside the radius block. These are protected because their radii are below $b_X/3$.
 * If only $Z$ is long, exclusive vertices on $XY$ have radius below $b_X/8$, so the $i$ backward lengths and the $a-w$ forward near lengths past the radius block can be used together. On $XZ$ use just the $i$ backward lengths at exclusive rows in addition to the option of using the baseline. This extra test does not require any cross-chord gain.
@@ -120,6 +137,6 @@ The checker repeats the suffix test on the whole radius block, independently of 
 
 ## Exhaustion and limits
 
-The checker enumerates all arm pairs surviving the baseline (1). Let $H$ be the largest near count among them. Then $v+V\ge n-1-2H$, and for any choice of $v,V$ we must have $Y_0\ge n-1-v-V-H$ and $Z_0\ge n-1-v-V-Y_0$. These bounds explain the loop starts. Test each possible overlap and arc length, both long flags, and all widths $v\le w\le a,V\le W\le b$. Any feasible configuration would survive (1), the assignment tests and (2), reaching the explicit failure instruction in the checker. None does at the orders listed. This proves the claimed improvements conditional on the stated geometric inputs and the integer replay.
+The checker enumerates all arm pairs surviving the baseline (1). Let $H$ be the largest near count among them. Then $v+V\ge n-1-2H$, and for any choice of $v,V$ we must have $Y_0\ge n-1-v-V-H$ and $Z_0\ge n-1-v-V-Y_0$. These bounds explain the loop starts. The checker may rule out a short $Y$ early using $h_{\max}=1+v+V+Y_0+H-n$. Even this largest overlap gives a necessary budget using $\max(0,d-h_{\max})$ backward rows on the second arm. If that fails then a long $Y$ must be possible for at least one block width and its first suffix bound in (2) must hold. Test each possible overlap and arc length, the two states at $Y$ and three at $Z$, and all widths $v\le w\le a,V\le W\le b$. Any feasible configuration would survive (1), the assignment tests and (2), reaching the explicit failure instruction in the checker. None does at the orders listed. This proves the claimed improvements conditional on the stated geometric inputs and the integer replay.
 
 This argument is a relaxation of geometric realizability. For example at order 22 with $K=10$, take $(a,b)=(0,0)$, $(c,d)=(3,2)$, $(e,f)=(7,7)$ and $j=k=h=0$. Take $Y$ short and $Z$ long. There are no noncentral near rows at $X$. The near counts are $1,6,15$, and the arcs have lengths $4,8,10$. The $Y,Z$ slacks are $31,2$, and (2) is vacuous. Hence these particular inequalities alone cannot exclude the last value $K=10$. The scalar data give no construction of a polygon.
