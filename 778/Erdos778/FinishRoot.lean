@@ -20,10 +20,12 @@ theorem triangle_to_root {b u : Finset (Edge n)} {U : Finset (Fin n)}
   obtain ⟨⟨i,j⟩,hm,rfl⟩ := mem_image.mp he
   obtain ⟨hi,hj,ne⟩ := mem_offDiag.mp hm
   rcases mem_insert.mp hi with hi | hi
-  · subst i
+  · change i = y at hi
+    subst i
     exact mem_union.mpr (Or.inl (spoke j ((mem_insert.mp hj).resolve_left ne.symm)))
   rcases mem_insert.mp hj with hj | hj
-  · subst j
+  · change j = y at hj
+    subst j
     change s(i,y) ∈ b ∪ u
     rw [Sym2.eq_swap]
     exact mem_union.mpr (Or.inl (spoke i hi))
