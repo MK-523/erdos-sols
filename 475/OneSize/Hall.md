@@ -57,3 +57,48 @@ The first constant has the same absolute value as the all-k constant at $n=2k$. 
 The accompanying calculation prints k, the two absolute constants and the part of their greatest common divisor remaining after removal of prime factors at most $2k$. A final column of one verifies this sufficient criterion. This finite calculation does not establish the general greatest common divisor assertion.
 
 The run in hall.log gives final column one for each $1\le k\le10$. Therefore up to ten forbidden sums per rank are avoidable whenever $n\ge2k+1$ over every prime field with enough distinct labels. For $k\le3$ the first constant alone has no prime divisor greater than $2k$, so $n\ge2k$ works. The matching lower bound $n\ge2k$ for a universal statement follows from necessity of (1).
+
+## Higher coefficients at the exact boundary
+
+The top coefficient method alone can fail, for instance for $k=4$ at $p=97$. In these cases the following test uses the other coefficients of the masks. We obtain the exact sufficient condition $n\ge2k$ for all primes for the range of k checked in higher.log.
+
+Work at $n=2k$ and let p divide the all-k constant. Here $k\ge4$, so $p>n$. If an obstruction exists, translate all labels by their common mean with negative sign, making their sum zero. Translate the forbidden list at each rank by the corresponding multiple of that shift. Enlarge each list to exactly k distinct residues if necessary. Write the two families of monic polynomials as
+$$
+ P_i(Z)=\prod_{f\in F_i}(Z-f)
+       =Z^k+\sum_{r=1}^{k}c_{i,r}Z^{k-r},\qquad
+ \prod_{a\text{ a label}}(Z-a)
+       =Z^n-\sum_{r=1}^{n}q_r Z^{n-r}.
+$$
+Here $q_1=0$. The product of the $P_i(S_i)$ vanishes on every permutation.
+
+For $1\le r\le k$ suppose by induction that all the coefficients $c_{i,l}$ and $q_l$ with $1\le l<r$ vanish. Multiply the product by a monomial W of degree r in the proper prefix sums. Sum over all permutations with alternating signs. This vanishes by the obstruction. We describe the resulting linear equation in the $n-1$ coefficients $c_{i,r}$ and, for $r>1$, in $q_r$.
+
+For clarity, consider any monomial in the labels *at positions* with exponent vector $e_1,\ldots,e_n$. Its alternation at the given labels is the determinant with powers $e_i$ as columns. It vanishes below degree $d=\binom n2$ and at degree d only permutations of the powers $0,\ldots,n-1$ survive, giving the Vandermonde with the corresponding sign.
+
+* At degree d the only contributions are $c_{i,r}W S_i^{-r}\prod_{j=1}^{n-1} S_j^k$, with cancellation of the displayed negative power understood. Their alternating coefficients are obtained exactly as before.
+* Above degree d only $W\prod_j S_j^k$ remains, of degree $d+r$. There must be a power at least n in any surviving determinant. Replace each such power $e$ by the linear combination of powers $e-l$ with coefficients $q_l$, using the label polynomial. Every replacement loses at least r in total degree. Thus exactly one high power is possible, and it must be reduced by exactly r. The resulting powers must permute $0,\ldots,n-1$. This gives the coefficient multiplying $q_r$, which can be omitted at $r=1$.
+
+Cancel the nonzero Vandermonde. For each r use the weights
+$$
+  W=S_1^{r-1}S_i\quad(1\le i<n),
+  \qquad W=S_1^{r-2}S_2 S_j\quad(j=2,3,\ r\ge2).
+$$
+Whenever the matrix so obtained has full column rank modulo p, the coefficients at degree r vanish as required. If this happens successively through $r=k$, every $P_i(Z)=Z^k$, contradicting its k distinct roots.
+
+### How the computation is checked
+
+Higher.py uses exact integer arithmetic. It strips from the all-k alternating constant the prime factors at most n. For each r it takes the greatest common divisor of the remaining number and the determinants of the maximal square submatrices, stopping early once that divisor is one. This checks the full-rank assertion for every relevant prime at once. Integer determinants use fraction-free Gaussian elimination with exact divisibility checks.
+
+Here are implementation details for reproducing an individual row. Let $a_i=k+\deg_{S_i}W$. For a set M of already assigned positive powers define $i=1+|M|$ and
+$$
+ h=\sum_{l\le i} a_l-\sum_{j\in M} j.
+$$
+The ordinary transition adjoining unused power j has weight $\binom h j$ with sign $(-1)^{|\{l\in M:l>j\}|}$. The forward value $f(M)$ sums products of these transitions up to M. The backward value $g(M)$ sums products from M to the full set of positive powers, using $h-r$ instead of h at every transition. As usual a binomial with negative upper index or insufficient capacity here means zero. Each occurrence of $c_{i,r}$ drops the available degree by r at position i. Hence its coefficient is the sum of $f(M)g(M)$ over masks of size $i-1$.
+
+For the coefficient of $q_r$ use a single special transition from M adjoining j when $j+r\ge n$. Its weight is $\binom h{j+r}$, with sign computed using j, the reduced power. Multiply by $f(M)$ before and $g(M\cup\{j\})$ afterwards, then sum over all such transitions. This places the one high power and accounts for the drop by r afterward. The power zero is always assigned to the last position, which contributes the same global sign in each column.
+
+Each line in higher.log contains k, the stripped alternating constant and the k resulting greatest common divisors. An exact Python replay with Higher.py reproduced every row through k equal to 9, including the last row originally obtained with JavaScript BigInt arithmetic. A list entirely of ones proves the test at that k. Together with the initial alternating calculation for $k\le3$ this verifies the exact threshold for every $1\le k\le9$ over every prime field with enough labels. No claim about the higher-coefficient ranks for all k is made.
+
+## A single list at every rank
+
+Suppose all labels are nonzero and the same set F of k forbidden residues is prescribed at every proper positive rank. We may adjoin the distinct dummy label zero and delete it after finding the enlarged order. Every proper nonempty prefix sum of the shortened order occurs at a proper positive rank of the enlarged order. Thus the sufficient size $n\ge2k$ improves to $n\ge2k-1$ in all the regimes above that prove the uniform threshold, including the integer theorem. This corollary does not require zero-sum-freeness.
