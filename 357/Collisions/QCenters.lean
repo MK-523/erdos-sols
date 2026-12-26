@@ -249,7 +249,7 @@ lemma grouped_break (g : Increasing S m n) (hp : 0 < h)
       exact base
     | succ j ih =>
       intro a b
-      by_cases e : j.succ = h*l
+      by_cases e : j+1 = h*l
       · rw [e]
         exact base
       have prev := ih (by omega) (by omega)
@@ -257,7 +257,7 @@ lemma grouped_break (g : Increasing S m n) (hp : 0 < h)
       have u : termAt S j < termAt S (j+1) := g.inc _ _ (by omega) (by omega)
       have v : termAt S (j+h) < termAt S (j+h+1) := g.inc _ _ (by omega) (by omega)
       unfold gapAt at same
-      rw [show j.succ+h = j+h+1 by omega]
+      rw [show j+1+h = j+h+1 by omega]
       omega
   have ap := periodic_group (l:=l) (w:=1) (D:=D) g hp room per
   have one := ap 1 (by omega)
