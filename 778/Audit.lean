@@ -1,4 +1,4 @@
-import Erdos778.Clique
+import Erdos778.Nine
 import Erdos778.Mirror
 import Erdos778.Potential
 
@@ -12,3 +12,8 @@ open Erdos778
 #print axioms Mirror.red_other_fixed
 #print axioms Mirror.static_obstruction
 #print axioms potential_blocks
+#print axioms ramsey34_ge
+#print axioms score_floor_iff
+#print axioms cliqueTargets_cover
+#print axioms potential_leaf
+#print axioms nine_leaf
