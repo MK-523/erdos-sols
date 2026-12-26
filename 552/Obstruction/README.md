@@ -2,6 +2,8 @@
 
 This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean proofs below give necessary conditions and equivalent forms of the problem. A separate [written construction and finite checker](Interval.md) give examples on consecutive orders at every positive fixed loss.
 
+**Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives an exponential lower bound within each of the intervals below and a fixed-loss counting criterion. That argument uses the permanent bound and a separate proof about relabelings. The Lean family theorem below proves the finite multiplicity criterion independently of the counting argument.
+
 ## A necessary multiplicity of graphs
 
 A graph of loss c here is simple and four-cycle-free, with $k^2$ vertices and degree $k-c$. Admissibility means $k^2(k-c)$ is even. The question asks whether $n+\sqrt n-R(C_4,K_{1,n})$ is unbounded.
