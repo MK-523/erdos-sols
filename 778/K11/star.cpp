@@ -276,13 +276,25 @@ bool solve(State key){
  s.dead++;
  return out(false);
 }
-int main(int argc,char**argv){
+
+int main(){
  init();
- if(argc>1)cutoff=atoi(argv[1]);
- if(argc>2)phaseLimit=atoi(argv[2]);
- if(argc>3)shift=atoi(argv[3]);
- if(argc>4)mode=atoi(argv[4]);
- bool won=solve({0,0,1});
- printf("SUCCESS %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
- report();
+ vector<State> examples={
+ {127,127,128},{268435519,127,128},{268437583,127,128},
+ {68987913291,127,128},{268469323,127,128},{270532683,63,64},
+ {2097183,63,64},{95,63,64}
+ };
+ for(auto [r,Y,S]:examples){
+   Safety h(r,0,{});
+   printf("source %llu Y%d P%d H%d\n",(unsigned long long)r,Y,h.p,h.h);
+   for(int d=4;d<=7;d++){
+      Solver g(Y,S,2200000);
+      g.guardLimit=2200000;
+      bool can=g.canFinish(r,0,4);
+      bool ok=g.bob(r,0,d);
+      printf("case %llu d%d triangle4 %d result %d calls %d guards %d seconds %.2f\n",(unsigned long long)r,d,can,ok,g.calls,g.guards,double(clock())/CLOCKS_PER_SEC);
+      fflush(stdout);
+      if(ok)break;
+   }
+ }
 }
