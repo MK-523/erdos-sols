@@ -1,4 +1,10 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
-lean -j2 Thin.lean
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+export LEAN_PATH="$build"
+for m in Merge BandKey Shell Thin ThinOrder
+do
+ lean -j2 -o "$build/$m.olean" "$m.lean"
+done
