@@ -1,0 +1,28 @@
+name: Check deterministic Erdos 1189 formulas
+on:
+  push:
+    branches: ["verify/1189-deterministic"]
+permissions:
+  contents: read
+concurrency:
+  group: verify-1189-deterministic
+  cancel-in-progress: true
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up the pinned toolchain
+        working-directory: 1189/Proof
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          lean --version
+          lake update
+          lake exe cache get $(awk '/^import Mathlib\./{print $2}' *.lean ../Structure/*.lean ../Relative/{PackedFamily,SampleSize}.lean ../SecondOrder/Catalog1189.lean | sort -u)
+      - name: Build from source and replay the kernel
+        working-directory: 1189/Proof
+        run: lake env python3 ../Moments/replay.py
