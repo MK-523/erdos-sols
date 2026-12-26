@@ -12,7 +12,7 @@ def require(test, message):
         raise AssertionError(message)
 
 
-def model(N, K):
+def model(N, K, one_way=False, points=None):
     require(N >= 1 and K >= 0, "Require N >= 1, K >= 0")
     # M is an upper bound on all old magnitudes. Stage zero lists the right ray.
     # Stages starting above 2N agree on all activation tests in the box.
@@ -29,6 +29,17 @@ def model(N, K):
     def preference(i, q, r):
         """Return the preferred bit at the residue r modulo q in stage i."""
         if q >= bounds[i][1]:
+            if one_way and i % 2:
+                # Negative stage: the last representative inside the
+                # cutoff comes first. Only H modulo 2q is needed.
+                M, Q = bounds[i]
+                exponent, p = 0, 1
+                while p < Q:
+                    exponent = 2*exponent + ((r//p) % 2 == preference(i,p,r % p))
+                    p *= 2
+                H = (5*M*pow(3, exponent, 2*q)) % (2*q)
+                last = -H + (r+H) % q
+                return (last//q) % 2
             # At most one old integer can lie in this node. If it exists,
             # it is the balanced representative z; otherwise favor the child
             # containing the nearest representative on the current side.
@@ -39,7 +50,9 @@ def model(N, K):
         j = next(t for t in range(i+1) if q < bounds[t][1])
         if j == 0:
             return i % 2
-        return preference(j-1, q, r) ^ ((i-j) % 2)
+        # In one-way mode a negative birth keeps its own preference.
+        reverse_next = one_way and (j-1) % 2 == 1
+        return preference(j-1, q, r) ^ ((i-j) % 2) ^ int(reverse_next)
 
     @cache
     def in_support(i, x):
@@ -64,7 +77,9 @@ def model(N, K):
     def stage(x):
         return next(i for i in range(len(bounds)) if in_support(i, x))
 
-    times = {x: stage(x) for x in range(-N, N+1)}
+    if points is None:
+        points = range(-N, N+1)
+    times = {x: stage(x) for x in points}
 
     def compare(x, y):
         if times[x] != times[y]:
@@ -79,8 +94,8 @@ def model(N, K):
     return order, times, bounds
 
 
-def check(N, K):
-    order, times, bounds = model(N, K)
+def check(N, K, one_way=False):
+    order, times, bounds = model(N, K, one_way)
     require(sorted(order) == list(range(-N, N+1)), "coverage")
     rank = {x: j for j, x in enumerate(order)}
     count, total, diffs, sample = 0, 0, set(), None
@@ -97,8 +112,13 @@ def check(N, K):
             diffs.add(step)
             sample = sample or (a,b,c,d)
             i = times[b]
-            require(times[a] == i and times[c] == times[d] == i+1, (a,b,c,d))
-            require((a<0) == (b<0) != (c<0) == (d<0), "side rule")
+            if one_way:
+                require(a > b > c > d, ("increasing", a,b,c,d))
+            if one_way and b < 0:
+                require(times[d] == i+2 and times[c] in (i, i+2), ("outward",a,b,c,d))
+            else:
+                require(times[a] == i and times[c] == times[d] == i+1, (a,b,c,d))
+                require((a<0) == (b<0) != (c<0) == (d<0), "side rule")
             require(q >= bounds[i][1] and q >= 1 << K, "activation")
             require(q != step, "power of two")
             require(bounds[i+1][1] > q, "node did not activate")
@@ -112,7 +132,8 @@ if __name__ == "__main__":
     p.add_argument("--radius", type=int, default=512)
     p.add_argument("--depth", type=int, default=0)
     p.add_argument("--show", action="store_true", help="print induced finite order")
+    p.add_argument("--one-way", action="store_true", help="avoid all increasing progressions")
     args = p.parse_args()
-    order = check(args.radius, args.depth)
+    order = check(args.radius, args.depth, args.one_way)
     if args.show:
         print(*order)
