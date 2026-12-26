@@ -1,6 +1,6 @@
 # Erdős 1082 · Distinct distances without collinear triples
 
-[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](Positive.md) · [Verification script](verify.py)
+[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](UniformSplit.md) · [Verification script](verify.py)
 
 Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (i) asks whether the number $D(P)$ of distinct positive distances is at least $\lfloor n/2\rfloor$. **The general question is unresolved here.** The stronger pinned assertion in part (ii) has a known counterexample.
 
@@ -9,8 +9,8 @@ Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (
 The proposed result for $n\ge4$ is
 
 $$
- D(P)>\max\{0.3504n,\ 0.3514n-1/3\},
- \qquad D(P)\ge\frac{349}{996}n .
+ D(P)>\max\{0.351n,\ 0.3514n-1/3\},
+ \qquad D(P)\ge\frac{245}{698}n .
 $$
 
 These are computer-assisted arguments for review. They build on [Yuxuan Zhou's explicit bounds](https://github.com/Puniru01/erdos-1082-note/blob/main/papers/03_lower/ExplicitBounds.tex), which give $D(P)>0.345n$ for every $n\ge4$ and $D(P)>0.35n$ from $510{,}000$ onward, as summarized in [Section 4.1 of his paper](https://aixiv.online/pdf/2612.07813). In particular, the initial affine step reuses his numerical coefficient table. The later estimates use new interval records. No claim of priority or external review is made.
@@ -23,6 +23,7 @@ These are computer-assisted arguments for review. They build on [Yuxuan Zhou's e
 4. [Affine.md](Affine.md) extends the verification to an unbounded quadrant. [Shifted.md](Shifted.md) uses a signed endpoint correlation to prove the $0.35064n-0.32$ bound.
 5. [Diameter.md](Diameter.md) uses the fact that an exceptionally long distance can involve at most 15 sites in a least counterexample. It covers the remaining orders for $0.3504n$ and proves the rounded bound. The [239 records](rows3504.txt) cover all 1,197 integer orders from 137 through 1,333.
 6. [Positive.md](Positive.md) uses the share of radial variance outside the unit circle to improve the affine estimate. It checks 127 rectangles and 217,448 triangles.
+7. [UniformSplit.md](UniformSplit.md) covers the 84 remaining orders with 575 records and 332,270 triangles. Integer rounding gives the stated ratio.
 
 The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
 
@@ -37,7 +38,7 @@ python3 verify.py --all
 
 The main diameter certificate inspects 157,092 triangles and 2,500 rectangles in a separate radius calculation. [replay.py](replay.py) and [replay_shifted.py](replay_shifted.py) reconstruct the quadratic coefficients by interpolation, multiply the polynomials explicitly and check coverage in reverse order. They share a weight-selection heuristic with the original programs. The latter replay verifies 101,825 terminal triangles for the diameter inequality. The different counts reflect different subdivisions and counting conventions.
 
-In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.lean` and `lean Moment.lean`. [Cut.lean](Cut.lean) proves the arithmetic implication for a two-part cut. [Moment.lean](Moment.lean) proves the integral degree penalty, an abstract shifted-moment inequality and the nonpositive cross term on all ordered pairs. The Lean proofs cover only those lemmas. The numerical scripts check inequalities and interval coverage. The geometric reductions, external inputs and the correspondence between proof and code require mathematical review.
+In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.lean`, `lean Moment.lean` and `lean Positive.lean`. [Cut.lean](Cut.lean) proves the arithmetic implication for a two-part cut. [Moment.lean](Moment.lean) proves the integral degree penalty, an abstract shifted-moment inequality and the nonpositive cross term on all ordered pairs. [Positive.lean](Positive.lean) verifies the one-sided degree estimate from the positive part of the radial variance. The Lean proofs cover only those lemmas. The numerical scripts check inequalities and interval coverage. The geometric reductions, external inputs and the correspondence between proof and code require mathematical review.
 
 ## Cases of the half bound and other restrictions
 
@@ -45,6 +46,7 @@ In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.
 * [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero.
 * [Residue classes](Residues.md) shows that a characteristic-two norm reduction of a least counterexample has either three or four equidistant labels, or at least five labels with each class smaller than $n/3$. It also treats the next scale of splitting for three equal classes over the four-element field.
 * [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
+* [Motion.md](Motion.md) gives a necessary condition involving concentric circles when a positive fraction satisfies the spatial hypothesis in the note.
 * [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
 
 ## Part (ii)
