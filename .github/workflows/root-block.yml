@@ -1,0 +1,41 @@
+name: Check Root Block
+on:
+  workflow_dispatch:
+  push:
+    branches: [erdos778-root-block]
+    paths: ['778/Erdos778/*.lean', '778/Root*.lean', '778/Rooted/*.js', '.github/workflows/root-block.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+          sparse-checkout: '778'
+      - name: Install the pinned Lean toolchain
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fLsS --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
+          echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned Mathlib and get only the required modules
+        working-directory: '778'
+        run: |
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.SDiff
+      - name: Build, audit and replay
+        working-directory: '778'
+        run: |
+          lake build Erdos778.RootBlock
+          lake env leanchecker -v Erdos778.RootBlock
+      - name: Check the blocking strategy
+        working-directory: '778'
+        run: |
+          node Rooted/generate.js > Rooted/block.txt
+          time lake env lean -s 65536 -j2 "$PWD/RootBlockNative.lean"
