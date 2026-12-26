@@ -1,3 +1,4 @@
+import Erdos778.Paired
 import Erdos778.BlockNine
 import Erdos778.Jump
 import Erdos778.Attack
@@ -58,3 +59,7 @@ open Erdos778
 #print axioms Jump.distance_two
 #print axioms Jump.simultaneous
 #print axioms Replay.replay_blocks_four
+#print axioms Jump.separates_nine
+#print axioms Jump.reverse_shadow
+#print axioms Jump.core_first_iff
+#print axioms Jump.defeats_pairs_of_check
