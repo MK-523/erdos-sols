@@ -1,0 +1,44 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking ListEntropy
+'Count357.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.encode_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.binary_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.weighted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.finite_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.count_from_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Count357.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Correlation
+Checking Cells
+'Echo357.phase_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mass
+'Echo357.cell_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Gap
+'Echo357.small_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.subcell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.inner_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Forcing
+'Echo357.count_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.high_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Schedule
+'Echo357.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Bridge
+'Echo357.marks_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.shifts_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.shift_ne' depends on axioms: [propext, Quot.sound]
+'Echo357.hits_le_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.force_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Deletion
+'Echo357.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Application
+'Echo357.all_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Echo357.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finish
+'Finish357.valid_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Finish357.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean replay passed
