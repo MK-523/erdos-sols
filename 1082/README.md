@@ -1,6 +1,6 @@
 # Erdős 1082 · Distinct distances without collinear triples
 
-[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](UniformSplit.md) · [Verification script](verify.py)
+[Problem statement](https://www.erdosproblems.com/1082) · [Uniform bound](CenteredTail.md) · [Affine bound](Coupled.md) · [Earlier checks](verify.py)
 
 Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (i) asks whether the number $D(P)$ of distinct positive distances is at least $\lfloor n/2\rfloor$. **The general question is unresolved here.** The stronger pinned assertion in part (ii) has a known counterexample.
 
@@ -9,8 +9,8 @@ Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (
 The proposed result for $n\ge4$ is
 
 $$
- D(P)>\max\{0.351n,\ 0.3514n-1/3\},
- \qquad D(P)\ge\frac{245}{698}n .
+ D(P)>\max\{0.35135n,\ 0.3525n-1/3\},
+ \qquad D(P)\ge\frac{13}{37}n .
 $$
 
 These are computer-assisted arguments for review. They build on [Yuxuan Zhou's explicit bounds](https://github.com/Puniru01/erdos-1082-note/blob/main/papers/03_lower/ExplicitBounds.tex), which give $D(P)>0.345n$ for every $n\ge4$ and $D(P)>0.35n$ from $510{,}000$ onward, as summarized in [Section 4.1 of his paper](https://aixiv.online/pdf/2612.07813). In particular, the initial affine step reuses his numerical coefficient table. The later estimates use new interval records. No claim of priority or external review is made.
@@ -23,11 +23,22 @@ These are computer-assisted arguments for review. They build on [Yuxuan Zhou's e
 4. [Affine.md](Affine.md) extends the verification to an unbounded quadrant. [Shifted.md](Shifted.md) uses a signed endpoint correlation to prove the $0.35064n-0.32$ bound.
 5. [Diameter.md](Diameter.md) uses the fact that an exceptionally long distance can involve at most 15 sites in a least counterexample. It covers the remaining orders for $0.3504n$ and proves the rounded bound. The [239 records](rows3504.txt) cover all 1,197 integer orders from 137 through 1,333.
 6. [Positive.md](Positive.md) uses the share of radial variance outside the unit circle to improve the affine estimate. It checks 127 rectangles and 217,448 triangles.
-7. [UniformSplit.md](UniformSplit.md) covers the 84 remaining orders with 575 records and 332,270 triangles. Integer rounding gives the stated ratio.
+7. [UniformSplit.md](UniformSplit.md) covers the 84 remaining orders with 575 records and 332,270 triangles. This completes the earlier uniform bound.
+8. [Coupled.md](Coupled.md) gives a separate proof of the affine bound for every order from two onward. It relates the degree of a point at a given distance to the vector and radius sums of its neighbors. The exact certificate checks 185,976 boxes.
+9. [CenteredTail.md](CenteredTail.md) accounts for the cost of balancing large radii by small ones. It proves the stated uniform estimate by checking seven orders and using integer rounding.
 
 The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
 
 ## Reproduction
+
+The current estimates require these two additional checks with Node.js supporting BigInt, using only built-in modules.
+
+```sh
+node check_coupled.cjs
+node check_centered.cjs
+```
+
+The JavaScript verifiers were tested in V8 with the repository inputs in memory. The second imports the polynomial replay and checks 214 records, covering 47,525 terminal triangles.
 
 In this directory use Python 3.10 or later, standard library only, with assertions enabled. The first command runs the main numerical checks including the pinned example. The second also checks earlier estimates and repeats the interval arithmetic using alternative polynomial code.
 
@@ -45,10 +56,11 @@ In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.
 ## Cases of the half bound and other restrictions
 
 * [Cuts](Cut.md) and [mixed lengths](CutRobustness.md) give restrictions on any least counterexample. [A valuation argument](Ramification.md) treats certain coordinate fields, including odd-degree real number fields, and classifies equality for the stated pinned average.
-* [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero. [Quadratic.md](Quadratic.md) extends the range to $n<p(p-1)+2$ for $p\ge31$.
+* [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero. [Quadratic.md](Quadratic.md) extends the range to $n<p(p-1)+2$ for $p\ge31$. [WeightedLists.md](WeightedLists.md) proves this range for all $p\ge5$.
 * [Residue classes](Residues.md) shows that a characteristic-two norm reduction of a least counterexample has either three or four equidistant labels, or at least five labels with each class smaller than $n/3$. It also treats the next scale of splitting for three equal classes over the four-element field.
 * [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
 * [Motion.md](Motion.md) gives a necessary condition involving concentric circles when a positive fraction satisfies the spatial hypothesis in the note. [RadiusTradeoff.md](RadiusTradeoff.md) gives a bound on one circle in terms of the number of radii around its center and treats a bounded-multiplicity case.
+* [SpatialTransfer.md](SpatialTransfer.md), [RotationRank.md](RotationRank.md) and [Center.md](Center.md) give proposed structural restrictions on growing counterexamples, conditional on transferring parts of Avezzano's preprint. These include a common center for all isometries taking any fixed positive fraction of sites into the set, and rotations of bounded rank.
 * [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
 
 ## Part (ii)
