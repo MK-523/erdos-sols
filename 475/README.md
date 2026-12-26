@@ -6,6 +6,7 @@ The auxiliary integer question asks for an order of distinct nonzero steps in $[
 
 ## Results
 
+* [Two disjoint zero sets](OneSize/TwoEnds.md) covers the case of sizes $g,2g$ for $n\ge4g+3$, and gives further sufficient conditions for two cycles.
 * [Separated zero-subset sizes](OneSize/SeparatedSizes.md) gives full distinctness at every cardinality if consecutive sizes differ by more than the shortest. A weak-gap case is also covered. [Hall.md](OneSize/Hall.md) treats prescribed ranks over prime fields separately.
 * [Positive extras](PositiveExtras/) proves the paired case with additional positive steps of total above the largest pair in Lean. The offset construction gives further families of smaller totals.
 * [An explicit modular range](Flow/) gives the ordering for $p\ge 4.9n$ and $\log n\ge 10^{60}$. This is a written argument with selected numerical checks.
