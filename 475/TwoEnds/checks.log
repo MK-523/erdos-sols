@@ -1,0 +1,19 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Python 3.14.3
+'GirthBounds.at_most_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthBounds.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthBounds.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GirthBounds.profile' depends on axioms: [propext, Quot.sound]
+'GirthBounds.direction' depends on axioms: [propext, Quot.sound]
+'GirthBounds.room_mass' depends on axioms: [propext, Quot.sound]
+'GirthBounds.restore' depends on axioms: [propext, Quot.sound]
+'GirthBounds.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Long.py
+288 pairs of sign orders excluded, alternate path checked
+{'checked': 13611, 'restorations': 5223, 'second landing rejections': 147}
+Checking Sweep.py
+{'repair 1': 6, 'repair 2': 1, 'orders': 14900, 'swap': 1216}
+Checking Valley.py
+{'absent': 31389, 'interchange': 2666, 'valley sum': 2936, 'reflected valley': 1560, 'peak': 8194, 'large first': 515, 'triple': 591, 'local minimum': 204}
+48055
+All checks passed.
