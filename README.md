@@ -13,6 +13,7 @@ Proofs and computational work on problems from the [Erdős Problems collection](
 | [982 · Pinned distances](982/) | Proposed uniform lower bound and proofs for several special cases. The full question remains open. | Written arguments and exact Python arithmetic |
 | [778(i) · Clique game](778/) | [Bob wins on nine vertices](778/K9/). For all sizes Bob can make any loss reversible by transferring the first edge. The full question is open here. | C++ replay for nine vertices, Lean 4 for general lemmas and cutoffs |
 | [1082 · Distinct distances](1082/) | Bounds for point sets without collinear triples and cases of the half bound. The full question remains open. | Written arguments, exact Python checks and a Lean arithmetic lemma |
+| [778(i) · Clique game](778/) | Bob wins through nine vertices. For all sizes Bob can make any loss reversible by transferring the first edge. The general case remains open here. | Lean 4 with native evaluation for the finite tables, plus independent C++ replay on nine vertices |
 | [1189 · Irreducible covering sets](1189/) | The sharp limit of $m(k)/k$, a [structural recurrence](1189/Structure/), a [second-order estimate](1189/SecondOrder/) for $\log I(k)$, a [sampling estimate](1189/Relative/), a [grouped sum](1189/Grouped/), and [coefficient](1189/Moments/) and [binary digit-count](1189/Binary/) formulas for $I(k)$ with a relative error bound | Lean 4 and Mathlib |
 
 [Prior work and scope of the claims](1189/SecondOrder/Novelty.md) compares the results with earlier formulas and estimates.

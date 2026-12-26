@@ -2,7 +2,18 @@
 
 Alice starts. Players alternately claim one unclaimed edge of the complete graph until none remain. Bob wins ties. [The question](https://www.erdosproblems.com/778) asks whether Bob can win for every $n\ge 3$.
 
-**Partial progress.** The general question remains open here.
+**Partial progress.** Bob wins for $3\le n\le9$. The general question remains open here.
+
+## Results through nine vertices
+
+[Lean checked the nine-vertex theorem](https://github.com/MK-523/erdos-sols/actions/runs/51899107229) using [NineNative.lean](NineNative.lean). Bob can keep Alice from taking any four-clique. If he had no triangle on the final board, all edges among four of his neighbors at a vertex of blue degree at least four would be red. Such a vertex exists because Bob takes 18 edges. Thus Alice scores at most three and Bob at least three. See [the blocking strategy and its generator](Weak/).
+
+* [Replay.lean](Erdos778/Replay.lean) proves why accepting a table implies a Bob win. It checks all legal Alice moves, every relabeling, the legality of Bob's response and the resulting position. At leaves, every red target is blocked by a blue edge or by two free edges Bob can pair. The strategy graph is well founded because each round consumes two edges.
+* The nine-vertex table contains 263,524 positions and 475,328 transitions. The JavaScript verifier checks it independently. A [separate C++ strategy and checker](K9/) cover all four opening classes in 69,429,038 visits.
+* [SmallNative.lean](SmallNative.lean) uses [six smaller strategies](Small/) to verify the cases through eight. Each leaf supplies a blue clique and blocks red cliques one larger. These board sizes were settled in [Cambie and Provoost, Proposition 9](https://arxiv.org/abs/2505.03497).
+* The soundness theorem and the general game lemmas use only Lean's standard axioms and undergo kernel replay. The specific finite tables use `native_decide`, so those results additionally trust Lean's compiler and native evaluation. The search programs themselves need no correctness assumptions.
+
+[Ramsey.lean](Erdos778/Ramsey.lean), [Leaves.lean](Erdos778/Leaves.lean), [Nine.lean](Erdos778/Nine.lean) and [Pairs.lean](Erdos778/Pairs.lean) contain the blocking lemmas. On ten vertices [Alice can force a four-clique](Weak/K10.md), so the blocking strategy alone stops working.
 
 ## What Bob can guarantee on every board
 
@@ -33,19 +44,15 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 * `reply_test` is a necessary condition for a successful opening. After **any** chosen first reply there must be a partition with that reply on the responder's side, the correct move counts and the original second-player guarantee holding in both orientations of the partition.
 * `no_margin_two` rules out a forced lead of at least two whenever each player scores by the same increasing integer function and one cell can raise the score by at most one. Give a copy of the opening cell to each side in the two guarantees. At the resulting partition each side would have to outscore the other even before adding the copy.
 
-## Nine vertices
-
-[The exploratory search](K9/Scouting.md) returned a Bob win in four opening classes. An [independent C++ checker](K9/) accepted all four, verifying a Bob win on $K_9$ across 69,429,038 visits to Bob turns. The computation is separate from the Lean proofs.
-
-[Ramsey.lean](Erdos778/Ramsey.lean) proves the Ramsey bound needed to treat both clique numbers as at least three for the purpose of comparing scores on nine vertices. [Leaves.lean](Erdos778/Leaves.lean) constructs the target list and proves a criterion for ending a search branch. [Nine.lean](Erdos778/Nine.lean) applies that criterion on nine vertices with the Ramsey premise discharged. These results prove the local rule used by a checker, with the rest of the tree covered by the C++ replay.
-
 ## Restricted strategies and potential
 
 [Mirror.lean](Erdos778/Mirror.lean) rules out a family of fixed reflections. Suppose a vertex involution has $m$ transposed pairs and $k<m$ fixed vertices. In the numbering used in the file, Alice first takes the prescribed red member of each two-edge orbit, which forces Bob to take its mate under the reflection rule. She then plays the still-free edge joining vertices $0$ and $m$. The constructed red clique has size $m+1$. The blue graph admits an $m$-coloring even if all remaining edges go to Bob. The static coloring, orbit and size assertions are Lean theorems. The move ordering in this paragraph explains the game consequence.
 
 [Potential.lean](Erdos778/Potential.lean) proves a blocking strategy for a list of targets. Give each still-available target requiring $d$ more cells weight $2^{-d}$. When the total is less than one, the player to move can prevent the opponent from completing any target by always taking a cell of maximum incident weight. The file uses exact natural-number weights scaled by a power of two.
 
-## Written result on pairing strategies
+## Written results on pairing strategies
+
+[Linear.md](Linear.md) gives the strongest bound in these notes. If a deterministic Bob strategy wins, there is a play in which $\Omega(n)$ rounds change the planned response to at least one still-free move. This is a written asymptotic argument with a small absolute constant. The following earlier proofs illustrate the successive improvements.
 
 [Pairing.md](Pairing.md) shows that for sufficiently large $n$ a winning Bob strategy must depart from any fixed pairing within $O((\log n)^2)$ replies on some line of play. With a new declared pairing allowed after each departure, the argument gives $\Omega(\log n)$ departures in one play. The blocking lemma is verified in Lean. The remaining combinatorics in this note are a written proof.
 
@@ -61,4 +68,15 @@ Run the following from this directory with Elan installed. The toolchain and Mat
 lake update
 lake build
 lake env lean Audit.lean
+lake env leanchecker -v Erdos778
+for n in 3 4 5 6 7 8; do
+  node Small/generate.js "$n" > "Small/k$n.txt"
+done
+lake env lean -s 65536 -j2 "$PWD/SmallNative.lean"
+node Weak/generate.js > Weak/k9.txt
+node Weak/verify.js < Weak/k9.txt
+lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
+(cd K9 && sh replay.sh)
 ```
+
+Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The workflow](../.github/workflows/check-778.yml) runs these checks on Ubuntu.
