@@ -4,7 +4,6 @@
 // Inputs and polynomial coefficients are BigInts. Small integer indices
 // (including the knots in sixteenths) use ordinary JS numbers.
 const S = 100000000n;
-const C = 35250000n;
 const knots = [0,10,16,20,22,24,26,28,30,31,32,33,34,36,40,48,64,96,160,320];
 
 // Sparse integer polynomials. Pack exponents (i,j,k) as 1024*i+32*j+k.
@@ -249,7 +248,7 @@ function verify(v,T) {
 
 // Global lower bound. Every numeric input is an integer in units of 1/S.
 // We clear denominators by multiplying by 12*q*S^3*(G-S).
-function margin(row) {
+function margin(row,C=35250000n,nMin=18n) {
     if (row.length !== 79) throw Error("Record length");
     const [t,T,G,w,k,j,unused,b0,b1,b2,b3,b4,b5,B,s,h,sig,tau] = row;
     if (t < 0n || T <= t || G <= S || 9n*G < h ||
@@ -257,7 +256,7 @@ function margin(row) {
     let floorMargin = S;
     for (const y of [t,T]) {
         const penalty = y*(S-2n*j)**2n*S + 2n*w*w*y*y;
-        for (const [p,q] of [[0n,1n],[1n,18n]]) {
+        for (const [p,q] of [[0n,1n],[1n,nMin]]) {
             const scaled =
                 (h-9n*G)*(3n*q*C-p*S)*S
                 + 3n*b0*(q-p)*S*S + 3n*b2*(q-p)*y*S
@@ -275,21 +274,21 @@ function margin(row) {
     return floorMargin;
 }
 
-function check(records) {
+function check(records,C=35250000n,nMin=18n,upper=950000000n) {
     let covered=0n, boxes=0, depth=0, low=S;
     const lines=records.trim().split(/\r?\n/);
     for (const line of lines) {
         const row=line.trim().split(/\s+/).map(BigInt);
         const [t,T,...v]=row;
         if (t>covered) throw Error("Variance gap");
-        const value=margin(row);
+        const value=margin(row,C,nMin);
         if (value<low) low=value;
         const result=verify(v,T);
         boxes+=result.total;
         depth=Math.max(depth,result.depth);
         if (T>covered) covered=T;
     }
-    if (2n*covered<19n*S) throw Error("Incomplete variance coverage");
+    if (covered<upper) throw Error("Incomplete variance coverage");
     return {records:lines.length,boxes,depth,marginTimes1e8:low.toString()};
 }
 
@@ -297,3 +296,5 @@ if (require.main===module) {
     const file=require("node:path").join(__dirname,"coupled.txt");
     console.log(check(require("node:fs").readFileSync(file,"utf8")));
 }
+
+module.exports={check,verify,margin};
