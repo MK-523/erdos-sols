@@ -33,7 +33,7 @@ theorem comparison (F : Nat → Nat) (k q : Nat) (pos : 0 < q) (j : Nat) :
       have r := Nat.mod_lt (F (3^(k+(j+1)))) pos
       have v := Nat.div_add_mod (F (3^(k+(j+1)))) q
       omega
-    rw [← Nat.add_assoc k j, weighted, weighted (budget F k q) (j+1),
+    rw [← Nat.add_assoc k j, weighted, show weighted (budget F k q) (j+1) = 3*weighted (budget F k q) j + budget F k q (j+1) from rfl,
       Nat.pow_succ (3:Nat) j, ← Nat.mul_assoc (weighted _ k + q), Nat.mul_add q,
       Nat.mul_left_comm q 3, Nat.add_assoc k j 1]
     omega
@@ -74,7 +74,7 @@ theorem seriesDiv {F : Nat → Nat} (m : Mono F) (s : Series F) : Divergence F :
         by_cases y : n=j+1
         · rw [y]; exact Nat.le_refl _
         · have := ih (by omega)
-          rw [weighted u (j+1)]
+          rw [show weighted u (j+1) = 3*weighted u j + u (j+1) from rfl]
           omega
     have low : C ≤ C * 3^n := by
       simpa using Nat.mul_le_mul_left C (power (i:=0) (j:=n) (by omega))
