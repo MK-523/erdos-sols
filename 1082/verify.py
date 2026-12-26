@@ -10,7 +10,7 @@ import sys
 
 HERE=Path(__file__).resolve().parent
 MAIN=("check_tail","check_finite","check_23","check_100","check_35",
-      "check_shifted","check_3504","check_split","check_h8")
+      "check_shifted","check_3504","check_split","check_uniform_split","check_h8")
 EARLIER=("check_projection","check_coverage","check_affine","check_3501","check_3503")
 REPLAY=("replay","replay_shifted")
 
