@@ -1,0 +1,4 @@
+'Short475.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Short475.secondTurn' depends on axioms: [propext, Quot.sound]
+'Short475.center' depends on axioms: [propext, Quot.sound]
+'Short475.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

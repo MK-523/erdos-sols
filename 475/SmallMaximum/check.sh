@@ -4,3 +4,6 @@ cd "$(dirname "$0")"
 : "${LEAN:=lean}"
 "$LEAN" -DwarningAsError=true Linear.lean
 python3 -B Linear.py
+"$LEAN" -DwarningAsError=true Short.lean
+python3 -B Short.py
+node Group.js
