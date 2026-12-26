@@ -93,13 +93,13 @@ Thus a positive-density family with only $o(m)$ changes of gap has $T/n\to\infty
 
 ### Matching blocks by swapping lengths
 
-Call $x$ a mean at length $d$ when some block of length $d$ sums to $dx$. Different lengths need not use the same center. Suppose $A\subseteq[1,n]$ has at least $n/C$ distinct integers, each a mean at every odd length in $[H,K]$. For $H\ge2$ put
+Call $x$ a mean at length $d$ when some block of length $d$ sums to $dx$. Different lengths need not use the same center. For a positive integer $C$, suppose $A\subseteq[1,n]$ has at least $n/C$ distinct integers, each a mean at every odd length in $[H,K]$. For $H\ge2$ put
 
 $
  B=H!,\quad R=8BC,\quad K\ge B2^R+1,\quad n\ge\max(H,K!).
 $
 
-[QDensity.lean](QDensity.lean) proves $T>tn$ if $H>8C^2(t+1)$. The reason is that most of the selected means can be divided down into a short interval.
+[QDensity.lean](QDensity.lean) proves $T>tn$ if $H>8C^2(t+1)$. At least half the selected means admit a divisor that sends them into a short interval.
 
 1. Let $E$ consist of $x\in A$ having no odd divisor in $[H,K]$. Choose $N$ to be the first multiple of $K!$ strictly above $n$, so $N\le2n$. Each $p=Bu+1$ with $0\le u<2^R$ divides $N$ and is coprime to every $x\in E$. In fact any common divisor is odd, and if it is smaller than $H$ it divides $B$ and hence divides one.
 2. The sets $pE$ modulo $N$ are disjoint for different multipliers. If $px\equiv qy\bmod N$, reduction modulo $p$ gives $p\mid q$ and the reverse argument gives $q\mid p$. Also $|pE|\ge |E|/p$ since $x\mapsto (px\bmod N,\lfloor px/N\rfloor)$ is injective. Each dyadic range $2^j\le u<2^{j+1}$ therefore contributes at least $|E|/(2B)$ residues. This gives $R|E|\le2BN$ and $2C|E|\le n$. See [Dilates.lean](Dilates.lean), [QDyadic.lean](QDyadic.lean) and [QSieve.lean](QSieve.lean).
@@ -110,6 +110,20 @@ $
 For a term at index $i$ with $a_{i-b}+a_{i+b}=2a_i$ for $0\le b\le K$, [QSymmetry.lean](QSymmetry.lean) gives the mean $a_i$ at every odd length through $2K+1$. If $J$ counts changes of gap, at most $2K+(2K+1)J$ centers are lost to endpoints or proximity to a change. All remaining centers lie in arithmetic stretches. If the loss is at most $m/2$ and $n\le Cm$, we can apply the preceding result with $2C$ in place of $C$. For example take $H=8(2C)^2(t+1)+2$ and $K=H!\,2^{8H!(2C)}+1$. For $m>8K$, the conclusion $T\le tn$ then forces $m<4(2K+1)J$.
 
 This argument also applies to the sums of consecutive groups of $h$ terms for any fixed $h$ by **grouped_changes_many**. A list can change its gaps at a positive rate, even after grouping. The proof gives no contradiction for all such lists.
+
+### First differences at every fixed separation
+
+The theorem **linear_mismatches** gives a stronger necessary condition in the original coordinates. Write $\Delta_i=a_{i+1}-a_i$. For each fixed integer $h\ge1$ and $C,t$ there exist positive constants $D,N$ such that for $n\ge N$,
+
+$$
+ n\le Cm,\quad T\le tn
+ \quad\Longrightarrow\quad
+ m < D\,\#\{i:1\le i,\ i+h+1\le m,\ \Delta_{i+h}\ne\Delta_i\}.
+$$
+
+Group consecutive terms into blocks of $h$, discarding an incomplete group at the end. A change of gap between three successive group sums requires a mismatch between some original gap and the one $h$ positions later. In fact, without such a mismatch, $a_{j+h}-a_j$ is constant across the first two groups, so the three group sums form an arithmetic progression. Each mismatch can be charged by at most two triples of groups. Use **linear_changes** on the grouped sums and [Stride.lean](Stride.lean) to compare collision counts.
+
+Consequently even $o(m)$ exceptions to any one fixed period in the gap sequence force $T/n\to\infty$ at fixed positive density. Neither this argument nor the mean criterion shows that arbitrary positive-density lists have such a period. The constants depend on $h$, and no bound uniform in a growing $h$ is asserted.
 
 ## Progressions at any offset
 
@@ -196,5 +210,5 @@ For fixed $C,h$, a list with few collisions therefore needs at least a constant 
 
 ## Replay
 
-From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 65 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the Lean 4.33.1 output from the [clean GitHub Actions run](https://github.com/MK-523/erdos-sols/actions/runs/51906968157), including 163 axiom reports. The workflow checks the reports against `propext`, `Classical.choice` and `Quot.sound`. All conditional results retain their hypotheses.
+From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 65 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the Lean 4.33.1 output from the [clean GitHub Actions run](https://github.com/MK-523/erdos-sols/actions/runs/51907641957), including 166 axiom reports. The workflow checks the reports against `propext`, `Classical.choice` and `Quot.sound`. All conditional results retain their hypotheses.
 
