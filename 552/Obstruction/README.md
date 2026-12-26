@@ -1,6 +1,6 @@
 # Obstruction tests for Erdős 552(ii)
 
-This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean proofs below give necessary conditions and equivalent forms of the problem. A separate [written construction and finite checker](Interval.md) give examples on consecutive orders at every positive fixed loss.
+This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean proofs below give necessary conditions and equivalent forms of the problem. A separate [written construction and finite checker](Interval.md) give examples on consecutive orders at every positive fixed loss. The [longer interval](Layers.md) reaches order $q^2+d-1$ for even $q/2<d\le q-2$ over a field of characteristic two.
 
 **Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives an exponential lower bound within each of the intervals below and a fixed-loss counting criterion. That argument uses the permanent bound and a separate proof about relabelings. The Lean family theorem below proves the finite multiplicity criterion independently of the counting argument.
 
