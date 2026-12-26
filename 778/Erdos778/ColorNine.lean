@@ -215,12 +215,12 @@ private theorem one_triangle (hu : a ∪ b = boardEdges 9) (hb : score b = 3)
   have iu : u ∈ (S \ {x,p}) \ {y,q} := by rw [huv]; simp
   have iv : v ∈ (S \ {x,p}) \ {y,q} := by rw [huv]; simp
   simp only [mem_sdiff,mem_insert,mem_singleton,not_or] at hy hq iu iv
-  have xu := hn x hx p hp u iu.1.1 hxp iu.1.2.1.symm iu.1.2.2.symm rxp
-  have xv := hn x hx p hp v iv.1.1 hxp iv.1.2.1.symm iv.1.2.2.symm rxp
-  have yu := hn y hy.1 q hq.1 u iu.1.1 hyq iu.2.1.symm iu.2.2.symm ryq
-  have yv := hn y hy.1 q hq.1 v iv.1.1 hyq iv.2.1.symm iv.2.2.symm ryq
-  have xyu := hn x hx y hy.1 u iu.1.1 hy.2.1.symm iu.1.2.1.symm iu.2.1.symm
-  have xyv := hn x hx y hy.1 v iv.1.1 hy.2.1.symm iv.1.2.1.symm iv.2.1.symm
+  have xu := hn x hx p hp u iu.1.1 hxp (Ne.symm iu.1.2.1) (Ne.symm iu.1.2.2) rxp
+  have xv := hn x hx p hp v iv.1.1 hxp (Ne.symm iv.1.2.1) (Ne.symm iv.1.2.2) rxp
+  have yu := hn y hy.1 q hq.1 u iu.1.1 hyq (Ne.symm iu.2.1) (Ne.symm iu.2.2) ryq
+  have yv := hn y hy.1 q hq.1 v iv.1.1 hyq (Ne.symm iv.2.1) (Ne.symm iv.2.2) ryq
+  have xyu := hn x hx y hy.1 u iu.1.1 (Ne.symm hy.2.1) (Ne.symm iu.1.2.1) (Ne.symm iu.2.1)
+  have xyv := hn x hx y hy.1 v iv.1.1 (Ne.symm hy.2.1) (Ne.symm iv.1.2.1) (Ne.symm iv.2.1)
   have cases' := switches (quad hu hb) ntx nty ntu ntv xu xv yu yv xyu xyv
   simp only [mem_insert,mem_singleton] at split
   rcases cases' with r | ⟨r,s⟩ | ⟨r,s⟩ | ⟨r,s⟩ | ⟨r,s⟩ | ⟨r,s,w⟩ | ⟨r,s,w⟩
@@ -276,6 +276,7 @@ private theorem four_parts (hu : a ∪ b = boardEdges 9) (ha : score a = 3)
   · exact one_triangle hu hb pt hs cover no
   unfold NoTri at no
   push Not at no
+  simp only [and_true] at no
   obtain ⟨x,hx,y,hy,z,hz,hxy,hxz,hyz,rxy,rxz,ryz⟩ := no
   have sub : ({x,y,z} : Vertices) ⊆ S :=
     insert_subset hx (insert_subset hy (singleton_subset_iff.mpr hz))
