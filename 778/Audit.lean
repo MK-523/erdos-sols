@@ -1,4 +1,4 @@
-import Erdos778.Nine
+import Erdos778.Relabel
 import Erdos778.Mirror
 import Erdos778.Potential
 
@@ -17,3 +17,4 @@ open Erdos778
 #print axioms cliqueTargets_cover
 #print axioms potential_leaf
 #print axioms nine_leaf
+#print axioms defend_perm

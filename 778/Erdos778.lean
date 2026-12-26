@@ -1,2 +1,2 @@
-import Erdos778.Nine
+import Erdos778.Relabel
 import Erdos778.Mirror

@@ -1,0 +1,40 @@
+name: Check Erdos 778
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '778/**/*.lean'
+      - '778/lean-toolchain'
+      - '778/lakefile.toml'
+      - '778/K9/*.cpp'
+      - '778/K9/replay.sh'
+      - '.github/workflows/check-778.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+          sparse-checkout: '778'
+      - name: Rebuild and check the four strategy tables
+        working-directory: '778/K9'
+        run: sh replay.sh
+      - uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544
+        with:
+          lake-package-directory: '778'
+          auto-config: 'false'
+          build: 'true'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Check declarations and replay project modules
+        working-directory: '778'
+        run: |
+          lake env lean Audit.lean
+          lake env leanchecker -v Erdos778
