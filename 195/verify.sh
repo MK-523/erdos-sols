@@ -8,7 +8,7 @@ export LEAN_PATH="$build"
 lean --version
 
 # Build the modules imported by other proofs in dependency order.
-for module in Merge SignSplit ThreeBlocks OddRadix ScaleOrder BandKey Bands Staged
+for module in Merge SignSplit ThreeBlocks OddRadix ScaleOrder BandKey Bands Staged RadialSeven FarPairs GapSpectrum
 do
   echo "Building $module"
   lean -j2 -o "$build/$module.olean" "$module.lean"
