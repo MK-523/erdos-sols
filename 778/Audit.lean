@@ -1,3 +1,4 @@
+import Erdos778.Openings
 import Erdos778.Ten
 import Erdos778.Board
 import Erdos778.Fork
@@ -39,3 +40,4 @@ open Erdos778
 #print axioms Bits.relabel_spec
 #print axioms Bits.guard5_sound
 #print axioms Bits.opening_sound
+#print axioms Bits.openings
