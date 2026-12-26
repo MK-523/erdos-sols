@@ -1,6 +1,6 @@
 # Bob wins the clique game on ten vertices
 
-**Result.** In the unbiased game on $K_{10}$ Bob can build a four-clique by his twelfth move and prevent all red five-cliques. Thus he wins under the convention that a tie favors Bob. This is a finite computer-assisted proof using an independent C++ replay. It does not assume the result on nine vertices.
+**Result.** In the unbiased game on $K_{10}$ Bob can build a four-clique by his twelfth move and prevent all red five-cliques. Thus he wins under the convention that a tie favors Bob. [Lean proved the game outcome](https://github.com/MK-523/erdos-sols/actions/runs/51902972724). The C++ replay checks the stronger move deadline. Neither proof assumes the result on nine vertices.
 
 Run `sh replay.sh` in this directory. The two programs use C++17 and unsigned 128-bit integers, as supported by GCC and Clang. The script creates a temporary directory, generates one policy at a time and deletes the files on exit. To inspect the raw table for one case, redirect the standard output of `./policy 02` to a file and pass it to `./verify 02` on standard input.
 
@@ -39,8 +39,20 @@ For each five-set with no blue edge, let $f$ be its number of free edges and ass
 
 The proof of the outcome uses the verifier together with the cutoffs. It makes no priority claim and does not decide the general problem.
 
-## Lean verification in progress
+## Lean verification
 
 [Ten.lean](../Erdos778/Ten.lean) proves `Bits.opening_sound`, the soundness of the compact opening-table checker. [Board.lean](../Erdos778/Board.lean) and [Bits.lean](../Erdos778/Bits.lean) relate the edge masks to the original finite board. [FastPerm.lean](../Erdos778/FastPerm.lean) verifies the permutations. [Guard.lean](../Erdos778/Guard.lean) proves the defense after completing a four-clique using the [verified potential and gains](../Erdos778/FastWeights.lean). The [exporter](export.cpp) expands two-move threats into explicit continuations.
 
-The general soundness proof does not establish acceptance of any specific input. The two C++ programs above provide the separate finite check.
+[TenNative.lean](../TenNative.lean) proves `Erdos778.not_aliceWinsClique_ten : ¬ AliceWinsClique 10`. [Openings.lean](../Erdos778/Openings.lean) justifies the reductions by symmetry. [ExecAgree.lean](../Erdos778/ExecAgree.lean) proves that the [fast evaluator](../Erdos778/FastExec.lean) computes the same check. Each opening has a separate acceptance proof.
+
+| Opening | Table rows | Alice moves checked in rows |
+|---|---:|---:|
+| [02](../Ten02.lean) | 252,862 | 6,567,666 |
+| [04](../Ten04.lean) | 233,213 | 6,039,475 |
+| [24](../Ten24.lean) | 267,182 | 6,921,230 |
+| [45](../Ten45.lean) | 252,864 | 6,531,174 |
+| Total | 1,006,121 | 26,059,545 |
+
+The counts differ from the C++ visit counts because the Lean checker works on exported rows after a Bob reply and checks each free Alice move at each row. Permuted continuations may share rows.
+
+Run `bash K10/native.sh` from the parent directory after [building the Lean library](../README.md#checking-the-lean-code). The script regenerates the four tables, builds Lean's evaluator as a shared library and checks the four proofs in parallel. The [successful run](https://github.com/MK-523/erdos-sols/actions/runs/51902972724) includes the axiom reports. The soundness and reduction lemmas undergo kernel replay. The four table evaluations use `native_decide`, adding trust in Lean's compiler and native execution. The theorem requires no assumption about the accuracy of the C++ generator or exporter.

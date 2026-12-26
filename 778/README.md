@@ -6,7 +6,7 @@ Alice starts. Players alternately claim one unclaimed edge of the complete graph
 
 ## Ten vertices
 
-[The ten-vertex strategy](K10/) ensures a blue four-clique by Bob's twelfth move and no red five-clique. An independent C++ verifier accepted all four opening classes across 17,828,226 visits. The finite table for ten vertices has not been verified in Lean.
+[The ten-vertex strategy](K10/) ensures a blue four-clique by Bob's twelfth move and no red five-clique. An independent C++ verifier accepted all four opening classes across 17,828,226 visits. [Lean verified all four tables and the combined theorem](https://github.com/MK-523/erdos-sols/actions/runs/51902972724). The conclusion of [TenNative.lean](TenNative.lean) is `¬ AliceWinsClique 10`. The tighter move deadline is from the independent C++ check. The table computations use `native_decide` and trust Lean’s compiler.
 
 ## Results through nine vertices
 
@@ -83,7 +83,8 @@ There is also a simultaneous necessary condition. Choose any surviving edge $f$ 
 Run the following from this directory with Elan installed. The toolchain and Mathlib revision are pinned.
 
 ```sh
-lake update
+MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.SDiff
 lake build
 lake env lean Audit.lean
 lake env leanchecker -v Erdos778
@@ -96,6 +97,7 @@ node Weak/verify.js < Weak/k9.txt
 lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 (cd K9 && sh replay.sh)
 sh K10/replay.sh
+bash K10/native.sh
 ```
 
-Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The workflow](../.github/workflows/check-778.yml) runs these checks on Ubuntu.
+Node.js and a C++17 compiler are needed for the generated certificates and the separate C++ replay. [The main workflow](../.github/workflows/check-778.yml) runs the checks through the C++ replay on Ubuntu. [A separate workflow](../.github/workflows/lean-k10.yml) runs the full ten-vertex Lean verification.
