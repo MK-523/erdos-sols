@@ -75,8 +75,8 @@ struct Attack{
 struct Solver{
  vector<U> goals,extra;
  U possible=0;
- int calls=0,budget,width=6,guards=0,success=0;
- int stopDepth=6;
+ int calls=0,budget,width=45,guards=0,success=0;
+ int stopDepth=12;
  Solver(int Y,int S,int limit):budget(limit){
    int X=M^Y;possible=edgeMask[Y];
    for(U t:tri)if((t&possible)==t)goals.push_back(t);
@@ -194,10 +194,15 @@ int main(int argc,char**argv){
      s.tried++;
 
      if(t>=5){
-       Solver g(Y,S,cutoff);
+       Solver g(Y,S,t==5?2*cutoff:cutoff);
        bool ok=g.bob(r,0,4);
        total+=g.calls;s.used+=g.calls;gs+=g.guards;
-       if(g.calls>cutoff)s.tmo++;
+       if(g.calls>g.budget)s.tmo++;
+       if(!ok && g.calls<=g.budget && (pc(r)<=4 || (t==5 && S>0))){
+         Solver h(Y,S,cutoff);
+         ok=h.bob(r,0,5);
+         total+=h.calls;s.used+=h.calls;gs+=h.guards;
+       }
        if(ok){s.ok++;continue;}
      }
      int best=10000,j=-1;
