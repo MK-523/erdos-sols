@@ -214,14 +214,14 @@ void report(){
 
 map<State,bool> memo;
 int mode=0,shift=0;
-long long limit=165000000;
+long long limit=230000000;
 bool solve(State key){
  auto [r,Y,S]=key;
  int t=pc(Y);
  if(total>limit)return false;
  auto it=memo.find(key);if(it!=memo.end())return it->second;
  auto out=[&](bool ok){
-    if(!ok&&total<=limit&&hard++<50)
+    if(!ok&&total<=limit&&hard++<40)
        printf("fail Y=%d S=%d R=%llu calls=%lld\n",Y,S,(unsigned long long)r,total);
     memo[key]=ok;
     return ok;
@@ -249,7 +249,7 @@ bool solve(State key){
  }
  sort(opts.begin(),opts.end());
  if(t>=6 && (opts.empty()||t>=phaseLimit)){
-   if(test(4,64*cutoff,0,64*cutoff)||test(5,75*cutoff,0,70*cutoff)||test(6,90*cutoff,1,90*cutoff))return out(true);
+   if(test(5,10*cutoff,2,5000)||test(6,12*cutoff,0,1500))return out(true);
  }
  if(t<phaseLimit){
   for(auto [cost,i]:opts){
@@ -271,18 +271,28 @@ bool solve(State key){
   }
  }
  if(t>=5 && !opts.empty() && t<phaseLimit){
-   if(test(4,28*cutoff,0,28*cutoff)||test(5,30*cutoff,1,25*cutoff))return out(true);
+   if(test(5,10*cutoff,2,5000)||test(6,12*cutoff,0,1500))return out(true);
  }
  s.dead++;
  return out(false);
 }
-int main(int argc,char**argv){
+
+int main(){
  init();
- if(argc>1)cutoff=atoi(argv[1]);
- if(argc>2)phaseLimit=atoi(argv[2]);
- if(argc>3)shift=atoi(argv[3]);
- if(argc>4)mode=atoi(argv[4]);
- bool won=solve({0,0,1});
- printf("SUCCESS %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
- report();
+ vector<State> examples={
+ {16671,127,128},{1049167,127,128},{68990009419,127,128},{268435519,127,128}
+ };
+ for(auto [r,Y,S]:examples){
+   Safety h(r,0,{});
+   printf("source %llu Y%d P%d H%d\n",(unsigned long long)r,Y,h.p,h.h);
+   for(int d=4;d<=6;d++){
+      Solver g(Y,S,12500000);
+      g.guardLimit=12500000;
+      bool can=g.canFinish(r,0,4);
+      bool ok=g.bob(r,0,d);
+      printf("case %llu d%d triangle4 %d result %d calls %d guards %d seconds %.2f\n",(unsigned long long)r,d,can,ok,g.calls,g.guards,double(clock())/CLOCKS_PER_SEC);
+      fflush(stdout);
+      if(ok)break;
+   }
+ }
 }
