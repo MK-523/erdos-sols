@@ -47,24 +47,39 @@ To perform $2k$ halvings one can use
 $$T(k,z)\ge z^2,\qquad s(s(T(k+1,z)))\ge T(k,z).$$
 For the latter put $L=2^k z^2$. Then $T(k+1,z)=4T(k,z)+64L$ and its square root is at most $12L$ for integer $z\ge1$. Two applications of $s$ give the stated inequality. Monotonicity of $s$ finishes the induction proving (1).
 
-## Counting at a fixed start
+## An explicit count at a fixed start
 
-Put $A=|a|$ and $m=m(a)$. It suffices to consider large $m$. Each of $|b|,|c|,|d|$ is at most $16A<4096^{m+2}$. For each occurrence let $r\ge1$ be the first integer with
-$$\min(|b|,|c|,|d|)\ge4096^{m+2-r}.$$
-The case of a zero term is included in the final remainder below.
+Let $A=|a|$ and $m=m(a)$. The number $H(a)$ of distinct signed gaps of ordered occurrences starting at $a$ satisfies
+$$
+ (m+1)H(a)\le 2^{21} A.
+$$
+The constant is a convenient upper bound. The case $A=0$ follows directly from the strict gap bound. Assume $A>0$ and note that each of $|b|,|c|,|d|$ is at most $16A<4096^{m+2}$.
 
-For $r\le m/2$ take $n=m+2-r$. Use the largest $k\ge0$ with $33\cdot4^k(4r+1)^2\le n$, using $k=0$ if there is no such integer. In all cases $4^k\mid h$ by (1) or trivially, and $4^{-k}=O((r+1)^2/m)$. By minimality of $r$, for at least one $i=1,2,3$,
-$$|a+ih|<4096^{m+3-r}.$$
-This puts $h$ in at most three intervals, each of length $O(A\cdot4096^{-r})$. Counting multiples of $4^k$ gives
-$$O\left(1+\frac{A}{m}(r+1)^2 4096^{-r}\right)$$
-choices for that $r$. Summing gives $O(A/m)$, since $m=O(A/m)$. The remaining occurrences, including a zero term, have some $|a+ih|<4096^{m+2-\lfloor m/2\rfloor}=O(\sqrt A)$, giving another $O(\sqrt A)$ possibilities. This proves the counting bound.
+For $0\le r\le m$ let $S_r$ be the set of gaps of occurrences satisfying
+$$
+ 16^r\min(|b|,|c|,|d|)\le16A.
+$$
+Thus $S_0$ contains every admissible gap. Set $n=m-r$. For $h\in S_r\setminus S_{r+1}$ each of the last three magnitudes exceeds $A/16^r\ge4096^n$. We can use (1) with width $r+2$.
+
+Choose $q$ as the largest power of four with $33q(4r+9)^2\le n$, or take $q=1$ if there is none. Every gap in this difference of sets is divisible by $q$. Also $q\le n+1$ and
+$$
+ m+1\le10693(r+1)^2 q.
+$$
+Indeed $n<132q(4r+9)^2$ and $4r+9\le9(r+1)$. When $r=m$ take all of $S_m$ as the last layer, with $q=1$.
+
+For at least one $i=1,2,3$ the value $16^r(a+ih)$ lies in $[-16A,16A]$. For each $i$, successive values from distinct admissible gaps are separated by at least $16^rq$. Since $16^r q\le16A$, this gives at most $48A/(16^r q)$ gaps per $i$. Thus each layer contributes at most
+$$
+ \frac{1539792\,(r+1)^2 A}{16^r(m+1)}
+$$
+gaps. The successive numerators grow by a factor at most four. Summing the resulting geometric majorant gives the claim, including any occurrence with a zero term.
 
 ## Verification
 
-[Staged.lean](Staged.lean) verifies the rank, the linear bound, (1) as `annulus`, and a separate finite alternative `sparse` using only the standard library and [ScaleOrder.lean](ScaleOrder.lean). The final summation in the last section is a written deduction. Run Lean 4.33.1 in this directory.
+[Staged.lean](Staged.lean) verifies the rank, linear bound and divisibility theorem (1) as `annulus`. [StagedCount.lean](StagedCount.lean) proves the complete finite count as `count_at_start`, valid for every list of distinct signed gaps at an arbitrary start. The files use [ScaleOrder.lean](ScaleOrder.lean) and Lean's standard library. Run Lean 4.33.1 in this directory.
 
 ```sh
 build=$(mktemp -d)
 lean -o "$build/ScaleOrder.olean" ScaleOrder.lean
-LEAN_PATH="$build" lean Staged.lean
+LEAN_PATH="$build" lean -o "$build/Staged.olean" Staged.lean
+LEAN_PATH="$build" lean StagedCount.lean
 ```

@@ -16,17 +16,39 @@ Read the construction below first, then [the explicit cutoffs and quantitative e
 | Can one keep the same binary comparison for all unresolved pairs? | [A sharp obstruction](Binary.md) gives an initial interval of at most nine values under the specified rule. [Lean proof](BinaryObstruction.lean). |
 | What would any full avoiding enumeration have to do? | [Radial inversions](Radial.md) of factor at least $7/2$ occur about every center at all sufficiently large scales. [Lean proof](RadialSeven.lean) and an independent [certificate checker](CheckRadial.py). |
 
+## What the nonbinary search established
+
+There is an [exact test for interleaving two ray orders](Merge.md). Each progression whose within-ray comparisons already line up forces one comparison across the cut. A pair of conflicting requirements suffices to rule out the merge. Conversely, when the two orders avoid four-term progressions internally and there is no such conflict, the explicit rank formula produces a one-sided bijection. [Merge.lean](Merge.lean) proves that no extra finiteness assumption on the cross comparisons is needed.
+
+For [reflected ray orders](Mirror.md) it suffices to try adjacent reflected pairs. A [kernel-checked certificate and dilation argument](prefix/README.md) force at least $\lfloor n/60000\rfloor$ disjoint inversions across every radial cutoff $n$ in this model. The finite core rules out taking the 69 nearest pairs as the first 69 pairs, even when their order is free.
+
+### Other constructions
+
+* [Comparable magnitudes](BandOrder.md) gives a bijection in which every term of every ordered four-term progression has magnitude between $|h|/13$ and $13|h|$, with a strict upper bound. A variant also eliminates all odd steps, with a weaker lower bound $|h|/445$. [The Lean proofs](BandOrder.lean) include both existence claims and infinitely many surviving examples. The starting point is a [four-interval order](ScaleOrder.md).
+* [A bound at each start](Staged.md) gives an order with $|h|<5|a|$ and $O(|a|/\log(2+|a|))$ ordered progressions from each starting integer $a$. This result concerns the number of gaps at a given start, while the direction result concerns their union over all starts.
+
+### Limits of block and residue constructions
+
+| Assumption retained | Consequence under the linked hypotheses |
+| --- | --- |
+| A fresh first interval and two later windows | [Triple avoidance fails](ThreeBlocks.md) even with completely arbitrary first order. [At least $n^2/360$ triples](TripleCount.md) are necessary in the later windows if no four-term progression occurs. |
+| Free middle order | [Three priority comparisons suffice](Middle.md) to force a progression. [One leading residue in each outer window](MiddlePacking.md) gives disjoint witnesses with a bound allowing exceptions. |
+| A single ternary split in the middle | [One class first or last](TernarySplit.md) already fails, with unrestricted outer windows. |
+| Complete residue priorities in two windows | [Odd divisors are impossible](OddRadix.md). [Both rankings must be opposite binary orders](RadixRigidity.md) even when the modulus is a power of two. |
+| Eventual priorities on a single ray | [A binary hierarchy is necessary](OddPriority.md) even if priorities apply only to two narrow bands of pairs. |
+| Arbitrary order and holes in the first block | [Opposite binary continuations](FarPairs.md) cannot accommodate an initial interval of 32. |
+
+These restrictions do not cover all permutations. None of the constructions has been shown to eliminate every four-term progression.
+
 ## Checking the results
 
-Run the following commands in this directory with Lean 4.33.1, Python 3.10 or later and Node.js. The Lean files use only the standard library. [Activation.lean](Activation.lean) verifies the localization argument under the stated block hypotheses. [Directed.lean](Directed.lean) checks the corresponding direction and five-term deductions under the aligned block hypotheses. The existence of the infinite construction and the asymptotic counting argument are proved in writing. The executable checks test finite restrictions.
+Run the following from this directory using Lean 4.33.1, Python 3.10 or later and Node.js. The script builds the imported Lean modules in a temporary directory, checks the remaining proofs and finite examples, and runs the 25,450-clause reflected-prefix replay. No Mathlib or SAT solver installation is needed.
 
 ```sh
-for file in *.lean; do lean "$file" || exit 1; done
-python3 CheckRadial.py
-python3 Blocks.py --radius 1024 --depth 0
-python3 Blocks.py --radius 1024 --depth 0 --one-way
-node Aligned.js
+sh verify.sh
 ```
+
+The proof files use Lean and its bundled libraries. [Activation.lean](Activation.lean) verifies localization under the block hypotheses. [Directed.lean](Directed.lean) verifies the direction and five-term deductions under the aligned block hypotheses. The existence of that original infinite construction and its global density estimate are written proofs. The newer [band construction](BandOrder.lean) proves existence from scratch. Each note indicates what was formalized. The executable box checks are finite tests.
 
 ## The two-against-two construction
 
@@ -91,4 +113,3 @@ The remaining issue is the first block in which a previously inactive node conta
 The problem statement is [Erdős 195](https://www.erdosproblems.com/195). For the one-sided enumeration convention see [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/195.lean). The argument adapts the binary order and recursive extension idea in [B. S. Ho, a four-term-free permutation of the positive integers](https://arxiv.org/abs/2609.12780). Related work includes [S. Adenwalla](https://arxiv.org/abs/2211.04451) on five-term avoidance on the integers and restricted differences on the positive integers, and [W. Thompson](https://arxiv.org/abs/2609.13350) on finitely many starts. No priority claim is made.
 
 [SignSplit.lean](SignSplit.lean) proves a separate sufficient condition for avoiding odd steps using a sign-dependent parity choice. Run it with Lean 4.33.1 using `lean SignSplit.lean`. It uses only Std.
-
