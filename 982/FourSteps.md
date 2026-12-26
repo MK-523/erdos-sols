@@ -33,7 +33,7 @@ These rules leave just the following two possibilities. Call them type 2 and typ
 | 2 | 0121322 | 0122434 | 0123445 |
 | 3 | 0121332 | 0122343 | 0123455 |
 
-Here is a direct enumeration. The row at $p_1$ must have the form $012d3fg$, where $1\le d<g\le3$ and $2\le f\le3$. The following table counts all extensions, even allowing skipped ranks.
+Here is a direct enumeration. The row at $p_1$ must have the form $012d3fg$, where $1\le d<g\le3$ and $\max(2,d+1)\le f\le3$. The following table counts all extensions, even allowing skipped ranks.
 
 | $(d,f,g)$ | Possible rows at $p_2$ | Extensions through $p_3$ |
 |---|---|---:|
@@ -41,7 +41,6 @@ Here is a direct enumeration. The row at $p_1$ must have the form $012d3fg$, whe
 | $(1,2,3)$ | 0122334 | 0 |
 | $(1,3,2)$ | 0122343, 0122344 | 1 |
 | $(1,3,3)$ | none | 0 |
-| $(2,2,3)$ | none | 0 |
 | $(2,3,3)$ | none | 0 |
 
 To check the table, given row $a$ fill row $b$ at pin $i$ from left to right. At position $j$ use all integers in
