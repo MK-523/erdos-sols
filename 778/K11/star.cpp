@@ -1,0 +1,221 @@
+// Exploratory strategy search for the eleven-vertex clique game.
+// Vertex 10 is the center. All masks for core edges have 45 bits.
+// Any failed branch (including a budget hit) is inconclusive.
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <vector>
+#include <array>
+#include <ctime>
+#include <tuple>
+using namespace std;
+using U=uint64_t;
+constexpr int N=10,E=45,M=1023;
+constexpr U F=(U(1)<<E)-1;
+int I[N][N],v[E],w[E],sm[E];
+U edgeMask[1024],tri[120],five[252];
+int pc(U a){return __builtin_popcountll(a);}
+int ix(U a){return __builtin_ctzll(a);}
+U bit(int x){return U(1)<<x;}
+void init(){
+ int e=0;
+ for(int i=1;i<N;i++)for(int j=0;j<i;j++){
+   v[e]=j;w[e]=i;sm[e]=(1<<i)|(1<<j);I[i][j]=I[j][i]=e++;
+ }
+ int a=0,b=0;
+ for(int m=0;m<1024;m++){
+   U t=0;for(int i=0;i<E;i++)if((sm[i]&m)==sm[i])t|=bit(i);
+   edgeMask[m]=t;if(pc(m)==3)tri[a++]=t;if(pc(m)==5)five[b++]=t;
+ }
+}
+struct Safety{
+ int p=0,g[E]={},h=0,high=0;
+ U threat=0;
+ bool bad=false;
+ void add(U t,U a,U b){
+   if(t&b)return;
+   U z=t&~a;
+   int n=pc(z);if(!n){bad=true;return;}
+   if(n==1)threat|=z;
+   int k=1024>>n;p+=k;
+   for(;z;z&=z-1)g[ix(z)]+=k;
+ }
+ Safety(U a,U b,const vector<U>&extra){
+   for(U t:five)add(t,a,b);
+   for(U t:extra)add(t,a,b);
+   for(int i=0;i<E;i++)if(g[i]>h)h=g[i],high=i;
+   if(pc(threat)>1)bad=true;
+ }
+};
+struct Moves{
+ int key[E]={};
+ U opt=0;
+ int take(){int i=ix(opt);for(U z=opt;z;z&=z-1)if(key[ix(z)]>key[i])i=ix(z);opt^=bit(i);return i;}
+};
+struct Attack{
+ bool won=false;U now=0,fork=0,stops=F,nb[E]={};int base[E]={};
+ Attack(U r,U b,const vector<U>&goals){
+   for(U t:goals){
+     if(t&r)continue;
+     U z=t&~b;
+     if(!z){won=true;return;}
+     if(pc(z)==1)now|=z;
+     else if(pc(z)==2){int i=ix(z),j=ix(z&(z-1));nb[i]|=bit(j);nb[j]|=bit(i);}
+     else for(;z;z&=z-1)base[ix(z)]++;
+   }
+   if(now)stops=pc(now)>1?0:now;
+   for(int i=0;i<E;i++)if(pc(nb[i])>=2){
+     fork|=bit(i);stops&=bit(i)|(pc(nb[i])==2?nb[i]:0);
+   }
+ }
+};
+struct Solver{
+ vector<U> goals,extra;
+ U possible=0;
+ int calls=0,budget,width=6,guards=0,success=0;
+ int stopDepth=6;
+ Solver(int Y,int S,int limit):budget(limit){
+   int X=M^Y;possible=edgeMask[Y];
+   for(U t:tri)if((t&possible)==t)goals.push_back(t);
+   // Pair free spokes, leaving at most one singleton. Include each
+   // four-set that Alice could still connect to the center.
+   int A=X^S,p=0,q=0;
+   if(pc(A)>=2){p=A&-A;A^=p;p|=A&-A;A=A&(A-1);}
+   if(pc(A)>=2){q=A&-A;A^=q;q|=A&-A;}
+   for(int m=X;m;m=(m-1)&X)if(pc(m)==4&&(!p||(m&p)!=p)&&(!q||(m&q)!=q))
+      extra.push_back(edgeMask[m]);
+ }
+ // Alice moves next. Check every dangerous edge, with an explicit blue response.
+ bool guard(U r,U b,int d){
+   if(++calls>budget)return false;
+   guards++;
+   Safety h(r,b,extra);
+   if(h.bad||h.threat)return false;
+   if(h.p+h.h<1024)return true;
+   if(!d)return false;
+   Moves red;red.opt=F&~(r|b);
+   for(int i=0;i<E;i++)red.key[i]=h.g[i];
+   while(red.opt){
+     int i=red.take();
+     if(h.p+h.g[i]<1024)break;
+     U a=r|bit(i);
+     Safety k(a,b,extra);
+     if(k.bad||!k.h)return false;
+     U x=k.threat?k.threat:bit(k.high);
+     if(!guard(a,b|x,d-1))return false;
+   }
+   return true;
+ }
+ bool bob(U r,U b,int d){
+   if(++calls>budget)return false;
+   Attack f(r,b,goals);
+   if(!d||(!f.now&&(d==1||(d==2&&!f.fork))))return false;
+   Safety h(r,b,extra);
+   if(h.bad)return false;
+   if(f.now&&h.p+h.h<1024)return true;
+   if(d>=2&&f.fork&&h.p+3*h.h<1024)return true;
+   Moves blue;
+   blue.opt=h.threat?h.threat:((d<=4?possible:F)&~(r|b));
+   if(d==1)blue.opt&=f.now;
+   if(d==2&&!f.now)blue.opt&=f.fork;
+   for(int i=0;i<E;i++){
+     U x=bit(i);
+     blue.key[i]=h.g[i]+((f.now&x)?100000:(f.fork&x)?5000:f.nb[i]?1000:0)+22*f.base[i];
+   }
+   int tried=0;
+   while(blue.opt&&calls<budget){
+     int i=blue.take();U x=bit(i),c=b|x;
+     if(f.now&x){
+       if(h.p-h.g[i]+h.h<1024||guard(r,c,stopDepth))return true;
+       continue;
+     }
+     Attack g(r,c,goals);
+     if((d==3&&g.stops)||(d==2&&pc(g.now)<2))continue;
+     if(++tried>width)break;
+     Moves red;red.opt=F&~(r|c);
+     for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
+     bool ok=true;
+     while(red.opt){
+       int j=red.take();U y=bit(j);
+       if((g.now&~y)&&h.p-h.g[i]+h.g[j]+2*h.h<1024)continue;
+       if(!bob(r|y,c,d-1)){ok=false;break;}
+     }
+     if(ok)return true;
+   }
+   return false;
+ }
+};
+
+using State=tuple<U,int,int>;
+// Degree refinement. Sorting can miss isomorphisms but compares full graphs.
+State normal(U r,int Y,int S){
+ int a[10]={},b[10]={},q[10],p[10]={};
+ for(U m=r;m;m&=m-1){int e=ix(m);a[v[e]]|=1<<w[e];a[w[e]]|=1<<v[e];}
+ for(int i=0;i<N;i++){
+    q[i]=i;b[i]=((Y>>i&1)*2+(S>>i&1))*1000+100*pc(a[i]&Y)+10*pc(a[i]&S)+pc(a[i]);
+ }
+ for(int i=0;i<N;i++){
+   p[i]=100000*b[i];for(int m=a[i];m;m&=m-1)p[i]+=b[ix(m)];
+ }
+ stable_sort(q,q+N,[&](int i,int j){return p[i]>p[j];});
+ U z=0;int W=0,D=0;
+ for(int i=0;i<N;i++){
+   if(Y>>q[i]&1)W|=1<<i;
+   if(S>>q[i]&1)D|=1<<i;
+   for(int j=0;j<i;j++)if(a[q[i]]>>q[j]&1)z|=bit(I[i][j]);
+ }
+ return {z,W,D};
+}
+int cutoff=40000,phaseLimit=7;
+long long total=0,hard=0,gs=0;
+struct Stats{int tried=0,ok=0,tmo=0,dead=0;long long used=0;};
+Stats stats[11][12];
+void report(){
+ printf("seconds %.2f calls %lld guards %lld skipped %lld\n",double(clock())/CLOCKS_PER_SEC,total,gs,hard);
+ for(int t=0;t<=10;t++)for(int j=0;j<=11;j++){
+    Stats s=stats[t][j];if(s.tried)printf("Y%d red%d cases %d ok %d budget %d unresolved %d calls %lld\n",t,j,s.tried,s.ok,s.tmo,s.dead,s.used);
+ }
+ fflush(stdout);
+}
+int main(int argc,char**argv){
+ init();
+ if(argc>1)cutoff=atoi(argv[1]);
+ if(argc>2)phaseLimit=atoi(argv[2]);
+ map<State,int> now;now[{1,0,0}]=1;
+ for(int t=0;t<=phaseLimit;t++){
+   map<State,int> next;
+   int dead=0;
+   for(const auto &entry:now){
+     auto [r,Y,S]=entry.first;
+     Stats &s=stats[t][pc(r)];
+     s.tried++;
+     if(t>=5){
+       Solver g(Y,S,cutoff);
+       bool ok=g.bob(r,0,4);
+       total+=g.calls;s.used+=g.calls;gs+=g.guards;
+       if(g.calls>cutoff)s.tmo++;
+       if(ok){s.ok++;continue;}
+     }
+     int best=10000,j=-1;
+     for(int i=0;i<10;i++)if(!((Y|S)>>i&1)){
+        int cost=0;
+        for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))cost+=10+100*(Y>>k&1)+(S>>k&1);
+        if(cost<best)best=cost,j=i;
+     }
+     if(j<0||t==phaseLimit){
+       s.dead++;hard++;
+       if(dead++<8)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
+       continue;
+     }
+     int B=Y|(1<<j);
+     for(int k=0;k<10;k++)if(!((B|S)>>k&1))next[normal(r,B,S|(1<<k))]++;
+     for(U z=F^r;z;z&=z-1)next[normal(r|(z&-z),B,S)]++;
+   }
+   printf("level %d cases %zu children %zu dead %d time %.2f\n",t,now.size(),next.size(),dead,double(clock())/CLOCKS_PER_SEC);fflush(stdout);
+   now.swap(next);
+ }
+ report();
+}
