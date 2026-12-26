@@ -38,7 +38,8 @@ private theorem remove_one (hp : Favorable (fun _ b => P b)) {x : E} (hx : x ∉
     have out := reserve (x := x) (S := S.erase y) rfl (by simp [hx]) hp w
     exact ⟨y,hy,out⟩
 
-private theorem remove_cells (hp : Favorable (fun _ b => P b)) (sub : S ⊆ T)
+/-- A blocker can ignore any set of cells omitted by a smaller board. -/
+theorem remove_cells (hp : Favorable (fun _ b => P b)) (sub : S ⊆ T)
     (h : Force T.card turn T (fun _ b => P b)) :
     Force S.card turn S (fun _ b => P b) := by
   have aux (U : Finset E) :
@@ -84,7 +85,7 @@ theorem HasRoot.map {a : Finset (Edge n)} (h : HasRoot y a) {f : Fin n → Fin m
     hsub (mem_image.mpr ⟨(i,k),mem_offDiag.mpr ⟨hi,hk',hik⟩,rfl⟩)
   exact mem_image.mpr ⟨s(i,k),mem,Sym2.map_mk _ _ _⟩
 
-private theorem image_board {f : Fin n → Fin m} (hf : Function.Injective f) :
+theorem image_board {f : Fin n → Fin m} (hf : Function.Injective f) :
     (boardEdges n).image (Sym2.map f) ⊆ boardEdges m := by
   intro e he
   obtain ⟨d,hd,rfl⟩ := mem_image.mp he

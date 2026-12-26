@@ -30,13 +30,15 @@ jobs:
       - name: Build and audit the rooted clique strategy
         working-directory: '778'
         run: |
-          lake build Erdos778.RootedEmbed
+          lake build Erdos778.FourThreshold
           cat > "$RUNNER_TEMP/JumpAudit.lean" <<'EOF'
-          import Erdos778.RootedEmbed
+          import Erdos778.FourThreshold
           #print axioms Erdos778.Rooted.can_build
           #print axioms Erdos778.Rooted.restrict
           #print axioms Erdos778.Rooted.can_build_first
           #print axioms Erdos778.Rooted.restrict_first
+          #print axioms Erdos778.Rooted.restrict_four
+          #print axioms Erdos778.Rooted.four_threshold
           EOF
           lake env lean "$RUNNER_TEMP/JumpAudit.lean"
-          lake env leanchecker -v Erdos778.RootedEmbed
+          lake env leanchecker -v Erdos778.FourThreshold
