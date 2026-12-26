@@ -4,6 +4,10 @@ Alice starts. Players alternately claim one unclaimed edge of the complete graph
 
 **Partial progress.** The general question remains open here.
 
+## Connection to the original game
+
+[Bridge.lean](Erdos778/Bridge.lean) includes the board and minimax definitions from [Formal Conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/ba098c2f3af17e98e35a4a5f0ed8f207ef4be685/FormalConjectures/ErdosProblems/778.lean), under the [Apache 2.0 license](LICENSE-FormalConjectures). The theorem `firstWins_iff` converts the one-edge game from any position with exact remaining fuel. Its corollary `unbiased_iff` covers the initial position for any payoff. The translation uses that a legal nonempty move with bias one is a singleton.
+
 ## Strategy lemmas
 
 [Game.lean](Erdos778/Game.lean) treats finite alternating games whose winning condition improves when a player obtains more cells or the opponent obtains fewer.
