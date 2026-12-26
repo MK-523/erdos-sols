@@ -38,15 +38,17 @@ python3 verify.py --all
 
 The main diameter certificate inspects 157,092 triangles and 2,500 rectangles in a separate radius calculation. [replay.py](replay.py) and [replay_shifted.py](replay_shifted.py) reconstruct the quadratic coefficients by interpolation, multiply the polynomials explicitly and check coverage in reverse order. They share a weight-selection heuristic with the original programs. The latter replay verifies 101,825 terminal triangles for the diameter inequality. The different counts reflect different subdivisions and counting conventions.
 
+For a second check of the local polynomials in the positive variance proof, run `node replay_positive.cjs`. This [BigInt replay](replay_positive.cjs) recovers the three quadratic forms from evaluations on rays and sums of rays, then multiplies their coefficients explicitly. It passed all 756 records in [positive.txt](positive.txt), [positive4.txt](positive4.txt) and [uniform_split.txt](uniform_split.txt), with 58,188, 163,340 and 249,773 terminal triangles respectively. Use the Python checks for parameter coverage, margins, and the auxiliary diameter bound.
+
 In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.lean`, `lean Moment.lean` and `lean Positive.lean`. [Cut.lean](Cut.lean) proves the arithmetic implication for a two-part cut. [Moment.lean](Moment.lean) proves the integral degree penalty, an abstract shifted-moment inequality and the nonpositive cross term on all ordered pairs. [Positive.lean](Positive.lean) verifies the one-sided degree estimate from the positive part of the radial variance. The Lean proofs cover only those lemmas. The numerical scripts check inequalities and interval coverage. The geometric reductions, external inputs and the correspondence between proof and code require mathematical review.
 
 ## Cases of the half bound and other restrictions
 
 * [Cuts](Cut.md) and [mixed lengths](CutRobustness.md) give restrictions on any least counterexample. [A valuation argument](Ramification.md) treats certain coordinate fields, including odd-degree real number fields, and classifies equality for the stated pinned average.
-* [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero.
+* [Odd ramification](OddRamification.md) proves the half bound for $n<8p$ under the stated valuation hypothesis in residue characteristic $p\ge11$, and a strict bound in residue characteristic zero. [Quadratic.md](Quadratic.md) extends the range to $n<p(p-1)+2$ for $p\ge31$.
 * [Residue classes](Residues.md) shows that a characteristic-two norm reduction of a least counterexample has either three or four equidistant labels, or at least five labels with each class smaller than $n/3$. It also treats the next scale of splitting for three equal classes over the four-element field.
 * [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
-* [Motion.md](Motion.md) gives a necessary condition involving concentric circles when a positive fraction satisfies the spatial hypothesis in the note.
+* [Motion.md](Motion.md) gives a necessary condition involving concentric circles when a positive fraction satisfies the spatial hypothesis in the note. [RadiusTradeoff.md](RadiusTradeoff.md) gives a bound on one circle in terms of the number of radii around its center and treats a bounded-multiplicity case.
 * [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
 
 ## Part (ii)
