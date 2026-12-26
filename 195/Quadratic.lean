@@ -179,17 +179,17 @@ theorem classify {t : Int → Nat} {M m L n : Nat} {r i x : Int}
       · exact .inl ⟨by unfold Eligible; omega,c⟩
       right; right
       by_cases bc : t b < t (2*b-a)
-      · exact .inl ⟨by omega,na,nb,ab,bc,by omega⟩
+      · exact .inl ⟨by omega,na,nb,ab,bc,Nat.lt_of_le_of_lt c (Nat.lt_of_not_ge d)⟩
       have ne : t b ≠ t (2*b-a) := fun h => by have := inj h; omega
       refine .inr ⟨(b,2*b-a),⟨by change t (2*b-a)<t b; omega,
         .inl ⟨tb,c,mb,by omega,by omega,by omega⟩⟩,?_⟩
       simp [decode,tb,same] <;> omega
     · right; right
       by_cases cd : t (2*b-a) < t (3*b-2*a)
-      · exact .inl ⟨by omega,na,nb,ab,by omega,cd⟩
+      · exact .inl ⟨by omega,na,nb,ab,Nat.lt_of_le_of_lt tb (Nat.lt_of_not_ge c),cd⟩
       have ne : t (2*b-a) ≠ t (3*b-2*a) := fun h => by have := inj h; omega
       refine .inr ⟨(2*b-a,3*b-2*a),⟨by change t (3*b-2*a)<t (2*b-a); omega,
-        .inr ⟨by omega,by omega,by omega,by omega,by omega,by omega⟩⟩,?_⟩
+        .inr ⟨Nat.lt_of_not_ge c,Nat.lt_of_not_ge d,by omega,by omega,by omega,by omega⟩⟩,?_⟩
       simp [decode,c] <;> omega
   · have ne : t a ≠ t b := fun h => by have := inj h; omega
     have small : ¬a.natAbs < 6*m := fun h => ab (old a b h mb)
@@ -271,12 +271,54 @@ theorem quadratic {t : Int → Nat} {M m L n E H : Nat} {r i : Int}
       exact ⟨m*m+(k+m*j),by omega,a,b,p,.inr (.inl ⟨k,hk,eq,rfl⟩)⟩
     · obtain ⟨k,hk,eq⟩ := ha _ hit
       refine ⟨2*(m*m)+(E+k),by omega,a,b,p,.inr (.inr ⟨E+k,?_,rfl⟩)⟩
-      simp [out,eq]
+      simp [out,eq,show ¬ E+k<E by omega]
     · obtain ⟨k,hk,fk⟩ := ei _ invw
       refine ⟨2*(m*m)+k,by omega,a,b,p,.inr (.inr ⟨k,?_,rfl⟩)⟩
       simp [out,hk,fk,eq]
   · rintro j u k v z hj _ hk _ ⟨a,b,p,s⟩ ⟨c,d,q,w⟩
     exact single df hj hk p q s w
 
+/-- At arbitrarily remote cutoffs the conclusion applies simultaneously to
+all four choices, even without hypotheses on the form of the enumeration. -/
+theorem remote {t : Int → Nat} (inj : Function.Injective t)
+    (m N : Nat) (pos : 0<m) :
+    ∃ M L n : Nat, N < M ∧ (∀ x : Int, x.natAbs ≤ M+6*m → t x ≤ L) ∧
+      (∀ x, t x ≤ L → x.natAbs ≤ n) ∧
+      ∀ r i : Int, 0 ≤ r → r ≤ 1 → 0 ≤ i → i ≤ 1 →
+        ∀ E H, Covers (Edge t M L n r i) E → Covers (Hit t n) H → m*m ≤ E+H := by
+  have bounded : ∀ k : Nat, ∃ L : Nat, ∀ u : Int, u.natAbs ≤ k → t u ≤ L := by
+    intro k
+    induction k with
+    | zero =>
+      refine ⟨t 0,?_⟩
+      intro u h
+      have : u=0 := by omega
+      subst u
+      omega
+    | succ k ih =>
+      obtain ⟨L,h⟩ := ih
+      refine ⟨L + t (k+1:Int) + t (-(k+1:Int)),?_⟩
+      intro u hu
+      by_cases m : u.natAbs ≤ k
+      · have := h u m
+        omega
+      · rcases show u=(k+1:Int) ∨ u= -(k+1:Int) by omega with eq|eq <;> rw [eq] <;> omega
+  obtain ⟨K,p⟩ := bounded (6*m)
+  obtain ⟨v,_,_,mx⟩ := maxRankSet t inj (fun _ => True) K ⟨0,trivial,p 0 (by omega)⟩
+  let M := N+v.natAbs+6*m+1
+  have old : ∀ a b : Int, a.natAbs < 6*m → M ≤ b.natAbs → t a < t b := by
+    intro a b ha hb
+    have := p a (by omega)
+    by_cases h : t b ≤ K
+    · have := mx b trivial h; unfold M at hb; omega
+    · omega
+  obtain ⟨L,core⟩ := bounded (M+6*m)
+  obtain ⟨w,_,_,cap⟩ := maxRankSet t inj (fun _ => True) L ⟨0,trivial,core 0 (by omega)⟩
+  have bound := fun x => cap x trivial
+  refine ⟨M,L,w.natAbs,by unfold M; omega,core,bound,?_⟩
+  intro r i hr kr hi ki E H
+  exact quadratic inj pos (by unfold M; omega) old core bound hr kr hi ki
+
 #print axioms quadratic
+#print axioms remote
 end Erdos195.Quadratic
