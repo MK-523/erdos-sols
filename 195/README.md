@@ -38,6 +38,8 @@ The [record obstruction](Record.md) shows why a single common binary order canno
 
 ### Nonbinary first blocks and later comparisons
 
+[Three arbitrary finite windows](Windows.md) admit an explicit order avoiding **all** four-term progressions in both directions. The third window puts its far part first. This construction is finite. Extending it to another full negative window forces a decreasing progression if the second window keeps even a single parity split. [Lean proof](Windows.lean).
+
 [Five finite orders](Seeds.md) of sizes 8 through 128 at powers of two eliminate gaps of odd parts one and three for the stated local test. [The gap theorem](GapSpectrum.md) forces each larger odd part in the available range, and [paired starts](GapPairs.lean) give a quadratic lower bound on surviving occurrences. [Triple avoidance in padded windows](Padded.md) suffices in place of binary comparisons.
 
 Even allowing the first block to include **both** signs in arbitrary order with arbitrary holes fails when it contains $[-512,512]$ and the unused parts of the two rays use opposite binary preferences through five times the block radius. [Proof](Mixed.md) and [Lean verification](Mixed.lean).
