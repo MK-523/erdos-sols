@@ -47,6 +47,7 @@ The proof gives more information in the reverse direction. Suppose Alice wins on
 
 ## Eleven vertices
 
+* [Three smaller games](K11/Factor.md) give Bob a four-clique and prevent red five-cliques from a position with seven blue spokes, a red four-clique and 40 edges free. [Lean checked](https://github.com/MK-523/erdos-sols/actions/runs/51912070055) the combination rule and all three strategies.
 * [SpokesNative.lean](SpokesNative.lean) proves a strict Alice win from [one partially assigned position](K11/), with 17 edges still free. [The Lean replay](https://github.com/MK-523/erdos-sols/actions/runs/51906303779) checks 35,750 rows by native evaluation. The statement starts with 19 edges of each color.
 * [A broader pairing obstruction](K11/Pairing.md) shows that Alice beats the standard rule of starting on the nine-vertex core, replying within the core, and pairing the two incident edges at each core vertex. [Lean checked](https://github.com/MK-523/erdos-sols/actions/runs/51908288536) `Erdos778.defeats_pairs` for all choices of core replies under those rules. The result leaves unrestricted replies open.
 
@@ -114,6 +115,8 @@ lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 sh K10/replay.sh
 node Rooted/generate.js > Rooted/block.txt
 lake env lean -s 65536 -j2 "$PWD/RootBlockNative.lean"
+node K11/factor.js
+lake env lean -s 65536 -j2 "$PWD/LocalNative.lean"
 node K11/spokes.js > K11/spokes.txt
 lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
 bash K10/native.sh

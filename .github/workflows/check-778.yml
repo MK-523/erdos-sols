@@ -68,6 +68,11 @@ jobs:
           time lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
           c++ -std=c++17 -O3 K11/residual.cpp -o "$RUNNER_TEMP/residual"
           "$RUNNER_TEMP/residual" 23460268834 | grep 'four 0 .*tie 0'
+      - name: Check three local strategies on eleven vertices
+        working-directory: '778'
+        run: |
+          node K11/factor.js
+          time lake env lean -s 65536 -j2 "$PWD/LocalNative.lean"
       - name: Prove the two prescribed-vertex thresholds
         working-directory: '778'
         run: |

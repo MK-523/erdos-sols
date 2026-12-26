@@ -16,3 +16,4 @@ import Erdos778.Paired
 import Erdos778.StrongTen
 import Erdos778.FourThreshold
 import Erdos778.ExactRoot
+import Erdos778.Assemble

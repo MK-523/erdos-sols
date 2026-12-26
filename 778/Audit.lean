@@ -72,3 +72,6 @@ open Erdos778
 #print axioms Rooted.first_iff_of_check
 #print axioms Rooted.second_iff_of_check
 #print axioms RootBlock.sound
+#print axioms combine
+#print axioms Local.sound
+#print axioms Local.assemble
