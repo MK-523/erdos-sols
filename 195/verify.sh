@@ -4,8 +4,8 @@ cd "$(dirname "$0")"
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build"
-for m in Record FarPairs
+for m in Merge BandKey Shell Thin ThinOrder
 do
-  lean -j2 -o "$build/$m.olean" "$m.lean"
+ lean -j2 -o "$build/$m.olean" "$m.lean"
 done
-lean -j2 Cross.lean
+lean -j2 Orbit.lean
