@@ -41,4 +41,8 @@ Deleting the last values works because $|b-a|>2|a|$ forces $|a|<|b|<|c|<|d|$. Ea
 
 For any nondecreasing unbounded integer $F$, the series $\sum F(3^k)/3^k=\infty$ implies `Divergence`. Indeed $\sum_j B_j/3^j$ diverges for every fixed $k,q$ because rounding loses at most a summable geometric series. Partial summation then makes $\sum_j(B_{j+1}-B_j)/3^{j+1}$ diverge. Its partial sums are $D_J/3^J$. This analytic translation, the iterated-logarithm examples and the [matching lower bound within alternating binary blocks](Sublinear.md) are written arguments. The unconditional linear-budget case is proved entirely in Lean.
 
-For comparison, [Geneson's August 2026 paper](https://arxiv.org/abs/2608.12604) proves that the supremum of lower symmetric densities of four-permutable sets is one, using densities tending to one. The conclusion above gives one set attaining density one, as well as a full permutation with a sublinear occurrence count. No priority claim is intended.
+## Related work
+
+The density-one conclusion is already known. [Geneson's August 2026 paper](https://arxiv.org/abs/2608.12604) obtains lower symmetric densities approaching one. [Lopez, Section 3.4](https://github.com/Alex-lop/erdos-195-197-paper#34-a-set-of-density-one-with-no-monotone-4-term-progression) gives a density-one example. [Ledesma Márquez, gauge_deletion](https://github.com/AbrahamCete/erdos-195-lean/blob/main/Erdos195/Universal.lean) obtains a deletion set of zero upper Banach density. [Prizmic](https://www.alphaxiv.org/abs/2612.erdos-195-density-one) retains every nonnegative integer as well as a density-one set of negative integers.
+
+The quantity bounded here is the number of **all ordered occurrences with multiplicity** before deleting anything. Several progressions can share their last term. A bound on the number of exceptional values does not by itself bound how many progressions they account for. No priority claim is intended.

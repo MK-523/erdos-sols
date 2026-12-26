@@ -20,7 +20,7 @@ For example, take $F(N)=N/(\log N\log\log N)$ for sufficiently large $N$, extend
 
 **Scope of sharpness.** Within the class of alternating binary blocks defined below, (1) is necessary even to obtain $A(N)=O(F(N))$. In fact the positive last terms of ordered progressions in this class have divergent reciprocal sum. The necessity argument uses the block assumptions. It gives no lower bound for arbitrary enumerations and does not settle Erdős 195.
 
-This note gives a written proof.
+This note gives a written proof. The [Lean development](Thin.md) proves the construction with an integer partial-sum hypothesis and verifies the unconditional case $F(N)=N$. The analytic translation and the lower bound for this class of blocks are written arguments.
 
 ## The blocks and a test for leaving a block
 

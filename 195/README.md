@@ -6,7 +6,7 @@
 
 [The counting construction](Thin.md) gives one bijection of **all the integers** with $o(N)$ ordered four-term progressions in $[-N,N]$. It has no ordered five-term progression. For any prescribed function $H$, the same construction guarantees $|h|>H(|a|)+2|a|$ at every occurrence with first term $a$ and step $h$.
 
-Removing the last values of those progressions gives a **single set of symmetric density one** with a four-term-free enumeration. [ThinExample.lean](ThinExample.lean) and [DensityOne.lean](DensityOne.lean) verify the unconditional count and deletion claims. The exceptional set can be infinite, so this does not settle the question on all integers.
+Removing the last values of those progressions gives a **single set of symmetric density one** with a four-term-free enumeration. [ThinExample.lean](ThinExample.lean) and [DensityOne.lean](DensityOne.lean) verify the unconditional count and deletion claims. The exceptional set can be infinite, so this does not settle the question on all integers. Density-one avoidance was [previously known](Thin.md#related-work). Here the count includes all occurrences in the full permutation, even when several share an endpoint.
 
 * [The general series criterion](Sublinear.md) gives $o(N/(\log N\log\log N))$ occurrences, among other examples. A matching limitation for this class of blocks is proved there. [ThinCount.lean](ThinCount.lean) proves the construction under an integer divergence hypothesis. The series translation and the lower bound are written arguments.
 * [The radial construction](Shell.md) proves the step constraint on its own with simpler supports. Its surviving progressions can begin at any fixed integer.
