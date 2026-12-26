@@ -6,11 +6,9 @@ import Mathlib.Tactic.NormNum
 /-!
 # The 32 alternatives in Case 3 of the 0.4155 argument
 
-Validation status (2026-12-25). Lean 4.33.1 checked the integer theorem
-'verified' below, with only propext reported by the axiom check. The local
-executor disconnected during the full replay. The subsequent real-variable
-lemmas and theorem 'short_impossible' await a clean build. This file does
-not derive the initial inequalities from planar geometry.
+The integer certificates and the continuous conclusion were checked in
+the full Lean 4.33.1 build for d9f4f402. This file assumes the input
+inequalities from the geometric counts.
 
 The normalized variables in the note are multiplied by N = 10^6 throughout
 this file. Thus every displayed quadratic is in units of N². The two weights
