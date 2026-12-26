@@ -35,9 +35,9 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 
 ## Nine vertices
 
-[The exploratory search](K9/Scouting.md) returned a Bob win in four opening classes. An independent replay is in progress. This computation is separate from the Lean proofs.
+[The exploratory search](K9/Scouting.md) returned a Bob win in four opening classes. An [independent C++ checker](K9/) accepted all four, verifying a Bob win on $K_9$ across 69,429,038 visits to Bob turns. The computation is separate from the Lean proofs.
 
-[Ramsey.lean](Erdos778/Ramsey.lean) proves the Ramsey bound needed to treat both clique numbers as at least three for the purpose of comparing scores on nine vertices. [Leaves.lean](Erdos778/Leaves.lean) constructs the target list and proves a criterion for ending a search branch. [Nine.lean](Erdos778/Nine.lean) applies that criterion on nine vertices with the Ramsey premise discharged. These results prove the local rule used by a checker, leaving the work of checking the entire tree.
+[Ramsey.lean](Erdos778/Ramsey.lean) proves the Ramsey bound needed to treat both clique numbers as at least three for the purpose of comparing scores on nine vertices. [Leaves.lean](Erdos778/Leaves.lean) constructs the target list and proves a criterion for ending a search branch. [Nine.lean](Erdos778/Nine.lean) applies that criterion on nine vertices with the Ramsey premise discharged. These results prove the local rule used by a checker, with the rest of the tree covered by the C++ replay.
 
 ## Restricted strategies and potential
 
