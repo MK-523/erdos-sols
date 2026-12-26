@@ -49,6 +49,8 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 
 [Pairing.md](Pairing.md) shows that for sufficiently large $n$ a winning Bob strategy must depart from any fixed pairing within $O((\log n)^2)$ replies on some line of play. With a new declared pairing allowed after each departure, the argument gives $\Omega(\log n)$ departures in one play. The blocking lemma is verified in Lean. The remaining combinatorics in this note are a written proof.
 
+[Departures.md](Departures.md) gives a polynomial lower bound by separating the vertices into groups according to when they acquire high blue degree. Its final section applies to any deterministic Bob strategy without asking Bob to declare a pairing. If the strategy wins, there must be one play in which at least $\Omega(n^{1/3})$ rounds change the response it would make to some still-free edge. This is a written result about how replies change, and does not settle which player wins.
+
 ## Checking the Lean code
 
 Run the following from this directory with Elan installed. The toolchain and Mathlib revision are pinned.
