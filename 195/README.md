@@ -1,12 +1,39 @@
-# Erdős 195 — an exceptional set of differences of upper Banach density zero
+# Erdős 195 — controlling the directions and gaps of four-term progressions
 
-**Status.** Partial result. This construction does not decide whether the largest unavoidable length is 3 or 4. This note gives a written proof. The Lean files have their own, narrower statements.
+**Partial results. The unavoidable length is still either 3 or 4.** This directory concerns one-sided enumerations of all integers. A three-term progression is immediate. If the first two values are $a,b$, then $2b-a$ necessarily occurs later. The unresolved step is to avoid both directions at length four or prove that every enumeration fails.
+
+## Strongest construction
+
+There is a single enumeration of $\mathbb Z$ with no increasing four-term arithmetic progression and no decreasing five-term arithmetic progression. The remaining decreasing four-term progressions never have a power-of-two gap. The set of their absolute gaps meets **every** interval of length $N$ in $O(N/\log N)$ points. More generally one can prescribe the allowed direction independently at each binary residue class, with the class of a progression determined by its first term modulo the largest power of two dividing the gap.
+
+Read the construction below first, then [the explicit cutoffs and quantitative estimate](Explicit.md) and [the direction theorem](Direction.md). These are written proofs. A block with a new residue class can still give an ordered progression of gap three times the modulus. [The last section of the direction proof](Direction.md#an-obstruction-shared-by-both-choices) exhibits infinitely many such exceptions.
+
+| Question | Result and verification |
+| --- | --- |
+| Can every occurrence be made to cross zero two terms against two? | Yes, in a different version below. [Refinements](Refinements.md) also protect an arbitrary finite set in all four positions. |
+| Would deleting very few values fix that version? | [Disjoint progressions](Packing.md) show why deleting a set of density zero cannot suffice, even on any fixed affine sublattice. |
+| Can one keep the same binary comparison for all unresolved pairs? | [A sharp obstruction](Binary.md) gives an initial interval of at most nine values under the specified rule. [Lean proof](BinaryObstruction.lean). |
+| What would any full avoiding enumeration have to do? | [Radial inversions](Radial.md) of factor at least $7/2$ occur about every center at all sufficiently large scales. [Lean proof](RadialSeven.lean) and an independent [certificate checker](CheckRadial.py). |
+
+## Checking the results
+
+Run the following commands in this directory with Lean 4.33.1, Python 3.10 or later and Node.js. The Lean files use only the standard library. [Activation.lean](Activation.lean) verifies the localization argument under the stated block hypotheses. The existence of the infinite construction and the asymptotic counting argument are proved in writing. The executable checks test finite restrictions.
+
+```sh
+for file in *.lean; do lean "$file" || exit 1; done
+python3 CheckRadial.py
+python3 Blocks.py --radius 1024 --depth 0
+python3 Blocks.py --radius 1024 --depth 0 --one-way
+node Aligned.js
+```
+
+## The two-against-two construction
 
 An enumeration is a bijection from the nonnegative integers to the integers. An ordered progression means that the distinct terms
 $$a,\quad b=a+h,\quad c=a+2h,\quad d=a+3h$$
 occur in this order, with either sign of the integer $h$. Put $R=\{0,1,\ldots\}$ and $L=\{-1,-2,\ldots\}$.
 
-## Theorem
+### Theorem
 
 For every integer $K\ge0$ there is one enumeration of all integers with the following simultaneous properties.
 
@@ -20,13 +47,13 @@ Indeed, for each $s$ the set $D$ lies in the multiples of $2^s$ together with a 
 
 One may simultaneously protect any prescribed finite set of starting and ending values. Choose $2^K$ larger than all their absolute values. In a two-against-two crossing both endpoints have magnitude at least $|h|$.
 
-## Binary comparisons
+### Binary comparisons
 
 At depth $v$ a node is a residue class modulo $2^v$. Its two children are its subclasses modulo $2^{v+1}$. A binary order chooses which child comes first at every node. Two distinct integers are compared at their first separating node. On a finite set this is an ordinary recursive sort, since distinct entries eventually separate.
 
 Every progression of step $h\ne0$ alternates between the children of a single node at depth $v=\nu_2(h)$. Consequently a binary order contains no ordered three-term progression. The comparisons of $a,b$ and $c,d$ in the same binary order agree.
 
-## Construction
+### Construction
 
 Use finite blocks $B_1,B_2,\ldots$ on alternating sides, starting on $R$. A block lists only unused values of its side. At the start of a block let $P$ be the set of all previously listed integers on both sides and set
 $$M=\max(\{1\}\cup\{|x|:x\in P\}).$$
@@ -42,7 +69,7 @@ The following rules specify the current block's binary sort and how its finite s
 
 All newly active nodes have had a comparison specified, even if just one child contained new entries. Since the active tree at the start is finite and each target enlargement is finite, this constructs a finite block. In the absence of active nodes the root simply uses the inactive rule.
 
-## Proof
+### Proof
 
 Suppose an ordered progression occurs. Let $i$ be the block of $b$, and let $U$ be the separating node at depth $\nu_2(h)$. As $a,b$ have been seen by the end of $B_i$, $U$ is active from the next block onwards. In any later block on a given side, all entries in $U$ are ordered across its children by the permanent preference of that side.
 
