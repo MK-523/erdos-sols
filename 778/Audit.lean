@@ -1,3 +1,4 @@
+import Erdos778.ExecAgree
 import Erdos778.Openings
 import Erdos778.Ten
 import Erdos778.Board
@@ -41,3 +42,4 @@ open Erdos778
 #print axioms Bits.guard5_sound
 #print axioms Bits.opening_sound
 #print axioms Bits.openings
+#print axioms fast_iff

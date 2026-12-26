@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '778/**/*.lean'
+      - '!778/Ten*.lean'
+      - '!778/Erdos778/ExecAgree.lean'
+      - '!778/Erdos778/FastExec.lean'
       - '778/lean-toolchain'
       - '778/lakefile.toml'
       - '778/Weak/*.js'

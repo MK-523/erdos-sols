@@ -14,9 +14,9 @@ on:
 permissions:
   contents: read
 jobs:
-  benchmark:
+  verify-ten:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 110
     env:
       LEAN_NUM_THREADS: '2'
     steps:
@@ -42,19 +42,6 @@ jobs:
           lake build
           lake env lean Audit.lean
           lake env leanchecker -v Erdos778
-      - name: Build the executable part of the Lean checker
+      - name: Verify four strategies and combine their conclusions
         working-directory: '778'
-        run: |
-          lake build +Erdos778.FastExec:dynlib
-          ls -l .lake/build/lib/lean/*so
-          so=$(find .lake/build/lib/lean -name '*FastExec*.so' | head -1)
-          test -n "$so"
-          echo "FAST_PLUGIN=$PWD/$so" >> "$GITHUB_ENV"
-      - name: Generate and sample an opening in Lean
-        working-directory: '778'
-        run: |
-          c++ -O3 -std=c++17 K10/policy.cpp -o "$RUNNER_TEMP/policy"
-          c++ -O3 -std=c++17 K10/export.cpp -o "$RUNNER_TEMP/export"
-          "$RUNNER_TEMP/policy" 45 > "$RUNNER_TEMP/action"
-          "$RUNNER_TEMP/export" 45 < "$RUNNER_TEMP/action" > K10/k45.txt
-          time lake env lean --plugin="$FAST_PLUGIN" --run "$PWD/TenBench.lean"
+        run: bash K10/native.sh
