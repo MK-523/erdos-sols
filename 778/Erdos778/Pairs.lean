@@ -87,7 +87,7 @@ theorem pairs_leaf {n k : ℕ} {r b : Finset (Edge n)} {L : List (Finset (Edge n
   unfold Defend
   refine adapt rfl ?_ (force_avoidsPairs f (S := remaining r b) rfl)
   intro blue red hu hd hsafe
-  unfold remaining at fr fb
+  unfold remaining at fr fb hu
   rw [← hu] at fr fb
   have final : Disjoint (r ∪ red) (b ∪ blue) :=
     disjoint_union_left.mpr
