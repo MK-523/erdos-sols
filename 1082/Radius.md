@@ -31,10 +31,10 @@ $$
  v^2\le(n-8)t/8.
 $$
 
-Consider the graph of lengths at least $d$. Its minimum vertex cover has size at least six. Four disjoint edges suffice by the centered indicator argument. Otherwise the maximum matching has size three, since the endpoints of a maximal matching cover every edge. Thus the cover number is six and the independence number is $n-6$.
+The conclusion is immediate for $v=0$, so assume $v>0$. Consider the graph of lengths at least $d$. Its minimum vertex cover has size at least six. Four disjoint edges suffice by the centered indicator argument. Otherwise the maximum matching has size three, since the endpoints of a maximal matching cover every edge. Thus the cover number is six and the independence number is $n-6$.
 
 By the Tutte–Berge formula there is a vertex set $X$ with $o(G-X)-|X|=n-6$, where $o$ counts odd components. Taking an independent vertex in each component yields $n-6\ge\#\mathrm{components}(G-X)\ge o(G-X)$. Thus $X$ is empty, every component is odd, and all are complete, since two nonadjacent vertices in one component would increase the independent set.
 
 The nontrivial components have $b$ vertices in total with $7\le b\le9$, since $\sum_C(|C|-1)=6$ and each nontrivial summand is at least two. Their total squared radius is at least $\sum_C (|C|-1)d^2/2=12(1+v)$ by the centroid identity. Their total centered radius is at least $12v$. The case $b=n$ is impossible if $v>0$. Otherwise $144v^2\le b(n-b)t\le9(n-7)t\le18(n-8)t$.
 
-Both deletion hypotheses follow for a smallest counterexample to $D(P)>0.35n$ among $n\ge4$ once $n\ge9$, since a deletion of $j$ points loses at most $0.35j$ labels. Only the first bound is needed for the interval calculations.
+Both deletion hypotheses follow for a smallest counterexample to $D(P)>0.35n$ among $n\ge4$ once $n\ge9$, since a deletion of $j$ points loses at most $0.35j$ labels. The first bound suffices for the calculation in [SevenTwentieths.md](SevenTwentieths.md). Both bounds enter [Diameter.md](Diameter.md), where the deletion coefficient is $0.3504$ and the same two integer loss conditions hold.
