@@ -32,10 +32,10 @@ theorem step (H : Nat → Nat) (k : Nat) : edge H k < edge H (k+1) := by
 theorem grows (H : Nat → Nat) {i j : Nat} (h : i ≤ j) : edge H i ≤ edge H j := by
   induction j with
   | zero => have : i=0 := by omega
-            omega
+            rw [this]
   | succ j ih =>
     by_cases e : i=j+1
-    · omega
+    · rw [e]
     · have := ih (by omega)
       have := step H j
       omega
@@ -114,7 +114,7 @@ theorem large {H : Nat → Nat} {a b c d : Int}
   have v := bounds H d.natAbs
   have j := bounds H a.natAbs
   have r := majorizes H (Nat.le_of_lt j.2)
-  rw [edge H (level H a.natAbs+1)] at u
+  rw [show level H a.natAbs + 2 = (level H a.natAbs + 1) + 1 by omega, edge] at u
   omega
 
 def FiveFree (f : Nat → Int) : Prop :=
