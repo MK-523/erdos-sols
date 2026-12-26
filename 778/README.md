@@ -31,6 +31,14 @@ Alice starts. Players alternately claim one unclaimed edge of the complete graph
 
 For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+e)>\omega(B)$. If Alice cannot force $P$ as second on this board, Bob can prevent it. Otherwise Bob can use the same second-player guarantee and steal the move, forcing $P(B,A)$. In an Alice win both inequalities hold. Adding one edge raises a clique number by at most one, since we can delete one endpoint. The two scores must therefore be equal before adding $e$. See [Dual.lean](Erdos778/Dual.lean) and [Pivot.lean](Erdos778/Pivot.lean).
 
+## What an Alice win would imply on other boards
+
+Suppose Alice wins on $K_n$. Delete any nonempty subset $D$ of a star. On the remaining board, the second player can force a tie or better. In case of a tie, adding $D$ to the second player's graph raises its clique number by one. This is [`star_second`](Erdos778/Star.lean).
+
+The reason is that any edge of $D$ can serve as Alice's winning opening, by permutation symmetry. The reserve lemma then allows the other edges of $D$ to be granted in advance without losing the second-player guarantee. Deleting the center from a clique removes every possible benefit of the extra edges and costs at most one vertex.
+
+There is also a simultaneous necessary condition. Choose any surviving edge $f$ as the first move. [`star_replies`](Erdos778/Star.lean) gives a partition with the correct alternating move counts, with $f$ on the first player's side and equal final scores. Adding $D$ to **either** side separately must raise that side's score by one. This is an existence statement about a partition. It does not say every play ends with that property.
+
 ## Connection to the original game
 
 [Bridge.lean](Erdos778/Bridge.lean) includes the board and minimax definitions from [Formal Conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/ba098c2f3af17e98e35a4a5f0ed8f207ef4be685/FormalConjectures/ErdosProblems/778.lean), under the [Apache 2.0 license](LICENSE-FormalConjectures). The theorem `firstWins_iff` converts the one-edge game from any position with exact remaining fuel. Its corollary `unbiased_iff` covers the initial position for any payoff. The translation uses that a legal nonempty move with bias one is a singleton.
