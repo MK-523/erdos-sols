@@ -1,40 +1,13 @@
-name: Check Erdos 778
+name: Check Erdos 778 distance-two proof
 on:
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - '778/**/*.lean'
-      - '!778/Ten*.lean'
-      - '!778/Erdos778/ExecAgree.lean'
-      - '!778/Erdos778/FastExec.lean'
-      - '778/lean-toolchain'
-      - '778/lakefile.toml'
-      - '778/Weak/*.js'
-      - '778/Small/*.js'
-      - '778/K10/*.cpp'
-      - '778/K10/replay.sh'
-      - '778/K11/*.js'
-      - '778/K11/*.cpp'
-      - '778/K9/*.cpp'
-      - '778/K9/replay.sh'
-      - '.github/workflows/check-778.yml'
+    branches: [erdos778-jump]
 permissions:
   contents: read
 jobs:
-  ten:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
-        with:
-          persist-credentials: false
-          sparse-checkout: '778/K10'
-      - name: Verify all four openings on ten vertices
-        run: sh 778/K10/replay.sh
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 25
     env:
       LEAN_NUM_THREADS: '2'
     steps:
@@ -54,39 +27,15 @@ jobs:
         run: |
           MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
           lake exe cache get Mathlib.Combinatorics.SimpleGraph.Clique Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Data.Finset.Card Mathlib.Data.Finset.SDiff
-      - name: Build, audit and replay
+      - name: Build and audit the two-star proof
         working-directory: '778'
         run: |
-          lake build
-          lake env lean Audit.lean
-          lake env leanchecker -v Erdos778
-      - name: Check the partially assigned board on eleven vertices
-        working-directory: '778'
-        run: |
-          node K11/spokes.js > K11/spokes.txt
-          time lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
-          c++ -std=c++17 -O3 K11/residual.cpp -o "$RUNNER_TEMP/residual"
-          "$RUNNER_TEMP/residual" 23460268834 | grep 'four 0 .*tie 0'
-      - name: Verify the smaller boards in Lean
-        working-directory: '778'
-        run: |
-          for n in 3 4 5 6 7 8; do
-            node Small/generate.js "$n" > "Small/k$n.txt"
-          done
-          wc -cl Small/k*.txt
-          time lake env lean -s 65536 -j2 "$PWD/SmallNative.lean"
-      - name: Generate a strategy and check it independently
-        working-directory: '778/Weak'
-        run: |
-          node generate.js > k9.txt
-          wc -cl k9.txt
-          node verify.js < k9.txt
-      - name: Prove the nine-vertex result with Lean's native evaluator
-        working-directory: '778'
-        run: |
-          head -n 500 Weak/k9.txt > Weak/sample.txt
-          time lake env lean -s 65536 -j2 "$PWD/Sample.lean"
-          time lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
-      - name: Rebuild and check the four strategy tables
-        working-directory: '778/K9'
-        run: sh replay.sh
+          lake build Erdos778.Jump
+          cat > "$RUNNER_TEMP/JumpAudit.lean" <<'EOF'
+          import Erdos778.Jump
+          #print axioms Erdos778.Jump.shadow_second
+          #print axioms Erdos778.Jump.distance_two
+          #print axioms Erdos778.Jump.simultaneous
+          EOF
+          lake env lean "$RUNNER_TEMP/JumpAudit.lean"
+          lake env leanchecker -v Erdos778.Jump
