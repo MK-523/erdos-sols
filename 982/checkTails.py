@@ -34,7 +34,7 @@ def quad_box(w, W, l, t, u, Z, V):
     rp = F(5, 4) - th**2/(16*T)
     rm = rp + (theta+5)/12
     U = 8+theta/4-1/(16*T)
-    Z2 = F(1, 4)-F(9, 16)/T
+    Z2 = F(1, 4)-1/T
     ru = -F(11, 2)-th/(8*T)
     rz = -F(5, 2) + th/(2*T)
     curvature = U - ru**2/(4*rm)
@@ -90,11 +90,11 @@ def quad_box(w, W, l, t, u, Z, V):
 
 def long():
     """Cover the real (w,ell) domain by closed rectangles in millionths."""
-    assert forbidden(211000, 211000)
+    assert forbidden(209900, 209900)
     assert (2 * M - 243323) ** 2 > 4 * (X - C) ** 2
     assert 4 * M + 4 * (X - C) < 4 * C - 2 * X
-    assert B > 3 * (X - 211000) and 2 * C > X
-    stack = [(211000, 243323, 0, X - 211000)]
+    assert B > 3 * (X - 209900) and 2 * C > X
+    stack = [(209900, 243323, 0, X - 209900)]
     leaves = [0, 0, 0, 0, 0]
     while stack:
         w, W, l, t = stack.pop()
@@ -225,7 +225,7 @@ def check_inputs():
     assert coeff(hi, x - hi) > 0 and coeff(m, 0) > 5 * hi / 2 + F(".04")
     assert coeff(lo, x - lo) > -F(".035")
     q = hi - m
-    assert 2 * q <= m and 3 * q <= F(3, 2) * (x - F(".211"))
+    assert 2 * q <= m and 3 * q <= F(3, 2) * (x - F(".2099"))
     assert F(3, 4) * (2 * F(".034") + 4 * F(".013")) == F(".09")
     sigma = F(805, 2692)
     assert F(15,2) + 2*sigma > 8
@@ -235,7 +235,7 @@ def check_inputs():
     assert 1 - F(5,16) - F(8,3)/4 > 0
     assert F(3,4)*(1-2*c-nu/2)**2 + pol(F(".353")) > 0
     wt = c - 3*m - 8*(m-hi/2)
-    assert wt + F(3,2)*(x-F(".211")) < 0
+    assert wt + F(3,2)*(x-F(".2099")) < 0
     assert wt + (F(1,2)+2*sigma)*(hi-m) < 0
     assert pol(x) > 0 and (m - hi / 2) ** 2 > (x - c) ** 2
     H0 = 1 - x - hi
@@ -261,13 +261,13 @@ def check_inputs():
         + 6 * F(M, N)
         - F(7, 2) * (F(".244") - F(M, N))
         - 3 * (c - x / 2)
-        - 2 * (x - F(".211"))
+        - 2 * (x - F(".2099"))
         > 0
     )
-    assert c - F(9, 2) * F(M, N) + F(3, 2) * (x - F(".211")) < 0
+    assert c - F(9, 2) * F(M, N) + F(3, 2) * (x - F(".2099")) < 0
     assert 1 - x > c - x / 2 + (hi - F(M, N)) + F(1, 140)
     assert c - x / 2 > (hi - F(M, N)) / 2
-    assert F(B, N) + 4 * F("0.211") - F("0.5") - 5 * (x - F("0.211")) > 0
+    assert F(B, N) + 4 * F("0.2099") - F("0.5") - 5 * (x - F("0.2099")) > 0
     assert F(A, N * N) + F(B, N) * hi - (3 * hi - c) ** 2 / 4 > 0
     assert 2 - 4 * c + 8 * hi - 5 * x > 0
     assert pol(1 - x - hi) > -F(3, 4) * F(".155") ** 2
@@ -275,7 +275,7 @@ def check_inputs():
     assert 1 - x - hi - 3 * F(".41") / 4 - F(".12") / 4 > 0
     assert pol(F(".41")) > -F(5, 4) * F(".05") ** 2
     assert 1 - x - hi - 3 * x / 4 - F(".05") / 4 > 0
-    assert 4 * c - 2 * x > 4 * (2 * F(M, N) - F(".211")) + 2 * (hi - F(M, N))
+    assert 4 * c - 2 * x > 4 * (2 * F(M, N) - F(".2099")) + 2 * (hi - F(M, N))
     assert 1 - x > c - x / 2 + (x - F(M, N)) / 2 + F(1, 140)
     assert (1 - x) / 2 > (x + F(".12")) / 8 + F(".05") + F(".022") / 2 + F(".02") + F(
         ".048"
