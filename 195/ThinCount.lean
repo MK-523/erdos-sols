@@ -80,7 +80,7 @@ theorem affordable (mono : Mono F) {i N : Nat} (p : s.radius i ≤ N) :
   rw [←e] at b
   rw [show 2*(i+1) = (i+1)+(i+1) by omega, Nat.mul_add] at a b
   change width m * (width m + 2*v) * (i+1) ≤ F N
-  rw [Nat.mul_add,Nat.add_mul]
+  rw [Nat.mul_add (width m) (width m),Nat.add_mul]
   omega
 
 theorem labelExists (mono : Mono F) {i N : Nat} {a b c d : Int}
