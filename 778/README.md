@@ -51,6 +51,8 @@ For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+
 
 [Departures.md](Departures.md) gives a polynomial lower bound by separating the vertices into groups according to when they acquire high blue degree. Its final section applies to any deterministic Bob strategy without asking Bob to declare a pairing. If the strategy wins, there must be one play in which at least $\Omega(n^{1/3})$ rounds change the response it would make to some still-free edge. This is a written result about how replies change, and does not settle which player wins.
 
+[ReplyChanges.md](ReplyChanges.md) strengthens this to $\Omega(n/(\log n)^2)$ rounds on a single play. It counts a round if the response to at least one still-free edge changes, including when its former response was just taken. This bound uses a written potential argument with a defensive move and cleanup move in each cycle.
+
 ## Checking the Lean code
 
 Run the following from this directory with Elan installed. The toolchain and Mathlib revision are pinned.
