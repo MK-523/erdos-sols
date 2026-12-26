@@ -34,6 +34,10 @@ Now $ce$ is red, since otherwise $a,b,c,e$ would be independent in $H$. Both $d$
 
 The blue complement on these six vertices consists of a five-cycle with a universal hub $b$. Color the cycle with three colors and give the hub the fourth. Each vertex of $T$ missing $b$ in blue can reuse its color. For a vertex of $T$ joined to $b$ in blue, its blue neighbors on the cycle form an independent set, since an adjacent pair would give a blue four-clique. There are at most two such neighbors, leaving a cycle color available. Again the choices on $T$ are independent.
 
-## Verification scope
+## Verification in Lean
 
-This is a written argument. The general [Lean interleaving proof](../Erdos778/Jump.lean) identifies the corresponding coloring condition on the smaller board. The [fixed partially played example](README.md) is separate and allows Bob to choose his responses freely from that position.
+[ColorNine.lean](../Erdos778/ColorNine.lean) proves the separation needed in the tied case with both scores equal to three. [Reverse.lean](../Erdos778/Reverse.lean) relates this condition to legal completions of the pairs, including the first spare spoke. [Paired.lean](../Erdos778/Paired.lean) combines this with the [nine-vertex blocking result](../Erdos778/BlockNine.lean).
+
+[The Lean run](https://github.com/MK-523/erdos-sols/actions/runs/51908288536) checked `Erdos778.defeats_pairs` in [NineNative.lean](../NineNative.lean). The strategy on the nine-vertex core uses native evaluation. The general implication from an accepted table uses only the standard Lean axioms.
+
+The [fixed partially played example](README.md) is separate and allows Bob to choose his responses freely from that position.

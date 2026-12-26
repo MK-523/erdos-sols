@@ -48,7 +48,11 @@ The proof gives more information in the reverse direction. Suppose Alice wins on
 ## Eleven vertices
 
 * [SpokesNative.lean](SpokesNative.lean) proves a strict Alice win from [one partially assigned position](K11/), with 17 edges still free. [The Lean replay](https://github.com/MK-523/erdos-sols/actions/runs/51906303779) checks 35,750 rows by native evaluation. The statement starts with 19 edges of each color.
-* [A broader pairing obstruction](K11/Pairing.md) shows that Alice beats the standard rule of starting on the nine-vertex core, replying within the core, and pairing the two incident edges at each core vertex. This written proof applies to any choices of core replies under those rules. It does not resolve the game against unrestricted replies.
+* [A broader pairing obstruction](K11/Pairing.md) shows that Alice beats the standard rule of starting on the nine-vertex core, replying within the core, and pairing the two incident edges at each core vertex. [Lean checked](https://github.com/MK-523/erdos-sols/actions/runs/51908288536) `Erdos778.defeats_pairs` for all choices of core replies under those rules. The result leaves unrestricted replies open.
+
+## A four-clique through a specified vertex
+
+If one vertex is specified before play and the only goal is to build a four-clique through it, the sharp thresholds are **eleven vertices when starting and twelve when moving second**. See [the strategies and proofs](Rooted/) and [the successful Lean check](https://github.com/MK-523/erdos-sols/actions/runs/51909999569) of both equivalences in [RootBlockNative.lean](RootBlockNative.lean). In particular, a second player who wants to force a four-clique on eleven vertices needs flexibility in which vertices to use.
 
 ## A common winning move
 
@@ -108,6 +112,8 @@ node Weak/verify.js < Weak/k9.txt
 lake env lean -s 65536 -j2 "$PWD/NineNative.lean"
 (cd K9 && sh replay.sh)
 sh K10/replay.sh
+node Rooted/generate.js > Rooted/block.txt
+lake env lean -s 65536 -j2 "$PWD/RootBlockNative.lean"
 node K11/spokes.js > K11/spokes.txt
 lake env lean -s 65536 -j2 "$PWD/SpokesNative.lean"
 bash K10/native.sh
