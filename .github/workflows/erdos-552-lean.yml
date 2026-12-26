@@ -33,9 +33,9 @@ jobs:
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
       - name: Compile from source and replay in a fresh kernel environment
         shell: bash
-        working-directory: 552/Obstruction
+        working-directory: 552/Exact
         run: |
           set -euo pipefail
           sh verify.sh | tee "$RUNNER_TEMP/replay.log"
           cp "$RUNNER_TEMP/replay.log" replay.log
-          sha256sum lean/*.lean modules replay.log
+          sha256sum lean/*.lean modules replay.log verify.sh lean-toolchain
