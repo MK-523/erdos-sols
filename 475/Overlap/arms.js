@@ -1,6 +1,6 @@
 "use strict";
 // Run with node arms.js. The JSON contains witnesses, so no search is required.
-const seeds = require("./seed-arms.json");
+const seeds = {...require("./seed-arms.json"), ...require("./more-arms.json")};
 // [a, k, r, first m, alternating low and high offset entries of Z]
 const rows = [
   [3,8,3,8,[3,10,9,12,6,17,7,16,8,13,-3,11,12,14,2,15]],
@@ -65,6 +65,39 @@ function extend([a,k,r,m0,Z],m,[A,B]) {
   const P=Z.map((x,i)=>i%2 ? m+x : x);
   return [P.concat(A.map(x=>x+k)),rev(P).concat(B.map(x=>x+k))];
 }
+function uniform(a) {
+  if(a<9) return rows.find(row=>row[0]===a);
+  const t=Math.floor(a/2);
+  let L,r;
+  if(a%2===0) {
+    r=t-1;
+    L=[a,a+1,...range(2,t-1),3*t,1-t,...range(t+2,a-1)];
+  } else {
+    const J=Math.floor(t/2);
+    r=2*J-1;
+    L=[a,3,a-2];
+    for(let i=2;i<=J;i++) L.push(2*i===t?3*t+1:2*i+1,2*i-2);
+    L.push(-r);
+    if(t%2===0) {
+      for(let j=0;j<J;j++) {
+        L.push(t+4+2*j);
+        if(j<J-1) L.push(t+1+2*j);
+      }
+    } else if(t===5) L.push(12,15,6,7,10);
+    else if(t===7) L.push(14,21,8,9,16,11,12);
+    else {
+      const delta=[3,2*t-3,-3,-1];
+      const tail=t%4===1?[3,-1,3,-7,-3]:[1,1,3,-7,3,-5,-3];
+      while(delta.length<t-tail.length) delta.push(1,1,1,-7);
+      L.push(...delta.concat(tail).map((x,j)=>t+2+j+x));
+    }
+  }
+  const H=range(a+2,2*a+1).reverse();
+  if(a%2===1) [H[0],H[1]]=[H[1],H[0]];
+  return [a,a,r,2*a-1,L.flatMap((x,i)=>[x,H[i]])];
+}
+for(let a=9;a<=1000;a++) template(uniform(a));
+for(let a=11;a<=20;a++) rows.push(uniform(a));
 let count=0, extended=0;
 short.forEach((W,i)=>word(3,i+5,W));
 for(const row of rows) {

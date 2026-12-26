@@ -1,8 +1,8 @@
 # Deleting two negatives from the full interval
 
-**Theorem.** Let $1\le a<b\le m+1$ with $a+b=m+2$. Form $U$ from the nonzero integers in $[-m-1,m]$ by deleting $-a,-b$. For every $a\le10$, the labels of $U$ admit an ordering with distinct heights in $[-m,m+1]$ including the initial zero.
+**Theorem.** Let $1\le a<b\le m+1$ with $a+b=m+2$. Form $U$ from the nonzero integers in $[-m-1,m]$ by deleting $-a,-b$. For every $a\le20$, the labels of $U$ admit an ordering with distinct heights in $[-m,m+1]$ including the initial zero.
 
-The total is $1$. For $a=1$ we have the extra $1$ and opposite pairs of magnitudes $2,\ldots,m$. Use the [final edge test](Reduction.md) or the singleton order. For $a=2$ the result follows from [Dense.md](Dense.md). What follows treats $3\le a\le10$ by recurrence with finite starting certificates. The bound on $m$ is unrestricted.
+The total is $1$. For $a=1$ we have the extra $1$ and opposite pairs of magnitudes $2,\ldots,m$. Use the [final edge test](Reduction.md) or the singleton order. For $a=2$ the result follows from [Dense.md](Dense.md). What follows treats $3\le a\le20$ by recurrence with finite starting certificates. The bound on $m$ is unrestricted.
 
 ## Two lists of vertices
 
@@ -39,7 +39,9 @@ All magnitudes are positive since $m+2-a=b>0$. Thus the added pairs are exactly 
 
 ## Finite certificates
 
-Each row in [arms.js](arms.js) gives $a,k,r,m_0,Z$ in that order. The starting lists for each $m_0\le m<m_0+2k$ are stored as vertex lists keyed by $a,m$ in [seed-arms.json](seed-arms.json).
+For $3\le a\le10$ each explicit row in [arms.js](arms.js) gives $a,k,r,m_0,Z$ in that order. The starting lists for each $m_0\le m<m_0+2k$ are stored as vertex lists keyed by $a,m$ in [seed-arms.json](seed-arms.json).
+
+For $11\le a\le20$ use the [uniform recurrence](Uniform.md) with $k=a$, $m_0=2a-1$ and the value of $r$ in that proof. The 310 corresponding starting pairs are in [more-arms.json](more-arms.json). The recurrence in that note also works for arbitrarily large $a$. Establishing starting paths for all $a$ remains open here.
 
 | $a$ | $k$ | $r$ | Starting range of $m$ |
 |---:|---:|---:|---:|
@@ -54,4 +56,4 @@ Each row in [arms.js](arms.js) gives $a,k,r,m_0,Z$ in that order. The starting l
 
 Every legal $m$ is at least $2a-1$. For $a=3$ the three smaller cases $m=5,6,7$ have direct orders in the checker. For every other case use the starting value congruent to $m$ modulo $2k$, then apply the recurrence.
 
-Run `node arms.js` with the JSON file beside the script. It verifies all three conditions on each template using the offsets alone, checks the 114 starting pairs of lists, and verifies the three direct words. As an additional test it expands each starting pair eight times, checking each of the resulting 912 words. The unbounded conclusion uses the recurrence proved above. No search heuristic is needed to replay the certificates.
+Run `node arms.js` with both JSON files beside the script. It verifies all three conditions on each template using the offsets alone, checks the 424 starting pairs of lists, and verifies the three direct words. As an additional test it expands each starting pair eight times, checking each of the resulting 3,392 words. The unbounded conclusion uses the recurrence proved above. No search heuristic is needed to replay the certificates.
