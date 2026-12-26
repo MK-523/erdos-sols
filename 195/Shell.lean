@@ -32,10 +32,10 @@ theorem step (H : Nat → Nat) (k : Nat) : edge H k < edge H (k+1) := by
 theorem grows (H : Nat → Nat) {i j : Nat} (h : i ≤ j) : edge H i ≤ edge H j := by
   induction j with
   | zero => have : i=0 := by omega
-            rw [this]
+            rw [this]; exact Nat.le_refl _
   | succ j ih =>
     by_cases e : i=j+1
-    · rw [e]
+    · rw [e]; exact Nat.le_refl _
     · have := ih (by omega)
       have := step H j
       omega
@@ -136,4 +136,89 @@ theorem arbitrary (H : Nat → Nat) :
   omega
 
 #print axioms arbitrary
+
+theorem locate (H : Nat → Nat) {m k : Nat} (lo : edge H k ≤ m)
+    (hi : m < edge H (k+1)) : level H m = k := by
+  have p := bounds H m
+  by_cases e : k < level H m
+  · have := grows H (i:=k+1) (j:=level H m) (by omega)
+    omega
+  by_cases f : level H m < k
+  · have := grows H (i:=level H m+1) (j:=k) (by omega)
+    omega
+  omega
+
+theorem forcedOrder {H : Nat → Nat} {x y : Int}
+    (h : level H x.natAbs < level H y.natAbs) :
+    BandKey.rank (w H) x < BandKey.rank (w H) y := by
+  apply BandKey.bands
+  have := step H (level H x.natAbs+1)
+  have := grows H (i:=level H x.natAbs+1+1) (j:=level H y.natAbs+1) (by omega)
+  unfold w weight
+  omega
+
+theorem adjacent (H : Nat → Nat) (x y : Int) (k : Nat)
+    (lx : level H x.natAbs = k) (ly : level H y.natAbs = k)
+    (px : x%2 = (k:Int)%2) (py : y%2 ≠ x%2) :
+    BandKey.rank (w H) x < BandKey.rank (w H) y := by
+  have p := step H k
+  unfold BandKey.rank w
+  rw [lx,ly]
+  apply Nat.add_lt_add_left
+  have mod : (weight H k % 2 : Nat) = k%2 := by unfold weight; omega
+  rw [mod]
+  have pos : 0 < weight H k := by unfold weight; omega
+  generalize weight H k = n at *
+  cases n with
+  | zero => omega
+  | succ n =>
+    rw [BandKey.key,BandKey.key]
+    have := BandKey.below (k%2) n (x/2)
+    split <;> split <;> omega
+
+def Visit (H : Nat → Nat) (a h : Int) : Prop :=
+  let t := BandKey.rank (w H)
+  t a < t (a+h) ∧ t (a+h) < t (a+2*h) ∧ t (a+2*h) < t (a+3*h)
+
+theorem sample (H : Nat → Nat) (k : Nat) (a h : Int)
+    (ua : a.natAbs < edge H k) (size : 60*(a.natAbs+2) ≤ edge H (k+1))
+    (scale : 3*edge H (k+1) ≤ 8*h.natAbs ∧ 8*h.natAbs ≤ 3*edge H (k+1)+16)
+    (parity : a%2 ≠ (k:Int)%2) (odd : h%2=1) : Visit H a h := by
+  have grow : 7*edge H k < edge H (k+1) := by rw [edge]; omega
+  have lb := locate H (m:=(a+h).natAbs) (k:=k) (by omega) (by omega)
+  have lc := locate H (m:=(a+2*h).natAbs) (k:=k) (by omega) (by omega)
+  have la : level H a.natAbs < k := by
+    apply Nat.lt_of_not_ge
+    intro e
+    have := grows H e
+    have := bounds H a.natAbs
+    omega
+  have ld : k < level H (a+3*h).natAbs := by
+    apply Nat.lt_of_not_ge
+    intro e
+    have := grows H (Nat.succ_le_succ e)
+    have := bounds H (a+3*h).natAbs
+    omega
+  exact ⟨forcedOrder (by omega),adjacent H _ _ k lb lc (by omega) (by omega),
+    forcedOrder (by omega)⟩
+
+theorem survivors (H : Nat → Nat) (a : Int) (M : Nat) :
+    ∃ h : Int, (M:Int) < h ∧ Visit H a h ∧ Visit H a (-h) := by
+  have ge : ∀ k : Nat, k ≤ edge H k := by
+    intro k
+    induction k with
+    | zero => omega
+    | succ k ih => have := step H k; omega
+  let k := 60*(a.natAbs+M+2)+1-a.natAbs%2
+  have p := ge k
+  have q := step H k
+  have odd : a%2 ≠ (k:Int)%2 := by unfold k; omega
+  have big : a.natAbs < edge H k ∧ 60*(a.natAbs+2) ≤ edge H (k+1) ∧
+      60*(M+2) ≤ edge H (k+1) := by unfold k at *; omega
+  let h := 2*((3*(edge H (k+1):Int)+7)/16)+1
+  refine ⟨h,by unfold h; omega,?_,?_⟩
+  · exact sample H k a h big.1 big.2.1 (by unfold h; omega) odd (by unfold h; omega)
+  · exact sample H k a (-h) big.1 big.2.1 (by unfold h; omega) odd (by unfold h; omega)
+
+#print axioms survivors
 end Erdos195.Shell
