@@ -29,6 +29,8 @@ jobs:
       - name: Exact arithmetic
         run: |
           python3 -B checkAdditive.py
+          python3 -B checkQuarter.py
+          python3 -B checkSharp.py
           python3 -B checkSixPins.py
           python3 -B checkWeightedPins.py
           python3 -B checkNine.py
