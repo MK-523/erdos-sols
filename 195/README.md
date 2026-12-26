@@ -32,7 +32,9 @@ There is an [exact test for interleaving two ray orders](Merge.md). Each progres
 
 For [reflected ray orders](Mirror.md) it suffices to try adjacent reflected pairs. A [kernel-checked certificate and dilation argument](prefix/README.md) force at least $\lfloor n/60000\rfloor$ disjoint inversions across every radial cutoff $n$ in this model. The finite core rules out taking the 69 nearest pairs as the first 69 pairs, even when their order is free.
 
-The [parity obstruction](Split.md) forces an **odd-step** progression in consecutive mixed blocks under the stated coverage assumption. It needs only one parity comparison in each block, with independently chosen preferences and unrestricted orders within both parities. [Orbit.lean](Orbit.lean) also verifies that in the sublinear construction every starting value has arbitrarily large surviving steps $u3^j$ for every fixed odd signed $u$. See [what survives](Orbit.md).
+The [parity obstruction](Split.md) forces an **odd-step** progression in consecutive mixed blocks under the stated coverage assumption. It needs only one parity comparison in each block, with independently chosen preferences and unrestricted orders within both parities. [Quadratic.lean](Quadratic.lean) gives a [quantitative extension](Quadratic.md) to arbitrary interleavings. For every positive $m$, at sufficiently remote cutoffs the total of reversed parity comparisons in both windows and ordered odd-step progressions in the indicated box is at least $m^2$.
+
+[Orbit.lean](Orbit.lean) also verifies that in the sublinear construction every starting value has arbitrarily large surviving steps $u3^j$ for every fixed odd signed $u$. See [what survives](Orbit.md).
 
 The [record obstruction](Record.md) shows why a single common binary order cannot be used to complete every finite prefix. A method requiring only selected prefixes to be safe remains possible. The [reflection theorem](Reflection.md) forces many ordered triples at two prescribed types of centers.
 
