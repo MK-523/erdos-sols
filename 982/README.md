@@ -17,11 +17,31 @@ Write $D(p)$ for the number of distinct positive distances from $p$ to a finite 
 
 The formal result of [Yüksel](https://github.com/dorukyksl/erdos-982-lean/tree/26f26faceb5fce13354a0d599af9984e192d88c6) uses the coefficient $0.41525$. The stronger coefficient proposed here requires independent review. A [separate research draft](https://hexagonmath.org/2612.03846v3) proposes the full bound for sufficiently large polygons. Its asymptotic arguments are not used here.
 
+## Necessary conditions for a counterexample
+
+* [Two nearby pins](TwoPins.md) and [the four-step test](FourSteps.md) give local criteria using the order of distances. In a hypothetical 22-gon at least eight directed lists must have a weak decrease among their first nine entries. [An example](Bisectors.md#why-the-existence-of-decreases-alone-is-insufficient) explains why a decrease alone says little.
+* [Farthest targets](Farthest.md) gives a count of vertices that never occur as farthest targets. The note also constructs an abstract metric satisfying the strict crossing inequalities with only nine different distances at its best pin for order 22. This example cannot be a convex planar polygon.
+* [Eight consecutive positions](Windows.md) uses [a 4,760-pattern certificate](checkWindows.py) to force dispersed repeated distances. Its [annulus application](WiderAnnulus.md) reaches the sharp target for squared radial width at most $2s^2$ when $n\ge22$, $3s^2$ when $n\ge50$, and $3.4s^2$ when $n\ge120$.
+
 ## Verification
 
-Run `python3 -B checkAdditive.py` with Python 3.9 or newer in this directory. It checks the two finite count expansions, the initial inequalities, all 32 quadratic branches and 319 closed rectangles. The [preceding computation](check4155.py) uses 316 leaves without the additive correction. The [earlier 0.4154 argument](Uniform4154.md) is retained for comparison.
+Run the following commands in this directory with Python 3.9 or newer and Lean 4.33.1. Mathlib is pinned in [lakefile.toml](lakefile.toml).
 
-The Lean files were tested with Lean 4.33.1 and Mathlib. [Coordinate.lean](Coordinate.lean) proves the special case below from its stated geometric hypotheses. The general argument has a different verification scope. [Coupled.lean](Coupled.lean) derives (6) from charging assumptions in the base argument. [Unequal.lean](Unequal.lean) derives (8) and the two alternatives. [Rectangle.lean](Rectangle.lean) bounds each polynomial on a rectangle. [Certificate.lean](Certificate.lean) checks the 319 leaves by kernel reduction. The full deduction from convex position has not been formalized.
+```sh
+python3 -B checkAdditive.py
+python3 -B checkWindows.py
+lake update
+lake build
+```
+
+The [nine-module replay](https://github.com/MK-523/erdos-sols/actions/runs/51898348155) passed. The geometric input to the general bound is still a written argument. The following list identifies what Lean proves.
+
+* [Coordinate.lean](Coordinate.lean) proves the special case below for actual finite subsets of the Euclidean plane.
+* [Coupled.lean](Coupled.lean) and [Finite.lean](Finite.lean) derive the coupled estimate from row and chord counts, check the finite corrections, and prove the support cutoff.
+* [Unequal.lean](Unequal.lean) proves the unequal-arm estimate. [Rectangle.lean](Rectangle.lean), [Certificate.lean](Certificate.lean) and [Long.lean](Long.lean) exclude the real long case with the restricted form of (7), using 319 closed rectangles.
+* [Simple.lean](Simple.lean) and [Short.lean](Short.lean) check the initial quadratic reductions and exclude all 32 alternatives in the remaining case from their stated inequalities.
+
+The [preceding computation](check4155.py) uses 316 leaves without the additive correction. The [earlier 0.4154 argument](Uniform4154.md) is retained for comparison.
 
 ## A two-coordinate criterion
 
