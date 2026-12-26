@@ -4,6 +4,7 @@
 
 ## Proposed results for part (i)
 
+* **[More than seven twentieths](SevenTwentieths.md)** gives $D(P)>7n/20$ and $D(P)\ge405n/1157$ for every $n\ge4$. This combines the estimates below, [a matching argument](Radius.md), and a 143-record certificate. [The small cases](Small.md) give a second way to handle orders 20 and 23.
 * [An affine bound](Tail.md) gives $D(P)>0.35032n-0.326$ for $n\ge2$. Start here for notation, prior work, the two energy bounds and the certificate method.
 * [A finite reduction](Finite.md) gives $D(P)\ge8n/23$ for $n\ge4$, then [a bounded-order argument](Through100.md) gives $D(P)>0.35n$ for $4\le n\le100$.
 * [The integral degree refinement](Integer.md) gives $D(P)>0.349n$ for every $n\ge4$.
@@ -19,7 +20,9 @@ Run the following from this folder with Python 3.10 or later, using the standard
 ```sh
 python3 check_tail.py
 python3 check_finite.py
+python3 check_23.py
 python3 check_100.py
+python3 check_35.py
 python3 check_coverage.py
 python3 check_h8.py
 ```
