@@ -13,8 +13,8 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Bounded integer results
 
-* [Disjoint minimal zero-sum subsets](SmallMaximum/Disjoint.md) gives full distinctness without any size cutoff. The proof also covers some overlapping families.
-* [Small maximum size](SmallMaximum/Restricted.md) gives full distinctness when $n\ge24H$. No restrictions on the gaps between sizes are needed.
+* [Disjoint minimal zero-sum subsets](SmallMaximum/Disjoint.md) gives full distinctness without any size cutoff. [Lean verifies the full disjoint case](SmallMaximum/Formal/) from the input assumptions. The written argument also covers some overlapping families.
+* [Small maximum size](SmallMaximum/Restricted.md) gives full distinctness when $n\ge24H$. No restrictions on the gaps between sizes are needed. [A wider band](SmallMaximum/Slack.md) allows $n\ge3H$ under an additional bound on the magnitudes.
 * [Near-quadratic bound](Lengths/NearQuadratic.md) gives full distinctness when $n\ge(t+2)^2\exp(C\sqrt{\log(t+2)})$ for an absolute constant $C$. It also treats $t$ arbitrary prescribed lengths. The [simpler proof](Lengths/Lengths.md) gives an explicit degree-9 polynomial threshold.
 * [One possible size](OneSize/OneLength.md) and [separated sizes](OneSize/SeparatedSizes.md) cover any cardinality if consecutive possible sizes differ by more than the smallest size $g$. Some equality cases also work. [Two disjoint zero sets](OneSize/TwoEnds.md) covers the case of sizes $g,2g$ for $n\ge4g+3$.
 * [Positive extras](PositiveExtras/) covers paired labels with additional positive steps of total above the largest pair. The offset construction gives further families for smaller totals.
@@ -27,6 +27,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Verification
 
+* [Formal](SmallMaximum/Formal/) contains a complete Lean proof for pairwise disjoint minimal zero-sum subsets. Run `./check.sh` there with Lean 4.33.1.
 * [PositiveExtras](PositiveExtras/) includes the complete Lean proof of the exterior construction for paired sets.
 * [SmallMaximum](SmallMaximum/), [Lengths](Lengths/) and [TwoEnds](TwoEnds/) include selected Lean lemmas, Python implementations or finite tests. Run the check script in each directory with Lean 4.33.1 and Python 3. The direct group calculation also uses Node.js.
 * [OneSize](OneSize/) includes exact integer coefficient calculations and bounded path checks. [Flow](Flow/) includes exact numerical checks on the modular inequalities.

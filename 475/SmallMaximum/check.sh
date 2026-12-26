@@ -9,3 +9,4 @@ python3 -B Short.py
 node Group.js
 python3 -B Short.py --restricted
 python3 -B Disjoint.py
+./Formal/check.sh

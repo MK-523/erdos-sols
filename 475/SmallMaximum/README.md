@@ -8,6 +8,8 @@
 
 ## Checks
 
+The [complete formal proof](Formal/) of the disjoint minimal cycle result derives the needed decomposition in Lean. This part has no size cutoff.
+
 Run `./check.sh` with Lean 4.33.1, Python 3 and Node.js. The LEAN environment variable can specify the Lean executable. Python assertions must be enabled.
 
 * [Disjoint.py](Disjoint.py) verifies 6,087 orders in a small integer box. See [disjoint.log](disjoint.log).

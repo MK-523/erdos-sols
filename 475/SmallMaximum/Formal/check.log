@@ -1,0 +1,17 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking Band.lean
+Checking Balance.lean
+'S475.Oriented.perm' depends on axioms: [propext]
+'S475.Oriented.total' depends on axioms: [propext, Quot.sound]
+'S475.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S475.exists_balanced_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S475.orient_with_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Join.lean
+Checking Separate.lean
+'S475.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S475.joinedSimple' depends on axioms: [propext, Quot.sound]
+'S475.separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Cycles.lean
+'S475.disjointCycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Disjoint.lean
+'S475.disjoint_minima_solved' depends on axioms: [propext, Classical.choice, Quot.sound]

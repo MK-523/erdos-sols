@@ -4,6 +4,8 @@ Let $U$ consist of distinct nonzero integers in $[-m-s,m]$, of total $s>0$, with
 
 **Theorem.** If the minimal zero-sum subsets are pairwise disjoint, there is a permutation with all vertices including zero distinct in $[-m,m+s]$. There is no lower bound on $n$ relative to the zero-sum subset sizes.
 
+[The Lean proof](Formal/Disjoint.lean) starts with the pairwise-disjointness hypothesis and constructs the decomposition. [Replay instructions](Formal/) are included.
+
 Every nonempty zero-sum set is a union of minimal ones. Indeed, remove an inclusion-minimal nonempty zero-sum subset and repeat on the zero-sum remainder until it is empty. Enumerate the minimal sets as $C_1,\ldots,C_r$ and put
 $$
  T=U\setminus\bigcup_i C_i .
