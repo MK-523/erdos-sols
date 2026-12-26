@@ -50,6 +50,50 @@ struct Safety{
    if(pc(threat)>1)bad=true;
  }
 };
+// Temporary pair reservations. Ignore all targets containing both members,
+// grant single appearances to Alice, and apply the potential to the rest.
+struct Slim {
+ U a[480]; int n=0;
+ Slim(U r,U b,const vector<U>& extra){
+   for(U t:five)if(!(t&b))a[n++]=t&~r;
+   for(U t:extra)if(!(t&b))a[n++]=t&~r;
+ }
+ bool trim(){
+   for(int i=0;i<n;i++)if(!a[i])return false;
+   for(int i=0;i<n;i++)if(a[i]&&pc(a[i])<=4)
+     for(int j=0;j<n;j++)if(j!=i&&(a[j]&a[i])==a[i])a[j]=0;
+   int k=0; for(int j=0;j<n;j++)if(a[j])a[k++]=a[j]; n=k;return true;
+ }
+ bool test(bool alice,int *bound=nullptr,int *reply=nullptr){
+   U frozen=0;
+   if(reply)*reply=-1;
+   for(int pass=0;pass<=10;pass++){
+     if(!trim())return false;
+     int p=0,g[E]={},s[E][E]={}; U threat=0;
+     for(int k=0;k<n;k++){
+       U t=a[k]; int w=1024>>pc(t);p+=w;
+       if(!(t&(t-1)))threat|=t;
+       for(U z=t;z;z&=z-1){int i=ix(z);g[i]+=w;
+         for(U v=z&(z-1);v;v&=v-1)s[i][ix(v)]+=w;
+       }
+     }
+     if(pc(threat)>1 || (alice&&threat))return false;
+     int high=int(max_element(g,g+E)-g);
+     if(!pass&&reply)*reply=threat?ix(threat):high;
+     if(p+(alice?g[high]:0)<1024)return true;
+     if(bound)for(int i=0;i<E;i++)if(!(frozen&bit(i)))bound[i]=min(bound[i],p+g[i]);
+     int gain=0;U pair=0;
+     for(int i=0;i<E;i++)if(g[i])for(int j=i+1;j<E;j++){
+       int d=3*s[i][j]-g[i]-g[j];if(d>gain)gain=d,pair=bit(i)|bit(j);
+     }
+     if(!gain)return false;
+     frozen|=pair;int m=0;
+     for(int k=0;k<n;k++)if((a[k]&pair)!=pair)a[m++]=a[k]&~pair;
+     n=m;
+   }
+   return false;
+ }
+};
 struct Moves{
  int key[E]={};
  U opt=0;
@@ -115,17 +159,18 @@ struct Solver{
    Safety h(r,b,extra);
    if(h.bad||h.threat)return false;
    if(h.p+h.h<1024)return true;
+   int lb[E]; fill(lb,lb+E,1000000);
+   if(Slim(r,b,extra).test(true,lb))return true;
    if(!d)return false;
    Moves red;red.opt=F&~(r|b);
    for(int i=0;i<E;i++)red.key[i]=h.g[i];
    while(red.opt){
      int i=red.take();
      if(h.p+h.g[i]<1024)break;
-     U a=r|bit(i);
-     Safety k(a,b,extra);
-     if(k.bad||!k.h)return false;
-     U x=k.threat?k.threat:bit(k.high);
-     if(!guard(a,b|x,d-1))return false;
+     if(lb[i]<1024)continue;
+     U a=r|bit(i); int j;
+     if(Slim(a,b,extra).test(false,nullptr,&j))continue;
+     if(j<0||((a|b)&bit(j))||!guard(a,b|bit(j),d-1))return false;
    }
    return true;
  }
@@ -168,7 +213,7 @@ struct Solver{
      if(d>4&&!b&&tried>10)break;
      Moves red;red.opt=F&~(r|c);
      for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
-     bool ok=true;
+     bool ok=red.opt!=0;
      while(red.opt){
        int j=red.take();U y=bit(j);
        if((g.now&~y)&&h.p-h.g[i]+h.g[j]+2*h.h<1024)continue;
@@ -218,6 +263,50 @@ struct Safety{
    for(U t:extra)add(t,a,b);
    for(int i=0;i<E;i++)if(g[i]>h)h=g[i],high=i;
    if(pc(threat)>1)bad=true;
+ }
+};
+// Temporary pair reservations. Ignore all targets containing both members,
+// grant single appearances to Alice, and apply the potential to the rest.
+struct Slim {
+ U a[480]; int n=0;
+ Slim(U r,U b,const vector<U>& extra){
+   for(U t:five)if(!(t&b))a[n++]=t&~r;
+   for(U t:extra)if(!(t&b))a[n++]=t&~r;
+ }
+ bool trim(){
+   for(int i=0;i<n;i++)if(!a[i])return false;
+   for(int i=0;i<n;i++)if(a[i]&&pc(a[i])<=4)
+     for(int j=0;j<n;j++)if(j!=i&&(a[j]&a[i])==a[i])a[j]=0;
+   int k=0; for(int j=0;j<n;j++)if(a[j])a[k++]=a[j]; n=k;return true;
+ }
+ bool test(bool alice,int *bound=nullptr,int *reply=nullptr){
+   U frozen=0;
+   if(reply)*reply=-1;
+   for(int pass=0;pass<=10;pass++){
+     if(!trim())return false;
+     int p=0,g[E]={},s[E][E]={}; U threat=0;
+     for(int k=0;k<n;k++){
+       U t=a[k]; int w=1024>>pc(t);p+=w;
+       if(!(t&(t-1)))threat|=t;
+       for(U z=t;z;z&=z-1){int i=ix(z);g[i]+=w;
+         for(U v=z&(z-1);v;v&=v-1)s[i][ix(v)]+=w;
+       }
+     }
+     if(pc(threat)>1 || (alice&&threat))return false;
+     int high=int(max_element(g,g+E)-g);
+     if(!pass&&reply)*reply=threat?ix(threat):high;
+     if(p+(alice?g[high]:0)<1024)return true;
+     if(bound)for(int i=0;i<E;i++)if(!(frozen&bit(i)))bound[i]=min(bound[i],p+g[i]);
+     int gain=0;U pair=0;
+     for(int i=0;i<E;i++)if(g[i])for(int j=i+1;j<E;j++){
+       int d=3*s[i][j]-g[i]-g[j];if(d>gain)gain=d,pair=bit(i)|bit(j);
+     }
+     if(!gain)return false;
+     frozen|=pair;int m=0;
+     for(int k=0;k<n;k++)if((a[k]&pair)!=pair)a[m++]=a[k]&~pair;
+     n=m;
+   }
+   return false;
  }
 };
 struct Moves{
@@ -284,17 +373,18 @@ struct Solver{
    Safety h(r,b,extra);
    if(h.bad||h.threat)return false;
    if(h.p+h.h<1024)return true;
+   int lb[E]; fill(lb,lb+E,1000000);
+   if(Slim(r,b,extra).test(true,lb))return true;
    if(!d)return false;
    Moves red;red.opt=allowed&~(r|b);
    for(int i=0;i<E;i++)red.key[i]=h.g[i];
    while(red.opt){
      int i=red.take();
      if(h.p+h.g[i]<1024)break;
-     U a=r|bit(i);
-     Safety k(a,b,extra);
-     if(k.bad||!k.h)return false;
-     U x=k.threat?k.threat:bit(k.high);
-     if(!guard(a,b|x,d-1))return false;
+     if(lb[i]<1024)continue;
+     U a=r|bit(i); int j;
+     if(Slim(a,b,extra).test(false,nullptr,&j))continue;
+     if(j<0||((a|b)&bit(j))||!guard(a,b|bit(j),d-1))return false;
    }
    return true;
  }
@@ -337,7 +427,7 @@ struct Solver{
      if(d>4&&!b&&tried>30)break;
      Moves red;red.opt=allowed&~(r|c);
      for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
-     bool ok=true;
+     bool ok=red.opt!=0;
      while(red.opt){
        int j=red.take();U y=bit(j);
        if((g.now&~y)&&h.p-h.g[i]+h.g[j]+2*h.h<1024)continue;
@@ -351,118 +441,27 @@ struct Solver{
 
 }
 
-using State=tuple<U,int,int>;
-// Degree refinement. Sorting can miss isomorphisms but compares full graphs.
-State normal(U r,int Y,int S){
- int a[10]={},b[10]={},q[10],p[10]={};
- for(U m=r;m;m&=m-1){int e=ix(m);a[v[e]]|=1<<w[e];a[w[e]]|=1<<v[e];}
- for(int i=0;i<N;i++){
-    q[i]=i;b[i]=((Y>>i&1)*2+(S>>i&1))*1000+100*pc(a[i]&Y)+10*pc(a[i]&S)+pc(a[i]);
- }
- for(int i=0;i<N;i++){
-   p[i]=100000*b[i];for(int m=a[i];m;m&=m-1)p[i]+=b[ix(m)];
- }
- stable_sort(q,q+N,[&](int i,int j){return p[i]>p[j];});
- U z=0;int W=0,D=0;
- for(int i=0;i<N;i++){
-   if(Y>>q[i]&1)W|=1<<i;
-   if(S>>q[i]&1)D|=1<<i;
-   for(int j=0;j<i;j++)if(a[q[i]]>>q[j]&1)z|=bit(I[i][j]);
- }
- return {z,W,D};
-}
-int cutoff=40000,phaseLimit=7;
-long long total=0,hard=0,gs=0;
-struct Stats{int tried=0,ok=0,tmo=0,dead=0;long long used=0;};
-Stats stats[11][12];
-void report(){
- printf("seconds %.2f calls %lld guards %lld skipped %lld\n",double(clock())/CLOCKS_PER_SEC,total,gs,hard);
- for(int t=0;t<=10;t++)for(int j=0;j<=11;j++){
-    Stats s=stats[t][j];if(s.tried)printf("Y%d red%d cases %d ok %d budget %d unresolved %d calls %lld\n",t,j,s.tried,s.ok,s.tmo,s.dead,s.used);
- }
- fflush(stdout);
-}
-
-map<State,bool> memo;
-int mode=0,shift=0;
-long long limit=105000000;
-bool solve(State key){
- auto [r,Y,S]=key;
- int t=pc(Y);
- if(total>limit)return false;
- auto it=memo.find(key);if(it!=memo.end())return it->second;
- auto out=[&](bool ok){
-    if(!ok&&total<=limit&&hard++<300)
-       printf("fail Y=%d S=%d R=%llu calls=%lld\n",Y,S,(unsigned long long)r,total);
-    memo[key]=ok;
-    return ok;
- };
- Stats&s=stats[t][pc(r)];s.tried++;
- if(t==1&&pc(S)==2&&shift)return out(solve(normal(3,1,0)));
- auto test=[&](int d,int budget,int variety,int guards){
-    Solver a(Y,S,budget);a.first=variety;a.guardLimit=guards;
-    bool ok=a.bob(r,0,d);
-    if(a.calls>a.budget)s.tmo++;
-    s.used+=a.calls;total+=a.calls;gs+=a.guards;
-    if(ok)s.ok++;
-    return ok;
- };
- if(t>=5){
-   if(test(4,cutoff,0,2400))return out(true);
-   if(test(5,t==5?cutoff:2*cutoff,1,400))return out(true);
- }
- vector<pair<int,int>> opts;
- for(int i=0;i<10;i++)if(!((Y|S)>>i&1)){
-   int cost=0;
-   for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))
-     cost+=((mode&&t<5)?10:-10)+100*(Y>>k&1)+(S>>k&1);
-   opts.emplace_back(cost,i);
- }
- sort(opts.begin(),opts.end());
- if(t>=6 && (opts.empty()||t>=phaseLimit)){
-   if(test(4,4*cutoff,0,4*cutoff)||test(5,4*cutoff,0,3*cutoff)||test(6,5*cutoff,1,2*cutoff))return out(true);
- }
- if(t>=6){
-    for(int d=5;d<=6;d++){
-      Whole::Solver a(Y,S,30000);
-      a.guardLimit=2300;
-      bool ok=a.bob(r,0,d);
-      total+=a.calls;gs+=a.guards;s.used+=a.calls;
-      if(ok){s.ok++;return out(true);}
-    }
- }
- if(t<phaseLimit){
-  for(auto [cost,i]:opts){
-    int B=Y|(1<<i);
-    vector<pair<int,State>> children;
-    for(int k=0;k<10;k++)if(!((B|S)>>k&1))children.emplace_back(-1,normal(r,B,S|(1<<k)));
-    for(U z=F^r;z;z&=z-1){
-      int j=ix(z);
-      int priority=10*pc(B&sm[j]);
-      for(U h=r;h;h&=h-1)priority+=pc(sm[ix(h)]&sm[j]);
-      children.emplace_back(priority,normal(r|(z&-z),B,S));
-    }
-    sort(children.rbegin(),children.rend());
-    children.erase(unique(children.begin(),children.end()),children.end());
-    bool ok=true;
-    for(auto &k:children)if(!solve(k.second)){ok=false;break;}
-    if(ok)return out(true);
-    if(total>limit)return false;
-  }
- }
- if(t>=5 && !opts.empty() && t<phaseLimit){
-   if(test(4,6*cutoff,0,6*cutoff)||test(5,6*cutoff,1,6*cutoff))return out(true);
- }
- s.dead++;
- out(false);return memo[key]=true;
-}
-int main(int argc,char**argv){
+// Positions selected to exercise several different types of dense red play.
+int main(){
  init();Whole::init();
- if(argc>1)cutoff=atoi(argv[1]);
- if(argc>2)phaseLimit=atoi(argv[2]);
- if(argc>3)shift=atoi(argv[3]);
- if(argc>4)mode=atoi(argv[4]);
- bool won=solve({0,0,1});
- printf("SURVEY %d elapsed %.2f states %zu\n",won,double(clock())/CLOCKS_PER_SEC,memo.size());
- report();
+ const U examples[]={268435519ULL,268469323ULL,268436559ULL,268502091ULL,
+ 68987913291ULL,270533707ULL,805307467ULL,137707390027ULL,17448305739ULL,
+ 272630859ULL,4398314947659ULL,402654283ULL,17592454480971ULL,34628174923ULL,
+ 8796361458763ULL,268435551ULL,268437583ULL,268436047ULL,268443727ULL,
+ 269484111ULL,68987912271ULL};
+ int total=0;
+ for(U r:examples){
+   bool ok=false;int calls=0,guards=0,depth=4;
+   for(int d=4;d<=6;d++){
+     Solver s(127,128,360000);
+     s.guardLimit=30000;
+     ok=s.bob(r,0,d);calls+=s.calls;guards+=s.guards;depth=d;
+     if(ok)break;
+   }
+   total+=ok;
+   printf("case %llu success %d depth %d calls %d guards %d time %.1f\n",
+     (unsigned long long)r,ok,depth,calls,guards,double(clock())/CLOCKS_PER_SEC);
+   fflush(stdout);
+ }
+ printf("positions solved %d of %zu\n",total,sizeof(examples)/sizeof(*examples));
 }
