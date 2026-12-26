@@ -97,7 +97,7 @@ $$
 $$
 whereas $M^4/q>M^2/(2d)$. This proves (2).
 
-**Correction to the proposed finishing step.** The unrestricted estimate for all dense increasing lists is false. The [odd-number example](Squares.md) has square prefix marks. Its $L(h)$ is at least a constant times $M^2\log M$ for every nonzero shift. It already has collisions, so it does not affect the packing theorem.
+**Correction to the proposed finishing step.** The unrestricted estimate for all dense increasing lists is false. The [odd-number example](Squares.md) has square prefix marks. Its $L(h)$ is at least a constant times $M^2\log M$ for every nonzero shift. It already has collisions, so it does not affect the packing theorem. [A stronger construction](SmallExcess.md) rules out even the relaxation $R(0)\le(2+\varepsilon)M^2$ with any fixed positive $\varepsilon$ independent of the density parameter $d$.
 
 **What would finish the problem.** It suffices to consider lists with $R(0)\le2M^2$. For each fixed $d$, show that every sufficiently large strictly increasing list satisfying this extra bound and $dm>n$ admits a single shift $h$ of order at least $8d$ for which $L(h)\le M^2/(128d^2)$. Every valid list meets the added energy condition. The packing theorem would give a contradiction. This restricted estimate is unproved.
 
