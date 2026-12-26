@@ -1,10 +1,11 @@
-# Integer improvements at nine orders
+# Integer improvements at selected orders
 
 Let $D$ be the largest number of distinct positive distances seen from a vertex of a strictly convex planar $n$-gon. This note gives the following proposed lower bounds. The third column evaluates the [general estimate](Piecewise.md) at the same orders. The proof below uses only the geometric and counting inputs, so an error in the continuous optimization in that proof would not by itself affect this calculation.
 
 | $n$ | Integer lower bound | $\lceil .4157n-1/4\rceil$ | Conjectured $\lfloor n/2\rfloor$ |
 | ---: | ---: | ---: | ---: |
 | 22 | 10 | 9 | 11 |
+| 24 | 11 | 10 | 12 |
 | 27 | 12 | 11 | 13 |
 | 34 | 15 | 14 | 17 |
 | 39 | 17 | 16 | 19 |
@@ -13,8 +14,10 @@ Let $D$ be the largest number of distinct positive distances seen from a vertex 
 | 63 | 27 | 26 | 31 |
 | 75 | 32 | 31 | 37 |
 | 92 | 39 | 38 | 46 |
+| 104 | 44 | 43 | 52 |
+| 116 | 49 | 48 | 58 |
 
-There is also a [short hand proof at order 22](TwentyTwo.md). To replay all nine certificates, run `python3 -B checkOrders.py` with Python 3.9 or later and assertions enabled. The [checker](checkOrders.py) uses integers throughout.
+There is also a [short hand proof at order 22](TwentyTwo.md). To replay the certificates, run `python3 -B checkOrders.py` with Python 3.9 or later and assertions enabled. Order 24 also requires Node.js for [the rank calculation](TwentyFour.md), which justifies the additional three units of charge and two excluded profiles used at that order. The [checker](checkOrders.py) uses integers throughout.
 
 ## Geometry and notation
 
@@ -113,8 +116,10 @@ $$
 
 Indeed every cross chord between the two selected suffixes contributes to one of their $m_i$ counts. The two budgets are distinct. This adds no extra charge to the budget at $X$.
 
+The checker repeats the suffix test on the whole radius block, independently of the one on the exclusive block. Use $W$ rows at $Y$ and $w$ at $Z$, always with cutoffs $b,a$, respectively. The initial outside indices are unchanged because the numbers of vertices before $X$ are still $v,V$. These observers remain outside the opposite support by the near-arm description. Their assigned lengths are all below $2b_X/3$, so later targets outside the near set of $X$ cannot realize them.
+
 ## Exhaustion and limits
 
-The checker enumerates all arm pairs surviving the baseline (1). Let $H$ be the largest near count among them. Then $v+V\ge n-1-2H$, and for any choice of $v,V$ we must have $Y_0\ge n-1-v-V-H$ and $Z_0\ge n-1-v-V-Y_0$. These bounds explain the loop starts. Test each possible overlap and arc length, both long flags, and all widths $v\le w\le a,V\le W\le b$. Any feasible configuration would survive (1), the assignment tests and (2), reaching the explicit failure instruction in the checker. None does at the nine orders listed. This proves the claimed improvements conditional on the stated geometric inputs and the integer replay.
+The checker enumerates all arm pairs surviving the baseline (1). Let $H$ be the largest near count among them. Then $v+V\ge n-1-2H$, and for any choice of $v,V$ we must have $Y_0\ge n-1-v-V-H$ and $Z_0\ge n-1-v-V-Y_0$. These bounds explain the loop starts. Test each possible overlap and arc length, both long flags, and all widths $v\le w\le a,V\le W\le b$. Any feasible configuration would survive (1), the assignment tests and (2), reaching the explicit failure instruction in the checker. None does at the orders listed. This proves the claimed improvements conditional on the stated geometric inputs and the integer replay.
 
 This argument is a relaxation of geometric realizability. For example at order 22 with $K=10$, take $(a,b)=(0,0)$, $(c,d)=(3,2)$, $(e,f)=(7,7)$ and $j=k=h=0$. Take $Y$ short and $Z$ long. There are no noncentral near rows at $X$. The near counts are $1,6,15$, and the arcs have lengths $4,8,10$. The $Y,Z$ slacks are $31,2$, and (2) is vacuous. Hence these particular inequalities alone cannot exclude the last value $K=10$. The scalar data give no construction of a polygon.
