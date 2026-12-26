@@ -43,9 +43,9 @@ private theorem not_core (y z : Fin n) (b : Finset (Edge n)) :
 
 /-- Once all root edges are taken, at least n−1−t red moves have been
 spent at the root and cannot occupy any of the edges in the core. -/
-private theorem start_finish (hn : 12 ≤ n) (hy : Finish y)
+private theorem start_finish {lag : ℕ} (hn : 11 + lag ≤ n) (hy : Finish y)
     (legal : r ∪ b ⊆ boardEdges n) (hd : Disjoint r b) (star : StarOnly y b)
-    (bal : r.card ≤ b.card + 1)
+    (bal : r.card ≤ b.card + lag)
     (full : ∀ z, z ≠ y → s(y,z) ∉ remaining r b) :
     Force (remaining r b).card true (remaining r b) (fun u _ => HasRoot y (b ∪ u)) := by
   have off : Disjoint (cliqueEdges (neighbors y b)) b := by
@@ -94,14 +94,15 @@ private theorem start_finish (hn : 12 ≤ n) (hy : Finish y)
   rw [card_union_of_disjoint apart,lc] at bound
   exact hy r b legal hd off (by omega) (by omega)
 
-private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool}
+/-- The move count lag is 0 when blue starts and 1 when red starts. -/
+private theorem play_star {lag : ℕ} (hn : 11 + lag ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool}
     (size : (remaining r b).card = k) (legal : r ∪ b ⊆ boardEdges n)
     (hd : Disjoint r b) (star : StarOnly y b)
-    (bal : r.card = b.card + if turn then 1 else 0) :
+    (bal : r.card + (if turn then 0 else 1) = b.card + lag) :
     Force k turn (remaining r b) (fun u _ => HasRoot y (b ∪ u)) := by
   induction k generalizing r b turn with
   | zero =>
-    have limit : r.card ≤ b.card + 1 := by cases turn <;> simp at bal <;> omega
+    have limit : r.card ≤ b.card + lag := by omega
     have w := start_finish hn hy legal hd star limit (by
       intro z _
       rw [card_eq_zero.mp size]
@@ -125,8 +126,7 @@ private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool
         rw [after_red,card_erase_of_mem hx,size,Nat.add_sub_cancel]
       rw [←after_red]
       apply ih (turn := true) sz leg (disjoint_insert_left.mpr ⟨hb,hd⟩) star
-      simp only [card_insert_of_notMem hr]
-      simpa using bal
+      simpa [card_insert_of_notMem hr] using bal
     | true =>
       by_cases free : ∃ z, z ≠ y ∧ s(y,z) ∈ remaining r b
       · obtain ⟨z,hz,hx⟩ := free
@@ -146,7 +146,9 @@ private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool
           · exact ⟨z,hz,rfl⟩
           exact star e he
         have w := ih (turn := false) sz leg (disjoint_insert_right.mpr ⟨hr,hd⟩) star'
-          (by simpa [card_insert_of_notMem hb] using bal)
+          (by
+            simp [card_insert_of_notMem hb] at bal ⊢
+            omega)
         rw [Force]
         refine ⟨s(y,z),hx,?_⟩
         change Force k false ((remaining r b).erase s(y,z))
@@ -160,7 +162,14 @@ private theorem play_star (hn : 12 ≤ n) (hy : Finish y) {k : ℕ} {turn : Bool
 playing second, given the finishing strategy on the blue neighbors. -/
 theorem can_build (hn : 12 ≤ n) (hy : Finish y) :
     Force (boardEdges n).card false (boardEdges n) (fun b _ => HasRoot y b) := by
-  have w := play_star (r := ∅) (b := ∅) (turn := false) hn hy rfl
+  have w := play_star (r := ∅) (b := ∅) (turn := false) (lag := 1) hn hy rfl
+    (by simp) (by simp) (by simp [StarOnly]) (by simp)
+  simpa only [remaining,empty_union,sdiff_empty] using w
+
+/-- Starting the same strategy as first player saves one vertex. -/
+theorem can_build_first (hn : 11 ≤ n) (hy : Finish y) :
+    Force (boardEdges n).card true (boardEdges n) (fun b _ => HasRoot y b) := by
+  have w := play_star (r := ∅) (b := ∅) (turn := true) (lag := 0) hn hy rfl
     (by simp) (by simp) (by simp [StarOnly]) (by simp)
   simpa only [remaining,empty_union,sdiff_empty] using w
 

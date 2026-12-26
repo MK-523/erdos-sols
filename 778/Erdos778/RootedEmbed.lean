@@ -84,23 +84,19 @@ theorem HasRoot.map {a : Finset (Edge n)} (h : HasRoot y a) {f : Fin n → Fin m
     hsub (mem_image.mpr ⟨(i,k),mem_offDiag.mpr ⟨hi,hk',hik⟩,rfl⟩)
   exact mem_image.mpr ⟨s(i,k),mem,Sym2.map_mk _ _ _⟩
 
-/-- The rooted blocking strategy descends along any vertex injection
-sending the small root to the large one. This preserves whose turn it is. -/
-theorem restrict (hn : n ≤ m) {turn : Bool}
-    (hb : Force (boardEdges m).card turn (boardEdges m) (fun _ red => ¬ HasRoot z red)) :
+private theorem image_board {f : Fin n → Fin m} (hf : Function.Injective f) :
+    (boardEdges n).image (Sym2.map f) ⊆ boardEdges m := by
+  intro e he
+  obtain ⟨d,hd,rfl⟩ := mem_image.mp he
+  revert hd
+  refine Sym2.inductionOn d (fun v w => ?_)
+  rw [Sym2.map_mk,Jump.mem_board,Jump.mem_board]
+  exact hf.ne
+
+private theorem restrict_to {f : Fin n → Fin m} (hf : Function.Injective f) (hz : f y = z)
+    {T : Finset (Edge m)} (sub : (boardEdges n).image (Sym2.map f) ⊆ T) {turn : Bool}
+    (hb : Force T.card turn T (fun _ red => ¬ HasRoot z red)) :
     Force (boardEdges n).card turn (boardEdges n) (fun _ red => ¬ HasRoot y red) := by
-  let g : Fin n → Fin m := fun i => ⟨i.val,lt_of_lt_of_le i.isLt hn⟩
-  have hg : Function.Injective g := fun i j he => Fin.ext (congrArg (fun a : Fin m => a.val) he)
-  let f := (⇑(Equiv.swap (g y) z)) ∘ g
-  have hf : Function.Injective f := (Equiv.swap _ _).injective.comp hg
-  have hz : f y = z := Equiv.swap_apply_left _ _
-  have sub : (boardEdges n).image (Sym2.map f) ⊆ boardEdges m := by
-    intro e he
-    obtain ⟨d,hd,rfl⟩ := mem_image.mp he
-    revert hd
-    refine Sym2.inductionOn d (fun v w => ?_)
-    rw [Sym2.map_mk,Jump.mem_board,Jump.mem_board]
-    exact hf.ne
   have h := remove_cells (no_root_favorable z) sub hb
   have hm : Force ((boardEdges n).image (Sym2.map f) ∪ ∅).card turn
       ((boardEdges n).image (Sym2.map f) ∪ ∅) (fun _ red => ¬ HasRoot z red) := by
@@ -113,5 +109,81 @@ theorem restrict (hn : n ≤ m) {turn : Bool}
   intro hroot
   obtain ⟨U,hu,hk,hc⟩ := hroot.map hf hz
   exact ha ⟨U,hu,hk,hc.trans subset_union_left⟩
+
+/-- The rooted blocking strategy descends along any vertex injection
+sending the small root to the large one. This preserves whose turn it is. -/
+theorem restrict (hn : n ≤ m) {turn : Bool}
+    (hb : Force (boardEdges m).card turn (boardEdges m) (fun _ red => ¬ HasRoot z red)) :
+    Force (boardEdges n).card turn (boardEdges n) (fun _ red => ¬ HasRoot y red) := by
+  let g : Fin n → Fin m := fun i => ⟨i.val,lt_of_lt_of_le i.isLt hn⟩
+  have hg : Function.Injective g := fun i j he => Fin.ext (congrArg (fun a : Fin m => a.val) he)
+  let f := (⇑(Equiv.swap (g y) z)) ∘ g
+  have hf : Function.Injective f := (Equiv.swap _ _).injective.comp hg
+  have hz : f y = z := Equiv.swap_apply_left _ _
+  exact restrict_to hf hz (image_board hf) hb
+
+/-- Embed the small board away from one specified non-root vertex. -/
+private theorem avoid_vertex (hn : n + 1 ≤ m) (y : Fin n) {w : Fin m} (hw : z ≠ w) :
+    ∃ f : Fin n → Fin m, Function.Injective f ∧ f y = z ∧ ∀ i, f i ≠ w := by
+  let last : Fin m := ⟨n,hn⟩
+  let g : Fin n → Fin m := fun i => ⟨i.val,lt_trans i.isLt hn⟩
+  have hg : Function.Injective g := fun i j he => Fin.ext (congrArg (fun a : Fin m => a.val) he)
+  let p := Equiv.swap last w
+  have omitW (i : Fin n) : p (g i) ≠ w := by
+    intro he
+    have hl : p last = w := Equiv.swap_apply_left _ _
+    have he' : g i = last := p.injective (he.trans hl.symm)
+    have eq : i.val = n := congrArg (fun a : Fin m => a.val) he'
+    exact Nat.ne_of_lt i.isLt eq
+  let q := Equiv.swap (p (g y)) z
+  have fixed : q w = w := Equiv.swap_apply_of_ne_of_ne (omitW y).symm hw.symm
+  refine ⟨fun i => q (p (g i)),q.injective.comp (p.injective.comp hg),
+    Equiv.swap_apply_left _ _,?_⟩
+  intro i hi
+  exact omitW i (q.injective (hi.trans fixed.symm))
+
+/-- A first-player blocker on m vertices gives a second-player blocker
+on any strictly smaller board. Omit a non-root endpoint of the opening
+edge, so that no edge of the chosen copy has been played yet. -/
+theorem restrict_first (hn : n + 1 ≤ m)
+    (hb : Force (boardEdges m).card true (boardEdges m) (fun _ red => ¬ HasRoot z red)) :
+    Force (boardEdges n).card false (boardEdges n) (fun _ red => ¬ HasRoot y red) := by
+  have hm : 2 ≤ m := by have := y.isLt; omega
+  generalize hs : (boardEdges m).card = k at hb
+  cases k with
+  | zero =>
+    let v : Fin m := ⟨0,by omega⟩
+    let w : Fin m := ⟨1,hm⟩
+    have he : s(v,w) ∈ boardEdges m := Jump.mem_board.mpr (by
+      intro eq
+      have : (0 : ℕ) = 1 := congrArg (fun i : Fin m => i.val) eq
+      contradiction)
+    rw [card_eq_zero.mp hs] at he
+    exact False.elim (notMem_empty _ he)
+  | succ k =>
+    rw [Force] at hb
+    obtain ⟨e,he,hb⟩ := hb
+    have size : ((boardEdges m).erase e).card = k := by
+      rw [card_erase_of_mem he,hs,Nat.add_sub_cancel]
+    rw [← size] at hb
+    revert he hb
+    refine Sym2.inductionOn e (fun u v => ?_)
+    intro he hb
+    have ne := Jump.mem_board.mp he
+    have choice : ∃ w : Fin m, z ≠ w ∧ (w = u ∨ w = v) := by
+      by_cases hz : z = u
+      · exact ⟨v,by rw [hz]; exact ne,Or.inr rfl⟩
+      exact ⟨u,hz,Or.inl rfl⟩
+    obtain ⟨w,hw,hw'⟩ := choice
+    obtain ⟨f,hf,hz,ho⟩ := avoid_vertex hn y hw
+    refine restrict_to hf hz (T := (boardEdges m).erase s(u,v)) ?_ hb
+    intro d hd
+    refine mem_erase.mpr ⟨?_,image_board hf hd⟩
+    obtain ⟨x,_,rfl⟩ := mem_image.mp hd
+    refine Sym2.inductionOn x (fun i j => ?_)
+    rw [Sym2.map_mk,Ne,Sym2.eq_iff]
+    have hi := ho i
+    have hj := ho j
+    grind
 
 end Erdos778.Rooted

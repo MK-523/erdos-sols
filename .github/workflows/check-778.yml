@@ -35,6 +35,8 @@ jobs:
           import Erdos778.RootedEmbed
           #print axioms Erdos778.Rooted.can_build
           #print axioms Erdos778.Rooted.restrict
+          #print axioms Erdos778.Rooted.can_build_first
+          #print axioms Erdos778.Rooted.restrict_first
           EOF
           lake env lean "$RUNNER_TEMP/JumpAudit.lean"
           lake env leanchecker -v Erdos778.RootedEmbed
