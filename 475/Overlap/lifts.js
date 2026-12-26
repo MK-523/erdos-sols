@@ -63,7 +63,7 @@ function check(U,m,s) {
     if(a < -m) continue;
     if(b<0) return 'twoNegative';
     if(a<0 && pos.length>=5 && neg>=4) return 'mixed';
-    if(a>0 && pos.length>=10 && neg>=6) return 'twoPositive';
+    if(a>0 && pos.length>=7 && neg>=6) return 'twoPositive';
   }
   return null;
 }

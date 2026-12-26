@@ -6,9 +6,9 @@ Use the integer notation of [Common.md](Common.md). Thus $M=m+s$, $I=[-m,M]$, th
 
 1. Both distinguished labels lie in $[-m,-1]$.
 2. They are $-\alpha,h$ with $0<\alpha,h\le m$ and $h\ne s$, and $V$ contains at least four positives and three negatives.
-3. They are positive, neither equals $s$, and $V$ contains at least eight positives and six negatives.
+3. They are positive, neither equals $s$, and $V$ contains at least five positives and six negatives.
 
-No linkage of the two labels is required. In particular, every zero-sum subset may choose which of the two it contains.
+No linkage of the two labels is required. Combining these cases with [Total.md](Total.md) gives a single sufficient condition. If two labels of magnitude at most $m$ meet every nonempty zero-sum subset of $U$, at least seven positives and six negatives in $U$ suffice, even if one of those two labels is $s$.
 
 ## Paths between the distinguished steps
 
@@ -49,21 +49,21 @@ The earlier descent need only avoid a single internal height since its last heig
 
 Now suppose $Q>h$. If there is a magnitude $h<B\le h+m$, take $-B$ and apply the crossing lemma. If all magnitudes are at most $h$, order them to avoid cumulative magnitudes $h,h-s$ internally and stop at the first sum above $h$. The overshoot is at most $m$, so use the crossing lemma again. In both cases there are at least four positives left.
 
-In the remaining case take $B>h+m$. Then $h<s$. Use positives until the current height first reaches $B-m$, avoiding $s$. Before reaching that threshold the remaining positive mass exceeds $s+\alpha+Q-B+m\ge M+\alpha$, so there are at least two choices. If a positive $x\ge s$ is available, take it first and reach the threshold immediately. The resulting height is less than $B$ since the last increment is at most $m$, and hence fits in $I$. Use $-B$ and apply the crossing lemma. Either at least three positives remain or all remaining positives are smaller than $s$, precluding its exception. This proves case 2.
+In the remaining case take $B>h+m$. Then $h<s$. Use positives until the current height first reaches $B-m$, avoiding $s$. Before reaching that threshold the remaining positive mass exceeds $s+\alpha+Q-B+m\ge M+\alpha$, so there are at least two choices. If a positive $x\ge s$ is available, take it first and reach the threshold immediately. The resulting height is less than $B$ since the last increment is at most $m$, and hence fits in $I$. Use $-B$ and apply the crossing lemma. Either at least three positives remain or all remaining positives are smaller than $s$, precluding its exception. This proves case 2. Notice that when $Q>h$ the requirement of four positives can be dropped if all positives in the free remainder are below $s$. The two straightforward preparations still leave such a set. The large-jump preparation has sufficient mass by the displayed estimate, and the crossing exception always needs a positive greater than $s$.
 
 ## Two positive ends
 
-Write the end parameters as $h>g>0$, neither equal to $s$. Let $p,q$ count the positives and negatives in $V$, and denote their respective masses by $P,Q$, so $P=s-h-g+Q$. Here $p\ge8$, $q\ge6$.
+Write the end parameters as $h>g>0$, neither equal to $s$. Let $p,q$ count the positives and negatives in $V$, and denote their respective masses by $P,Q$, so $P=s-h-g+Q$. Here $p\ge5$, $q\ge6$.
 
 If $Q\le h+m$, take all negatives from the $h$ end, then all positives. The join is $h-Q$, which cannot equal $s$ since $P>0$. If $h-Q=0$, start at $g$ instead, giving a legal strictly negative join $g-h$. Both runs use the monotone fact.
 
 Suppose $Q>h+m$. If some magnitude is in $(g,g+m]$, use it at the $g$ end and apply the mixed case already proved. Hence all magnitudes are either at most $g$ or above $g+m$. Call the latter large in this section.
 
-If two or more are large, let $B$ be the smallest large magnitude. Then $g<s$ and $Q\ge2B$. We will reach height $B-m$ or higher from $g$ using at most $\lceil p/2\rceil$ positives while avoiding $s$. Put $u=B-m-g>0$. The largest $\lceil p/2\rceil$ positives have sum at least
+If two or more are large, let $B$ be the smallest large magnitude. Then $g<s$. From $g$ use positives until first reaching $B-m$, avoiding $s$. Before the threshold is reached the remaining positive mass exceeds
 $$
-P/2\ge u+(s-h+g+2m)/2>u .
+P-(B-m-g)=s-h+Q-B+m\ge s-h+B+m>m.
 $$
-If their sum is exactly $s-g$, discard the smallest of them. This loses at most $(s-g)/4$, less than the displayed surplus since $h\le m$. Order the selected positives avoiding the cumulative sum $s-g$ and stop as soon as their sum reaches $u$. The resulting height lies in $[B-m,B)$, so after $-B$ we have a legal negative end. At least four positives and three negatives remain, and the mixed case applies with positive end $h$.
+Thus there are always at least two choices, and the landing is below $B$. If a positive is at least $s$, take it first, reaching the threshold immediately. Use $-B$ to get a legal negative end. The other end is $h$ and at least three negative labels remain with total magnitude greater than $h$, since another large magnitude exceeds $m$. Either at least four positives remain or all remaining positives are below $s$. Apply the mixed case with its final observation.
 
 It remains to treat at most one large magnitude. If the largest $q-3$ of the small magnitudes have sum greater than $g$, order them to avoid cumulative sums $g,g-s$ internally and use them from $g$ up to the first sum exceeding $g$. This again leaves a negative end with at least three negatives and all positives unused. Otherwise those $q-3$ small magnitudes have sum at most $g$. There must be one large magnitude $B$, since without one we would have $Q\le qg/(q-3)\le2g\le h+m$.
 
