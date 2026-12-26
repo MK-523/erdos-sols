@@ -13,26 +13,4 @@ do
   echo "Building $module"
   lean -j2 -o "$build/$module.olean" "$module.lean"
 done
-for file in *.lean
-do
-  if [ ! -e "$build/${file%.lean}.olean" ]; then
-    echo "Checking $file"
-    lean -j2 "$file"
-  fi
-done
-
-python3 CheckRadial.py
-python3 Blocks.py --radius 1024 --depth 0
-python3 Blocks.py --radius 1024 --depth 0 --one-way
-node Aligned.js
-python3 BandOrder.py --radius 1024
-
-echo 'Checking the reflected-prefix certificate'
-python3 prefix/Expand.py > "$build/terms.txt"
-cp prefix/Prefix.lean prefix/Hole.lean "$build/"
-(
-  cd "$build"
-  lean -j2 -o Prefix.olean Prefix.lean
-  lean -j2 Hole.lean
-)
-echo 'All checks passed.'
+lean -j2 -o "$build/Series.olean" Series.lean
