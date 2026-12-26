@@ -41,6 +41,14 @@ Suppose $a,b,c,d,e$ is an ordered five-term progression. The two overlapping qua
 
 Now $c=a+2h$ is within the cutoff, so $2q\le 2|h|\le P_r$. The outer endpoint $a+\sigma P_r$ is congruent to $a$ modulo $2q$ because $P_r,q$ are powers of two. It is the farthest representative in $U$. Thus rule 2 favors the child of $a,c$ and puts $c$ before $b$, a contradiction.
 
-## Scope of the executable check
+## An obstruction shared by both choices
 
-The `--one-way` option of [Blocks.py](Blocks.py) implements the all-minus assignment with the original geometric cutoffs for the four-term conclusions. The aligned cutoff for length five is a separate written construction. The general direction theorem and this last refinement are written proofs. The [Lean localization lemma](Activation.lean) concerns the original rule 1.
+The aligned construction still has infinitely many surviving progressions for **every** assignment. Initialize the bound $M$ to a power of two, which the aligned update preserves. Once $K$ is fixed, $Q=4M$ at every sufficiently large stage. At least $Q-(2M+1)$ residues modulo $Q$ are empty before the block. Take an empty residue other than the last rank. Its cutoff is at least $256M$, so it receives at least five new representatives on this side.
+
+Under rule 1 take $b$ to be the second-nearest representative to the cut and $a$ three places farther out. Under rule 2 take $b$ to be the second-farthest within the cutoff and $a$ three places closer to the cut. In either case $a$ comes before $b$. In the first case the two continuations fall on the opposite side, unused. In the second they lie outside this block's cutoff on the current side. The next block on the side containing the continuations uses the same preference at this node as the current block. Thus $c$ precedes $d$, and the gap magnitude is $3Q$. This shows why the direction theorem does not settle the unrestricted problem.
+
+## Reproduction
+
+Run `node Aligned.js` to check the aligned variant. [Aligned.js](Aligned.js) implements the two rules and the five-term refinement with no external packages. It checks all progressions in the box $[-1024,1024]$ and in a sparse sample at modulus $2^{37}$ under three sign assignments. With all signs negative it finds 7,691 decreasing and zero increasing occurrences among 698,709 sets in the box, and 248 decreasing and zero increasing occurrences among 67,160 sets in the sparse sample. The checker also tests the gap restrictions, localization, and the five-term claim.
+
+The `--one-way` option of [Blocks.py](Blocks.py) uses the original geometric cutoffs for the four-term conclusions alone. The general direction theorem and its aligned refinement are written proofs. The [Lean localization lemma](Activation.lean) covers the original rule 1.
