@@ -8,6 +8,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Results on the group question
 
+* [Extending a simple cycle](Overlap/Cycles.md) uses a zero-sum starting set, larger opposite pairs and positive extras. Each extension returns a cycle with lowest positive height one. This yields iterative families for the group and bounded integer problems. [Construction checks](Overlap/Cycles.js) include 17,766 repeat extensions.
 * [Codimension](Overlap/GroupRank.md) gives a direct ordering with no proper zero-sum interval if $n-r\ge256\sqrt n$, with $r$ the rank of the zero-set indicators. The note also gives the transfer from Kuang and Wang's stronger asymptotic dimension bound.
 * The [direct group argument](SmallMaximum/Group.md) gives distinct partial sums in any abelian group when $n\ge3H$. The decomposition into minimal zero-sum pieces can improve this threshold.
 * The [explicit modular argument](Flow/) gives the ordering for a prime modulus $p\ge4.9n$ and $\log n\ge 10^{60}$. The cutoff is very large.
