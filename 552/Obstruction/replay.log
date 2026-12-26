@@ -318,11 +318,18 @@ Checking Positive552
 'E552.Reg.all_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Unrestricted.unrestricted_iff_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking PBase
+Checking Sizes
+Checking AffPlane
+Checking Critical11Setup
+Checking Critical11Graph
+Checking Critical11Degree
+Checking Critical11Realizes
+'Square.Critical.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Critical.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking FaultPlane
 Checking FaultSum
 Checking FaultWeights
 'Square.Fault.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Sizes
 Checking Geom11Base
 Checking Geom11Count
 Checking Geom11Project
@@ -334,28 +341,6 @@ Checking Geom11Square
 'Square.Geom.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Geom11Graph
 'Square.Geom.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Geom11Near
-Checking Geom11Mix
-Checking Geom11Num
-Checking Geom11Far
-Checking Geom11Full
-'Square.Geom.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Geom11Universal
-'Square.Geom.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Geom11Ambient
-'Square.Geom.too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Square.Geom.too_many' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Sharp11
-'Square.Geom.sharp_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Sharp11All
-'Square.Geom.asym_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking AffPlane
-Checking Critical11Setup
-Checking Critical11Graph
-Checking Critical11Degree
-Checking Critical11Realizes
-'Square.Critical.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Square.Critical.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Critical11Cost
 Checking Critical11Distance
 'Square.Critical.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -363,10 +348,47 @@ Checking Critical11Rows
 'Square.Critical.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Critical.indexed_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Critical.Ordered.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Critical11Asym
-'Square.Critical.asym_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Sharp11Pair
-'Square.Critical.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking General11Setup
+Checking General11Graph
+Checking General11Degree
+Checking General11Count
+Checking General11Distance
+'Square.General.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking General11Rows
+'Square.General.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Star11Match
+Checking Star11Pairs
+Checking Star11Graph
+Checking Star11Degree
+Checking Star11Rows
+'Square.Star.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.regularSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers11Round
+Checking Layers11Align
+Checking Layers11Family
+'Square.Layers.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers11Labels
+Checking Layers11Base
+Checking Layers11Graph
+Checking Layers11Degree
+'Square.Layers.degreeMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers11Rows
+'Square.Layers.lowLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.highLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers11Interval
+'Square.Layers.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Layers11Ramsey
+'Square.Layers.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.towerInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.twoFifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Net11Decode
 'E552.Network.decoded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Network.recover_input' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -401,18 +423,64 @@ Checking Net11Cover
 'E552.Frame.full_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Quota11
 'E552.Reserve.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Remainder11
+'E552.Frame.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Joint11
+'E552.Reserve.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Diff11
+'E552.Robust.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Charge11
+'E552.Robust.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Impact11
+'E552.Robust.global_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Quant11
+'E552.Robust.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.frame_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Net11Equiv
+'E552.Frame.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Frame.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Frame.positive_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Far11
+'E552.Robust.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mass11
+'E552.Robust.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Linear11
+'E552.Robust.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Repair11
+'E552.Robust.robust_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.repair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geom11Near
+Checking Geom11Mix
+Checking Geom11Num
+Checking Geom11Far
+Checking Geom11Full
+'Square.Geom.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geom11Universal
+'Square.Geom.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Geom11Ambient
+'Square.Geom.too_few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Geom.too_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp11
+'Square.Geom.sharp_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp11All
+'Square.Geom.asym_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Critical11Asym
+'Square.Critical.asym_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sharp11Pair
+'Square.Critical.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ramsey11
+'Square.General.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.exact_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Stars11
+'Square.Star.interval_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.all_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Iso11
 'E552.Network.iso_walks3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Network.iso_few' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Network.iso_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Profile11
 'E552.Reserve.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Remainder11
-'E552.Frame.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Net11Equiv
-'E552.Frame.bounded_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E552.Frame.iff_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
-'E552.Frame.positive_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Tune11
 'E552.Reserve.tune' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Multiplicity11
@@ -422,8 +490,6 @@ Checking Family11
 'E552.Reserve.profile_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Reserve.family_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Reserve.multiplicity_test' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checking Joint11
-'E552.Reserve.joint_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Spec11Base
 Checking Spec11Variance
 Checking Spec11Switch
@@ -491,5 +557,39 @@ Checking Beyond552
 'Square.Geom.sharp_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Geom.asym_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Square.Critical.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.exactCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.exact_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.General.sharp_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.regularSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.interval_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Star.all_losses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.global_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.frame_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.robust_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.repair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Robust.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.degreeMore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.lowLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.highLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.towerInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Square.Layers.twoFifths' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Beyond552 with --fresh
 PASS Beyond552

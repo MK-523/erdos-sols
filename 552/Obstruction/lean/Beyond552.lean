@@ -1,3 +1,6 @@
+import Layers11Ramsey
+import Repair11
+import Stars11
 import Sharp11Pair
 import Family11
 import Joint11
@@ -58,3 +61,37 @@ import Select11
 #print axioms Square.Geom.sharp_obstruction
 #print axioms Square.Geom.asym_lower
 #print axioms Square.Critical.sharp
+#print axioms Square.General.exactCost
+#print axioms Square.General.interval
+#print axioms Square.General.regular
+#print axioms Square.General.square
+#print axioms Square.General.consecutive
+#print axioms Square.General.exact_square
+#print axioms Square.General.sharp_examples
+#print axioms Square.Star.interval
+#print axioms Square.Star.regular
+#print axioms Square.Star.square
+#print axioms Square.Star.regularSquare
+#print axioms Square.Star.unbounded
+#print axioms Square.Star.interval_ramsey
+#print axioms Square.Star.all_losses
+#print axioms E552.Robust.endpoints
+#print axioms E552.Robust.charge
+#print axioms E552.Robust.global_price
+#print axioms E552.Robust.separation
+#print axioms E552.Robust.frame_distance
+#print axioms E552.Robust.far
+#print axioms E552.Robust.robust_family
+#print axioms E552.Robust.repair_test
+#print axioms E552.Robust.mass
+#print axioms E552.Robust.linear
+#print axioms Square.Layers.family
+#print axioms Square.Layers.degreeMore
+#print axioms Square.Layers.lowLayers
+#print axioms Square.Layers.highLayers
+#print axioms Square.Layers.interval
+#print axioms Square.Layers.regular
+#print axioms Square.Layers.ramsey
+#print axioms Square.Layers.towerInterval
+#print axioms Square.Layers.squares
+#print axioms Square.Layers.twoFifths

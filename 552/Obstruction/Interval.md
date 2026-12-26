@@ -1,6 +1,6 @@
 # Regular four-cycle-free graphs at consecutive orders
 
-**Written construction with a finite checker.** The full interval theorem on this page has not been verified in Lean. The [Lean obstructions](README.md) concern a different question, including how close the entire incidence matrix can be to the adjacency matrix. Here deletion of incidences is allowed.
+**Lean proof and independent finite checker.** [Star11Rows.lean](lean/Star11Rows.lean) proves the interval for the characteristic-two field inputs. [Stars11.lean](lean/Stars11.lean) gives the Ramsey consequence, including arbitrarily late square star examples at every positive loss. The general numerical statement uses the classical existence of fields at powers of two. The self-contained Lean tower supplies orders $2^{2^r}$. The [Lean obstructions](README.md) concern a different question, including how close the entire incidence matrix can be to the adjacency matrix. Here deletion of incidences is allowed.
 
 ## Theorem
 

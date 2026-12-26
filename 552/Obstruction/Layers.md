@@ -1,6 +1,6 @@
 # A longer interval from a decomposition into perfect matchings
 
-This is a written extension of [Interval.md](Interval.md). It has a separate [finite checker](check-layers.mjs). No Lean verification or novelty claim is made for the extended interval.
+[Layers11Interval.lean](lean/Layers11Interval.lean) proves the full interval for enumerated fields of characteristic two. [Layers11Ramsey.lean](lean/Layers11Ramsey.lean) proves regularity, four-cycle-freeness, and the implication for two-colorings. The self-contained Lean construction of fields supplies $2^{2^r}$, and the usual existence theorem for fields of all orders $2^s$ gives the numerical statement for every power of two. The [finite checker](check-layers.mjs) tests separate explicit instances. No priority claim is made.
 
 ## Statement
 
@@ -42,7 +42,7 @@ This proves the table. The full sets of new vertices do not need any compatibili
 
 ## Consequence at square orders
 
-For $1\le c<q/4$, put $k=q-c$ and $d=q-2c$. Then $d>q/2$ and the first row applies both at $N=k^2$ and at $N=k^2+d$. In fact the first order exceeds the lower endpoint by $(c-1)^2$, and $k^2\le q^2-1$. In particular the construction at the square star parameter now allows losses growing linearly with q. It remains restricted to nearby powers of two.
+For $1\le c<q/4$, put $k=q-c$ and $d=q-2c$. Then $d>q/2$ and the first row applies both at $N=k^2$ and at $N=k^2+d$. In fact the first order exceeds the lower endpoint by $(c-1)^2$, and $k^2\le q^2-1$. In particular the construction at the square star parameter now allows losses growing linearly with q. The Lean theorem **twoFifths** gives the stronger sufficient conditions $2c+4\le q$ and $5c\le 2q$ with $c\ge1$. For the second row of the table one needs $c^2+3d\le qd$. This follows from $c\le 2d$, $3\le d$ and $q=2c+d$. In either case these are selected roots associated with field orders.
 
 ## Finite checks
 

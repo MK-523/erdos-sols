@@ -1,6 +1,10 @@
 # Obstruction tests for Erdős 552(ii)
 
-This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean proofs below give necessary conditions and equivalent forms of the problem. A separate [written construction and finite checker](Interval.md) give examples on consecutive orders at every positive fixed loss. The [longer interval](Layers.md) reaches order $q^2+d-1$ for even $q/2<d\le q-2$ over a field of characteristic two.
+This extends the [regular factor construction](../Erdos-552-Positive-Loss.md). The Ramsey question remains open. The Lean project includes the following results.
+
+* **[A deletion obstruction proportional to the loss](Robust.md).** Under $4B+2p+3\le c$ and $418c^2\le k$, a loss-c regular graph with $2(c-B)$ specified clique classes in its defect graph must lose at least $ck^2/14$ undirected edges to reach a four-cycle-free graph of minimum degree $k-p$, with unrestricted edge additions. [Repair11.lean](lean/Repair11.lean) gives an equivalent formulation of the open problem.
+* **[Examples at consecutive orders](Interval.md)** and **[the longer interval](Layers.md)** use fields of characteristic two. Lean proves both interval theorems given the field, and supplies an infinite tower of actual fields. The longest range reaches $q^2+d-1$ when $q/2<d\le q-2$ and d is even.
+* **[Sharp incidence mismatch](Sharp.md)** and the finite multiplicity criterion below restrict how potential witnesses can be built.
 
 **Further written result.** [Counting factors with prescribed walk counts](Counting.md) gives an exponential lower bound within each of the intervals below and a fixed-loss counting criterion. That argument uses the permanent bound and a separate proof about relabelings. The Lean family theorem below proves the finite multiplicity criterion independently of the counting argument.
 
@@ -88,4 +92,3 @@ ordered entries, including diagonal entries. At $q>k+c$ in this range, the total
 The [clean build record](replay.log) ends with a successful fresh kernel replay. From this directory `shasum -a 256 -c SHA256SUMS` checks each input, both module lists, the verification script and the recorded log. The written notes and JavaScript experiments are independent of the Lean build.
 
 From this directory, with the full Lean 4.33.1 toolchain installed, run `sh verify.sh`. It compiles the parent project and the extra modules in a temporary directory, checks both lists of audited declarations and runs `leanchecker --fresh -v Beyond552`. No prebuilt project objects or Mathlib are needed.
-

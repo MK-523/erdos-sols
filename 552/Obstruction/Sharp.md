@@ -19,6 +19,8 @@ $$c\ge2048,\qquad (48m)^2\le 2c+1.$$
 
 Thus the best possible leading constant in the uniform lower bound relative to $c^2(Q+1)$ is **one** as c increases in this range. The lower bound is universal in k. Attainment to leading order is along a sequence of roots for each loss. The result does not assert existence of a plane of order Q at other roots.
 
+**Improved upper construction.** [Ramsey11.lean](lean/Ramsey11.lean), theorem `Square.General.sharp_examples`, uses the first interval of [Interval.md](Interval.md) instead. At $k^2$ the added set has size $(c-1)^2$. The exact distance is then $(c-1)^2(k-c+2)\le c^2(Q+1)$. This version and the older construction below have both been checked.
+
 ## Lower bound argument
 
 If a plane has enough points, $q\ge k$. For $q\ne Q$ in the permitted range, the estimates in [Geom11Ambient.lean](lean/Geom11Ambient.lean) already force discrepancy greater than $N/4$ by total incidence count. The formal proof also uses the equivalent order reduction from [Geom11Full.lean](lean/Geom11Full.lean).
