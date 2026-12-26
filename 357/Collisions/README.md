@@ -63,6 +63,24 @@ In particular $315m>176n+360r+3465$ suffices for $2T>m+1$. Taking $r=\lceil\sqrt
 
 The proof counts suffix sums at most $n$, saving unused places in $(n/2,2n/3]$ for missing terms. It then compares six consecutive terms near $5t$ with five near $6t$. If the shared endpoint $5t$ is missing, a replacement uses the six terms in $[5t-3,5t+3]\setminus\{5t\}$ and the five in $[6t-2,6t+2]$. Both sums equal $30t$. This prevents one missing integer from spoiling two comparisons. The proof counts the companion equalities separately and verifies that none was already charged to the suffixes.
 
+## Tests that reach arbitrarily small positive densities
+
+For every integer cap $B\ge0$, the [suffix count](Coverage.lean) gives
+
+$$
+ 2\sum_{i=1}^m\min\{i,\lfloor B/a_i\rfloor\}\le2B+T.
+$$
+
+Each counted length gives a block ending at $i$ with sum at most $B$. Among all the blocks, keep one for each different sum. Each remaining block accounts for a distinct unordered collision. [Blocks.lean](Blocks.lean) proves this counting step for any family of blocks.
+
+Three consequences are verified in Lean.
+
+* [ManyScales.lean](ManyScales.lean) tests the $s$ prefixes ending at $r_j=2^{j+1}L$, $0\le j<s$, where $2^s\mid L$ and $2^s L\le m$. If $h$ of these satisfy $a_{r_j}\le K r_j$, then $T\ge 2(h-2K)L^2$. The successful tests can be scattered. In particular, if $m+1<4L^2$ and $T\le(m+1)/2$, then **at most $2K$** of the tests succeed. For the proof take $B=2KL^2$. Each successful test supplies at least $L/2^j$ lengths at each of the $2^jL$ endpoints in $(2^jL,2^{j+1}L]$.
+* [InitialScales.lean](InitialScales.lean) proves a quadratic lower bound at every fixed positive density for terms below a linear upper bound. Take integers $d,K\ge1$, $n\le dm$, $M=2^{2K+1}$ and $a_i\le A+(K-1)i$. If $n\ge 2dM^2$ and $2dMA\le n$, then $n^2\le(2dM)^2T$. This allows an offset $A=o(n)$ and forces $2T>m+1$ for sufficiently large $n$. The extra upper bound on $a_i$ is essential to this argument.
+* [Reciprocal.lean](Reciprocal.lean) proves the integer form of $2L^2\sum_{i\ge L}1/a_i\le 2L^2+2m+T$. Its theorem allows any denominator $P$ and uses $\lfloor P/a_i\rfloor$. A common multiple gives the exact reciprocal version.
+
+For example, all terms of a list of length $m\le n/3$ can lie above $2n/3$. The sum of their reciprocals is less than $1/2$, so even the original suffix count has left side less than $B$ for positive $B$. This explains why those tests alone cannot resolve the general case. Such lists can still have many actual collisions.
+
 ## Written results outside the Lean replay
 
 * [Weighted.md](Weighted.md) gives the sufficient density $46976/84375\approx 0.55675259$ by combining thirteen bands. [WeightedCertificate.lean](WeightedCertificate.lean) verifies the arithmetic deduction given the thirteen inequalities, the weighted base estimate, the collision budget and the small deficit estimate. Their combinatorial proofs are by hand. [Improvement.md](Improvement.md) gives the unweighted argument behind the six-versus-five comparison.
@@ -72,5 +90,5 @@ The proof counts suffix sums at most $n$, saving unused places in $(n/2,2n/3]$ f
 
 ## Replay
 
-From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 20 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the prebuilt run and axiom reports. All conditional results retain their hypotheses.
+From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 27 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the prebuilt run and axiom reports. All conditional results retain their hypotheses.
 
