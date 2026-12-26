@@ -567,6 +567,10 @@ Checking Apart11
 Checking Fixed11
 'E552.Ball.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Ball.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Compress11
+'E552.Ball.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.obstruction_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 Checking Beyond552
 'E552.Network.recover_input' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Network.decoded_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -676,5 +680,8 @@ Checking Beyond552
 'E552.Ball.examples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Ball.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'E552.Ball.abundant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.compression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E552.Ball.obstruction_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Beyond552 with --fresh
 PASS Beyond552
