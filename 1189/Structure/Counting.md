@@ -30,7 +30,9 @@ $$
  \tag{2}
 $$
 
-This gives a finer asymptotic **on the logarithmic scale**. The exponential of $H(n)$ need not have ratio tending to one with $I(n)$. This is a mathematical proof draft. The explicit prime-number-theorem expansion in Section 4 and the stronger error in Section 5 are written arguments. The formal results use a discrete sum, an upper error of order $n\log^2 n$, and a separate relative estimate with error $2^{-n}$. The separate Lean files specify exactly which steps have been formalized.
+This gives a finer asymptotic **on the logarithmic scale**. The exponential of $H(n)$ need not have ratio tending to one with $I(n)$. The [Lean proof of (2)](../SecondOrder/SecondOrder1189.lean) uses finite differences and a dual optimization estimate. It starts from the discrete area bound with upper error of order $n\log^2 n$. This note gives a different continuous proof. The refinements in (1) and (10) remain written arguments.
+
+[Juan Rusakiewicz Serna’s 22 December draft, Theorem 2](https://github.com/jrusakie/erdos-1189/blob/1d0634f03ba9b595323786302f77a6add4ec4b3b/1189.tex#L113-L147) uses the same area and obtains a sharper written estimate of the difference between $\log I(n)$ and $H(n)$. Equation (2) evaluates the area to a second term in elementary functions. See the [prior-work comparison](../SecondOrder/Novelty.md).
 
 The ordering and the digit construction are closely related to those of Balister, Bollobás, Morris, Sahasrabudhe and Tiba [1, Section 5, especially Definition 5.4]. Their object is minimal systems of classes, where two systems may have the same moduli. The leading logarithmic term for **irreducible sets of moduli** has been reported in [2,3]. We use a matching lemma for labels fixing few digits to count the moduli directly. The proof does not invoke the generalized frame theorem of [1] or the leading-term theorem of [2]. For (1) we use elementary estimates, the Chinese remainder theorem and Hall's matching theorem. For (2) we use the classical prime number theorem with an error term. No priority claim is made.
 

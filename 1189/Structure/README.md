@@ -13,7 +13,7 @@ $$
 
 - [Structure1189.lean](Structure1189.lean) proves that a directly generated sum $G(k)$ satisfies $0\le I(k)-G(k)\le 2^{-k}I(k)$ for all sufficiently large $k$. The bound on the number of input lists concerns the outer sum. Individual antichain computations can still be expensive.
 
-[Counting.md](Counting.md) is a separate mathematical draft. Its explicit second-order expansion of $\log I(k)$ and stronger error estimates remain outside the Lean verification. The recurrence and relative equivalent still involve finite combinatorial sums. The work is AI-assisted and makes no claim of priority or independent peer review.
+[Counting.md](Counting.md) is a separate mathematical draft. The [second-order proof](../SecondOrder/) formalizes its equation (2) via a discrete argument. The additional error estimates in equations (1) and (10) remain written claims. The recurrence and relative equivalent still involve finite combinatorial sums. The work is AI-assisted and makes no claim of priority or independent peer review.
 
 ## Verification status
 

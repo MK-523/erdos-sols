@@ -1,0 +1,74 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking PrimeDefs
+Checking Moments
+Checking TailAlgebra
+TailAlgebra.lean:27:51: warning: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Checking Dual
+'E1189.Dual.scaled_price_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeAbel
+Checking Summation
+Checking TailBounds
+Checking DualPrime
+'E1189.Dual.kernel_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeMoments
+Checking PrimeShift
+Checking SecondAlgebra
+Checking DualEstimate
+'E1189.Dual.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeFinite
+Checking DualAverage
+'E1189.Dual.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeTransfer
+'E1189.PrimeKernel.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualScale
+'E1189.Dual.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TailBridge
+Checking PrimeFromPsi
+'E1189.PrimeKernel.from_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DualLogs
+'E1189.Dual.logExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Dual.logRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Large
+Checking LogScales
+Checking GainBounds
+GainBounds.lean:62:19: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Checking Analytic
+Checking SecondEstimate
+'E1189.Second.second_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondLimit
+'E1189.Second.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Leading1189
+'E1189.Second.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondCount
+'E1189.Second.constant_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Second.from_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Catalog1189
+'E1189.Catalog.count_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Catalog.extremes_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Catalog.recurrence_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeMedium
+'E1189.PrimeKernel.from_medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimeCheby
+'E1189.PrimeKernel.of_medium_pnt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrimePNT
+'E1189.PrimeKernel.triangular_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SecondOrder1189
+'E1189.Second.catalog_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Second.second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Second.explicit_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Second.coefficient_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Second.count_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.direct_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.Results.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E1189.minimum_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 32 modules compiled

@@ -1,0 +1,30 @@
+{
+  "PrimeNumberTheoremAnd": "3853b4ba456ebf0d441e46c68df49231b5ec0d8a",
+  "Architect": "0f5bc0209ae02a7fb0cfe7d113d4094542cee221",
+  "Mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sourceBlobHashes": {
+    "PrimeNumberTheoremAnd.Sobolev": "1f98bcbccc7ba3b9c9ee02ec95404731085368f9",
+    "Architect": "80df9db2968b796c63e5902d7b422145f23d351e",
+    "PrimeNumberTheoremAnd.Fourier": "06a1cb76243a6956b1e2bc83e2e282748889ce43",
+    "PrimeNumberTheoremAnd.MediumPNT": "9afc29d76544fd5b7382c23303971ddd08c1c6bb",
+    "PrimeNumberTheoremAnd.SmoothExistence": "b33edf879b1117ae0912512529051f0ba77b7d9e",
+    "PrimeNumberTheoremAnd.ZetaBounds": "2eba09b7ee1c2c3d82ee7f1d6d33753b6c2f41b5",
+    "PrimeNumberTheoremAnd.EulerMaclaurin": "511e9a163128be2729afdf85f564f5ec61dd4d93",
+    "PrimeNumberTheoremAnd.Auxiliary": "a7c6eb542096280940df90097907387c59bab458",
+    "PrimeNumberTheoremAnd.ResidueCalcOnRectangles": "60088d4f2c2e415eeb08a7838a040c5d17442acd",
+    "PrimeNumberTheoremAnd.ZetaConj": "063d7652d9ad35d7b5758ffa1b568cde9ced6dbb",
+    "PrimeNumberTheoremAnd.MellinCalculus": "2a1d8d8df89754a97c7341cba2ac2138e5a4938e",
+    "PrimeNumberTheoremAnd.Rectangle": "4fbdabc6770340215f3477378ce824b8718cfc47",
+    "Architect.Content": "89df2ebb3db7a11ba83d9d4e799b02809d6870f4",
+    "Architect.Basic": "b7da0ef6a80687df66f604ef1645bff1812abadd",
+    "Architect.Command": "4eb106581a3d5ae27bf637205bbe1d0191eebc0d",
+    "Architect.Load": "0c7f1614f758fe88709f8b554c372b6421be48d5",
+    "Architect.Attribute": "97c9e266439dc73afe579facd84635a897b64316",
+    "Architect.Output": "5c4e8d394a3450f34c8528af7f3f23329781b3e9",
+    "Architect.CollectUsed": "b64c400830476c79ac71dff1616c70b8d4d252df",
+    "Architect.Tactic": "dd7719454dd89d5b17da0d7129f10450b9630cfb",
+    "PrimeNumberTheoremAnd.Tactic.AdditiveCombination": "b411a42e010aec55dc46b502a9969002ddb08126",
+    "PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic": "1fa2d2b6a88a2b891dc7674914e8e3fa7d19472c",
+    "PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support": "13d3575b14d663481b15e0099f75c42739668f40"
+  }
+}
