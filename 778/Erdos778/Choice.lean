@@ -85,7 +85,8 @@ private theorem push_limit (f : Fin 10 → Fin 11) (hf : Function.Injective f)
       (ht (mem_filter.mp hi).2 (mem_filter.mp hj).2 (hf.ne hij)).1
     obtain ⟨e,he,heq⟩ := mem_image.mp hm
     have ee : e = s(i,j) := Sym2.map.injective hf (heq.trans (Sym2.map_mk _ _ _).symm)
-    exact ⟨ee ▸ he,hij⟩
+    rw [ee] at he
+    exact ⟨he,hij⟩
   have le : S.card ≤ 4 := cl.card_le_cliqueNum.trans g.2
   by_cases hsmall : T.card ≤ 1
   · omega
@@ -168,7 +169,6 @@ theorem base (x : Fin 11)
   have hc : C.card = 10 := by
     unfold C
     rw [card_erase_of_mem (mem_univ _),card_univ,Fintype.card_fin]
-    <;> decide
   let g : Fin 10 ≃ C := (Fintype.equivFinOfCardEq (α := ↥C) (by simpa using hc)).symm
   let f : Fin 10 → Fin 11 := fun i => (g i).val
   have hi : Function.Injective f := fun _ _ he => g.injective (Subtype.ext he)

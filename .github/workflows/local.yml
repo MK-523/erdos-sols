@@ -36,3 +36,5 @@ jobs:
           lake env leanchecker -v Erdos778.Low
           lake env leanchecker -v Erdos778.Choice
           time lake env lean -s 65536 -j2 "$PWD/ChoiceNative.lean"
+          lake build Erdos778.Adaptive
+          lake env leanchecker -v Erdos778.Adaptive
