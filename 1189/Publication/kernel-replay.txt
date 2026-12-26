@@ -1,0 +1,4 @@
+Sat Dec 26 03:01:12 UTC 2026
+replaying Publication1189 with --fresh
+Sat Dec 26 03:12:47 UTC 2026
+Publication1189 fresh kernel replay passed.

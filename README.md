@@ -8,4 +8,8 @@ Proofs and computational work on problems from the [Erdős Problems collection](
 
 [Prior work and scope of the claims](1189/SecondOrder/Novelty.md) compares the results with earlier formulas and estimates.
 
+**[1189 manuscript (PDF)](1189/Publication/Irreducible-Covering-Sets.pdf)** · [Editable source and combined Lean replay](1189/Publication/) · [Mathematical review and prior work](1189/Publication/Review.md)
+
+The research draft includes a written height-count theorem for irreducible sets with arbitrary reassignment, both over all sizes and at prescribed interior densities. The combined Lean replay covers the minimum and the fixed-size counting results. The height-count extension is a separate written proof.
+
 Each problem directory contains its own statement, scope and instructions for checking the results. A formal proof verifies a stated theorem. Questions of priority and acceptance by the mathematical community require separate review.

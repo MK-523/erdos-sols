@@ -1,0 +1,50 @@
+The proof sources and reproduction instructions accompany this draft
+in \repo, directory \texttt{1189/Publication}. All names below are
+relative to \texttt{E1189}. The development uses Lean 4.33.1.
+The project implements the definitions locally. It does not import the
+open statements of Formal Conjectures~\cite{FC} as premises.
+
+\paragraph{What the statements mean.}
+In \texttt{Proof/Exact.lean}, \texttt{Covers} quantifies over a map
+from natural numbers to integers and then over every integer to be
+covered. Any assignment on a finite subset extends to such a map.
+\texttt{Irred} negates \texttt{Covers} inside the test for each proper
+subset. \texttt{Catalog.same} proves equivalence to the variant which
+repeats validity in each such test. Coverage of zero ensures that
+every valid cover is nonempty. Hence the finite supremum of its
+members really is its largest member. The strict period bound makes
+the counted family finite.
+
+\paragraph{Verification guide.}
+\begin{itemize}\raggedright
+\item \texttt{full\_interval} and \texttt{minimum\_asymptotic} give the
+window and limit. \texttt{Results.minimum} and \texttt{Results.count}
+prove the recurrence. \texttt{Catalog.recurrence\_limit} transfers the
+limit to that minimum. \texttt{Second.catalog\_answers} packages the
+leading logarithmic equivalent and both attained extrema.
+\item \texttt{Second.explicit\_error} and
+\texttt{Second.coefficient\_limit} give the expansion and its normalized
+limit. The implementation uses discrete summation and a quantitative
+prime number theorem. Section~\ref{sec:analytic} presents the continuous
+calculation.
+\item \texttt{Binary.exact\_all}, \texttt{Binary.relative\_error}
+and \texttt{Binary.equivalent} prove Theorem~\ref{thm:ratio}.
+The bound in \texttt{Binary.finite\_error} for every $k\ge10$
+uses a different cutoff. The stronger exponential estimate in
+Section~\ref{sec:pool} belongs to the written proof.
+\item \texttt{Publication.reciprocal\_sup} identifies the real supremum
+with a rational radix formula for $k\ge5$.
+\texttt{Publication.divisor\_infinite} treats the filtered divisor sets.
+The order estimate for $R(k)$ in Section~\ref{sec:extrema} and the height
+readouts in Section~\ref{sec:binary} are written deductions. The local
+supremum theorem does not assert an asymptotic.
+\end{itemize}
+
+\paragraph{Scope and disclosure.}
+The text, code and internal checks were developed with extensive
+generative AI assistance. The formal proofs certify their stated
+conclusions. Theorem~\ref{thm:height}, the alternative arguments in this paper, the
+interpretation of the questions and comparisons with prior work
+require mathematical review. The main issues left by this treatment
+include a smooth relative equivalent for $I(k)$, a simpler evaluation
+of $m(k)$ and sharper asymptotics for $R(k)$.

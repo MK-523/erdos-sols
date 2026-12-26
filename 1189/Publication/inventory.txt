@@ -1,0 +1,12 @@
+Matched 582 earlier Lean sources to their manifests.
+Local modules reachable from Publication1189
+Binary           4
+Grouped         21
+Moments          6
+Proof          461
+Publication      1
+Relative         2
+SecondOrder     32
+Structure       44
+Total          571
+External modules and the separate Audit.lean report are excluded.

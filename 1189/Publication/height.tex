@@ -1,0 +1,128 @@
+The freedom in the attachment multipliers gives a second consequence
+of the construction. Count each set of moduli once and write
+\[
+ C_x(k)=|\{S\in\mathcal I_k:\max S\le x\}|,\quad
+ C_x=\sum_{k\ge1} C_x(k),\quad
+ h(u)=-u\log u-(1-u)\log(1-u)
+\]
+with $0\log0=0$. In particular $h(1/2)=\log 2$.
+
+\begin{theorem}\label{thm:height}
+Let $\alpha=1-\log 2$. For any integer sequence with
+$k/x\to\rho$ and $0<\rho<\alpha$, as $x$ tends to infinity through integers,
+\[
+             \log C_x(k)=\bigl(\alpha h(\rho/\alpha)+o(1)\bigr)x.
+\]
+Consequently $\log C_x=(\alpha\log 2+o(1))x$.
+\end{theorem}
+
+Davis~\cite[Section 7]{Davis} obtains the same total exponential
+rate for the larger family of sets admitting a minimal assignment.
+Here every proper subfamily must fail even after reassignment.
+The proof below is a written extension of Section~\ref{sec:min}.
+It counts many choices of the small factors at a prescribed size.
+
+\paragraph{The upper bound.}
+Every set is contained in $P(x)$ by Section~\ref{sec:min}. Thus
+$C_x(k)\le\binom{|P(x)|}{k}$ and $C_x\le2^{|P(x)|}$. The estimates
+\begin{equation}\label{eq:ent-bin}
+  \frac{\exp(t h(s/t))}{t+1}\le\binom{t}{s}\le\exp(t h(s/t))
+              \qquad (0\le s\le t,\ t\ge1)
+\end{equation}
+follow by taking the largest term in the binomial distribution with
+parameters $t,s/t$. Ratios of consecutive terms show that $s$ is
+a mode. Since $|P(x)|/x\to\alpha$, this proves both upper bounds.
+
+\paragraph{Where the choices occur.}
+Fix $0<\varepsilon<\min(\rho,\alpha-\rho,\alpha/2)$ and use the
+parameters and coordinates of Section~\ref{sec:min}. Reserve the tuple
+$P_0$ with only the compulsory pairs. Also reserve $\lceil x^{2B}\rceil$
+other tuples from the last two groups, allowing only one optional unit
+change per reserved tuple, using the medium group of size two.
+There are enough tuples, as proved following~\eqref{eq:minshape}.
+The number of usable integers discarded from
+Lemma~\ref{lem:minproducts} is $O(x^{4B})=o(x)$, because those at a
+given tuple $P$ are distinct multiples of $r(P)\ge x^{1-2B}$.
+
+For all unreserved tuples group the pairs of~\eqref{eq:minfit}
+by $i=(P,J)$. Write
+\[
+ Z_i=\{z:(J,z)\text{ fits at }P\},\quad
+ t_i=|Z_i|,\quad N_i=N(J),\quad W=\sum_i N_it_i .
+\]
+Keep only $t_i>0$. Unique factorization gives $W$ distinct products
+at most $x$, all with prime factors below $\sqrt x$. Hence
+\[
+       (\alpha-\varepsilon)x-o(x)\le W\le(\alpha+o(1))x,
+       \qquad \sum_i t_i=o(x).
+\]
+The last estimate holds because all pairs fit simultaneously in the
+$o(x)$ positions of Section~\ref{sec:min}.
+
+The next estimate controls rounding. We claim that
+\[
+                         V=\sum_i N_i=o(x).
+\]
+Indeed, each choice of one prime $q_j$ from each $Q_j$, $j\in J$,
+gives a different integer $r(P)\prod_{j\in J}q_j\le x$ with no
+prime factor at most $x^d$. For any fixed $Y$, periodicity modulo
+$\prod_{p\le Y}p$ gives $V\le x\prod_{p\le Y}(1-1/p)+O_Y(1)$ for
+large $x$. The reciprocal product dominates $\sum_{n\le Y}1/n$.
+First let $x$ and then $Y$ tend to infinity.
+
+\paragraph{Prescribing the size.}
+Let $b=o(x)$ be the baseline size with only the compulsory pairs.
+An occupied position of type $i$ adds $N_i-1$ moduli beyond the
+single label already present there. Put
+\[
+       W'=\sum_i(N_i-1)t_i=W-o(x),\qquad
+       \theta=(k-b)/W' .
+\]
+Eventually $0<\theta<1$. Place $\lfloor\theta t_i\rfloor$ positions
+of type $i$, and increase these numbers one at a time to their
+ceilings until the size is exact or the next increase would overshoot.
+The ceilings in total suffice and every step is at most $x^{2B}$.
+Use the reserved unit changes for any remaining deficit. Thus the
+final numbers $s_i$ of positions satisfy $|s_i-\theta t_i|\le1$.
+
+\paragraph{Counting without repetitions.}
+Fix the positions just chosen and keep the entire outside family of
+labels unchanged. For each $i$ and \emph{each} of its $N_i$ concrete
+medium tuples independently choose an $s_i$-element subset of $Z_i$.
+Distribute its elements in increasing order over the $s_i$ positions
+in a fixed order. In particular two medium tuples at the same
+position may now use different multipliers. This freedom is justified
+by Lemma~\ref{lem:minattach}. All medium tests, large-prime colors
+and label supports are unchanged. Multipliers are distinct within
+each fixed outside product, the height bound holds for each by
+\eqref{eq:minfit}, and the least common multiple is already forced by
+the selector in Section~\ref{sec:min}. Factorization recovers each
+chosen subset from the final set of moduli by separating its large,
+medium and base primes. No other label type uses the same outside
+product. We have therefore proved
+\[
+             C_x(k)\ge\prod_i\binom{t_i}{s_i}^{N_i}.
+\]
+
+For $|u-v|\le 1/t$ we have $t|h(u)-h(v)|=O(\log(t+1))$.
+For $t\ge2$ this follows by concavity and symmetry, comparing with
+the increment from 0 to $1/t$. The case $t=1$ is bounded. Thus
+\eqref{eq:ent-bin} yields
+\[
+ \log C_x(k)\ge W h(\theta)-O\!\left(\sum_i N_i\log(1+t_i)\right)
+               =W h(\theta)-o(x),
+\]
+since the sum is at most $V\log(1+W/V)=o(x)$ by concavity.
+Now $\theta=\rho/(W/x)+o(1)$ and $z h(\rho/z)$ has derivative
+$-\log(1-\rho/z)>0$ for $z>\rho$. The lower limit after division by
+$x$ is at least $(\alpha-\varepsilon)h(\rho/(\alpha-\varepsilon))$.
+Let $\varepsilon$ tend to zero. This gives the first assertion.
+Taking $k=\lfloor\alpha x/2\rfloor$ proves the second.
+
+\paragraph{Uniform interpretation.}
+In fact $\log C_x(k)=\log\binom{|P(x)|}{k}+o(x)$ uniformly over
+feasible sizes, those with $C_x(k)>0$. Otherwise take a violating
+subsequence with $k/x$ convergent. Interior limits are covered by
+the theorem and~\eqref{eq:ent-bin}. At either endpoint $0,\alpha$
+even the binomial logarithm is $o(x)$, while $\log C_x(k)\ge0$.
+This does not assert feasibility at the upper endpoint.

@@ -1,0 +1,91 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[inner=28mm,outer=28mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{192A45}
+\definecolor{link}{HTML}{175D86}
+\definecolor{muted}{HTML}{425570}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Irreducible covering sets with small largest modulus},
+ pdfauthor={MK-523 research project},pdfsubject={Erdos problem 1189}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\enspace}{\unskip\nobreak\hfill\rule{5pt}{5pt}\par\medskip}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\pop}{\operatorname{pop}}
+\newcommand{\repo}{\href{https://github.com/MK-523/erdos-sols/tree/main/1189}{MK-523/erdos-sols}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}Irreducible covering sets}
+\fancyhead[R]{\small\color{muted}Erd\H{o}s problem 1189}
+\fancyfoot[L]{\small\color{muted}MK-523\quad$\cdot$\quad Research draft\quad$\cdot$\quad 25 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{link}\textbf{ERD\H{O}S PROBLEM 1189}}\hfill
+{\color{muted}Research draft \quad 25 December 2026}
+\par\smallskip\hrule
+\vspace{18pt}
+\noindent{\color{ink}\fontsize{22}{26}\selectfont\bfseries
+Irreducible covering sets with\\small largest modulus\par}
+\medskip
+\noindent\repo\quad $\cdot$\quad AI-assisted manuscript and Lean formalization
+\par\bigskip
+\noindent\textbf{Abstract.}
+A set of distinct moduli is irreducible if it admits a covering of the
+integers and no proper subset does, even after all residues are chosen
+afresh. We prove that for every fixed
+$0<\varepsilon<(1-\log 2)/2$, all sufficiently large $x$ admit such
+sets with moduli at most $x$ of \emph{every} size between
+$\varepsilon x$ and $(1-\log 2-\varepsilon)x$. Hence the least
+possible largest modulus at size $k$ is asymptotic to $k/(1-\log 2)$.
+The construction uses groups of primes to force the survival of
+whole families of residue classes under reassignment.
+Writing $\alpha=1-\log 2$, we deduce that the number of irreducible
+sets of height at most $x$, summed over all sizes, is
+$2^{(\alpha+o(1))x}$. We also obtain the entropy at each fixed
+interior density.
+We also give a second term for the logarithm of the number of sets,
+an exact recurrence by prime digits, and a finite expression for the
+count whose relative error is at most $2^{-k}$ eventually.
+The last expression still involves a large combinatorial sum.
+\par\medskip
+\noindent\textbf{Keywords.} Covering congruences, irreducible sets,
+extremal number theory, prime powers, formal proof.
+\tableofcontents
+\bigskip
+\noindent\textbf{Status.}
+This draft is for mathematical review. The accompanying Lean project
+proves the minimum and the fixed-size counting theorems, sometimes by
+different arguments. The height entropy theorem is a written extension. Section~\ref{sec:scope}
+identifies the formal endpoints and the limits of the verification.
+\clearpage
+\section{The questions and the results}\label{sec:results}
+\input{overview}
+\section{A sharp minimum under arbitrary reassignment}\label{sec:min}
+\input{minimum}
+\section{Counting sets below a height cutoff}\label{sec:height}
+\input{height}
+\section{Counting by the prime factors of the period}\label{sec:pool}
+\input{concentration}
+\section{The second term in the logarithm}\label{sec:analytic}
+\input{expansion}
+\section{Exact extrema and the divisor examples}\label{sec:extrema}
+\input{extrema}
+\section{Eliminating prime digits}\label{sec:recur}
+\input{recurrence}
+\section{Two coefficient sums and a relative equivalent}\label{sec:binary}
+\input{coefficients}
+\section{Formal statements and remaining questions}\label{sec:scope}
+\input{scope}
+\input{checks}
+\clearpage
+\input{references}
+\end{document}

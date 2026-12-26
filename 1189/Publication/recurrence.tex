@@ -1,0 +1,71 @@
+Here is a finite recurrence for $m(k)$ without searching over possible
+values of the largest modulus. It also returns all the sets. Enumerate
+the positive integers $N$ with $w(N)\le k$ and $\mathrm d(N)>k$.
+This is finite since each prime is at most $k+1$ and each exponent
+at most $k$. The weaker budget $k$ agrees with the formal recurrence.
+One may tighten it to $k-1$ when $k\ge 1$.
+
+Fix such an $N$. Give each divisor $d>1$ of $N$ a separate label
+retaining its original numerical value. Initially each label also has
+width $d$. Begin with a family of edges $\mathcal E$ consisting of
+all singleton labels. An edge is a set of labels. Let $\min_\subseteq$
+retain the inclusion-minimal members of a finite family. At a step
+with remaining period $pT$, take its largest prime $p$. Let $D$
+be the labels in the current edges whose widths are divisible by
+$p^{v_p(T)+1}$. Divide their widths by $p$ for the next step. Put
+\[
+ \mathcal E_0=\{e\in\mathcal E:e\cap D=\varnothing\},\qquad
+ \mathcal E_C=\{e\in\mathcal E:\varnothing\ne e\cap D\subseteq C\}
+ \quad(C\subseteq D).
+\]
+If $|D|<p$, recurse just on $\mathcal E_0$. Otherwise for each
+partition $\mathcal Q$ of $D$ into $p$ nonempty parts recurse separately
+with period $T$ and family
+\[
+ \min_\subseteq\left(\mathcal E_0\ \cup\
+     \left\{\bigcup_{C\in\mathcal Q} e_C:
+             e_C\in\mathcal E_C\ \text{for every }C\in\mathcal Q\right\}\right).
+\]
+Combine the returned families by union and then $\min_\subseteq$.
+At period one return the current antichain. Denote the initial call's
+output by $H(N)$.
+
+\paragraph{Invariant.}
+For any allowed set of labels $A$, ask whether there is a single
+assignment of residues for the remaining widths such that at every
+point some edge $e\subseteq A$ has \emph{all} its tests satisfied.
+The procedure returns the inclusion-minimal successful $A$.
+To see this, fix the assignments of the highest remaining base-$p$
+digit. If some value is unused, every point with that value must
+use an edge in $\mathcal E_0$. Success is then possible exactly when the
+inactive edges suffice on the smaller period. This alternative is
+included in every partition branch, and is the only possibility
+if $|D|<p$.
+
+If every digit value occurs, equality of the assigned digits gives
+a partition $\mathcal Q$. At a fixed lower point, either an inactive
+edge works on every lift or each part needs a suitable edge.
+A single union of these edges expresses the latter requirement.
+Conversely, assign different digits to the parts and lift the lower
+assignments. Each label with a digit to restore has exactly that freedom,
+and its digit is the same on every edge containing it. A successful
+union therefore covers all lifts. Removing supersets of an edge is safe
+because satisfaction of the larger edge implies satisfaction of the
+smaller one at the same point. Induction down to period one proves
+the invariant. Combining the branches only after the recursive calls
+keeps their choices consistent.
+
+At the initial call the condition is exactly $C(A)$. Write
+\[
+ \mathcal C_k(N)=\{e\in H(N):|e|=k,\ \lcm(e)=N\}.
+\]
+Every set occurs at its unique exact period, by~\eqref{eq:pool-strict}.
+Thus for all $k$ we have $I(k)=\sum_N|\mathcal C_k(N)|$, and for
+$k\ge5$ we obtain the structural formula
+\[
+             \boxed{\displaystyle m(k)=
+             \min_{N,\ e\in\mathcal C_k(N)}\ \max_{d\in e}d .}
+\]
+Maximizing the reciprocal sum instead recovers $R(k)$.
+The computation need not be small. Even one partition step can
+produce many distinct children.

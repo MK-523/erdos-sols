@@ -1,0 +1,383 @@
+Write \(\mathrm d(N)\) for the number of positive divisors of \(N\).
+We prove that the number of irreducible \(k\)-sets \(S\) with
+\(S\not\subseteq V_k\) is at most \(2^{-k}I(k)\) for all sufficiently
+large \(k\). The key is a uniform upper bound for sets with few divisors
+of \(\operatorname{lcm}S\). It permits comparison with a lower bound for
+the entire count before taking any limit.
+
+We use the prime-power ordering of Balister, Bollob\'as, Morris,
+Sahasrabudhe and Tiba, Definition~5.4 of \emph{The structure and number
+of Erd\H{o}s covering systems}, and the prime-extension construction of
+Raditya Muhyidin Wijaya, \emph{Counting irreducible covering sets by
+prime extensions}. The matching and profile arguments below follow
+\texttt{Structure/Counting.md}, Sections~1--3 and~5, with a different
+choice of tolerances. For an earlier use of area loss in this problem
+see also Juan Rusakiewicz Serna, Section~8 of his manuscript on
+Erd\H{o}s~1189.
+
+\subsection{The fractional optimum}
+
+Use one-based levels \(j=1,\ldots,k+1\), so level \(j\) is the item
+\((p,j-1)\) in the zero-based convention. For each prime \(p\le k+1\)
+its cost is \(p-1\) and its value is
+\[
+ a_j=\log(1+1/j), \qquad \frac1{j+1}\le a_j\le\frac1j .
+\]
+Order by decreasing \(a_j/(p-1)\), breaking ties by increasing \(p\).
+With budget \(0\le t\le k\), take the longest affordable prefix and
+spend the balance on a fraction of the next item. Such an item exists
+since the binary items alone cost \(k+1\). Denote the resulting value
+by \(f_k(t)\), and put
+\[
+ F=f_k(k),\qquad H_k=\int_0^k f_k(t)\,dt,\qquad
+ A(k)=\sum_{r=1}^k f_k(r).
+\]
+The slopes decrease weakly and the breakpoints are integers. In
+particular \(f_k\) is increasing and concave, and the trapezoid rule
+gives \(A(k)=H_k+F/2\).
+
+Write \(u_+=\max(u,0)\). For any \(y>0\),
+\begin{equation}\label{eq:pool-dual}
+ f_k(t)\le \frac{t}{y}+\sum_{p,j}\bigl(a_j-(p-1)/y\bigr)_+ .
+\end{equation}
+Indeed every fractional selection of cost at most \(t\) satisfies
+this bound, by subtracting cost divided by \(y\) from each value.
+Equality holds for the prescribed selection when \(1/y\) is the
+ratio of the next item, because every positive surplus is taken in
+full and every negative surplus is omitted. Thus the selection is
+optimal. Taking \(y=\sqrt{k}\), there are at most \(ya_j\) positive
+terms at level \(j\), each at most \(a_j\). Since
+\(\sum_{j\ge1}a_j^2\le2\), this gives \(F\le3\sqrt{k}\).
+
+At \(t=k\) call the ratio of the next item \(\lambda\), and set
+\[
+ x=1/\lambda,\qquad
+ h_p=\#\{1\le j\le k+1:p-1\le xa_j\}.
+\]
+This convention includes all ties. The pool \(V_k\) consists of
+\(d>1\) with prime bases and exponents at most \(k+1\) and with
+\(v_p(d)>h_p\) at no more than \(\lfloor k^{15/32}\rfloor\) primes.
+
+We shall use \(x=O(\sqrt{k}\log k)\). To see this, the elementary
+estimate \(\pi(z)\gg z/\log z\) follows by taking \(m=\lfloor z/2\rfloor\)
+in
+\[
+ \frac{4^m}{2m+1}\le\binom{2m}{m}\le (2m)^{\pi(2m)}.
+\]
+The left side uses the largest binomial coefficient. On the right,
+the exponent of each prime is a sum of terms
+\(\lfloor 2m/p^i\rfloor-2\lfloor m/p^i\rfloor\) in \(\{0,1\}\), so
+each prime power contributed is at most \(2m\). For a large fixed
+constant \(C\), put \(z=C\sqrt{k}\log k\). Eventually \(z<k\) and
+\(\pi(z)>2\sqrt{k}\). If \(x>z/a_1\), all first levels at primes
+\(p\le z\) precede the boundary strictly. Their distinct positive
+integer costs sum to at least \(\pi(z)(\pi(z)+1)/2>k\), a contradiction.
+This bound on \(x\) also shows that allowing all primes and all
+levels leaves \(f_k\) unchanged on \([0,k]\) for large \(k\).
+Every omitted item has ratio at most \(1/(k+1)<1/x\).
+
+\subsection{A lower bound from independent choices of divisors}
+
+Take primes \(p_1,\ldots,p_s\), with repetitions allowed, for which
+\(\sum_i(p_i-1)=k-1\). Put \(N_0=1\), \(N_i=p_iN_{i-1}\),
+\(j_i=v_{p_i}(N_i)\) and \(c_i=p_i-1\). At step \(i\) choose
+\(c_i\) distinct divisors of \(N_i\) that do not divide \(N_{i-1}\).
+At the last step exclude \(N_s\) from the choices. Add \(N_s\) as
+one final modulus. Before the last-step exclusion the eligible
+divisors are precisely those with the new full power of \(p_i\).
+Their number is \(\mathrm d(N_{i-1})/j_i\), since only one exponent
+of \(p_i\) is eligible and all other exponents are unrestricted. The layers are disjoint and recoverable
+from the final set once \(N_s\) has been removed.
+
+For coverage assign the \(c_i\) moduli bijectively to the residues
+represented by \(rN_{i-1}\), \(1\le r<p_i\), reduced modulo each
+assigned divisor. These cover every multiple of \(N_{i-1}\) that
+is not a multiple of \(N_i\). Assign zero to \(N_s\).
+
+For minimality, delete any nonempty collection of moduli and choose
+arbitrary new residues on the survivors. Start with the unique
+uncovered class modulo \(1\). Each still uncovered class modulo
+\(N_{i-1}\) has \(p_i\) lifts modulo \(N_i\), of which each surviving
+step-\(i\) modulus can meet at most one, by its full power of \(p_i\).
+Thus each missed class has at least one missed child and at least
+two if a step-\(i\) modulus was deleted. Children of distinct classes
+are distinct. If a layer suffered a deletion, the final modulus
+cannot cover all the misses. If only the final modulus was deleted,
+at least one miss remains. Consequently
+\begin{equation}\label{eq:pool-product}
+ I(k)\ge \prod_{i=1}^s
+ \binom{\mathrm d(N_{i-1})/j_i-\mathbf{1}_{i=s}}{c_i}.
+\end{equation}
+
+Use the greedy prefix at budget \(k-2\), of total cost \(T\), then
+append copies of \(2\) to reach \(k-1\). For large \(k\) the prefix
+contains \(3\), since only a bounded number of items can precede its
+first level. Hence the last binary layer has a choice left after the
+exclusion. For any odd prime \(p\) in the prefix, the first \(p-2\)
+binary levels precede its first level, since their values are at least
+\(1/(p-1)>a_1/(p-1)\). At each occurrence of \(p\) the numbers
+\(p^{j_i}2^r\), \(0\le r\le p-2\), supply \(p-1\) choices. All other
+binary layers have at least one choice as well.
+
+For a prefix item starting at cost \(u\),
+\(\log\mathrm d(N_{i-1})=f_k(u)\) by telescoping. The inequality
+\(\binom{D}{c}\ge(D/c)^c\) for \(D\ge c\ge1\), obtained by comparing
+the factors \((D-r)/(c-r)\), gives a logarithmic contribution at least
+\(c_i f_k(u)-c_i\log(j_ic_i)\). The area over this item exceeds
+\(c_i f_k(u)\) by \(c_i a_{j_i}/2\). The total of these two losses is
+\(O(k\log k)\). The first item excluded at \(k-2\) has ratio at least
+\(\lambda\), hence cost at most \(x\). It follows that
+\(k-T\le x+2\), so the remaining area is at most
+\((x+2)F=O(k\log k)\). Dropping the positive integer factors for the
+appended layers now gives
+\begin{equation}\label{eq:pool-lower}
+ I(k)\ge \exp\{H_k-O(k\log k)\}.
+\end{equation}
+
+\subsection{A uniform count with a divisor bound}
+
+For an irreducible \(S\) counted by \(I(k)\), write
+\(N=\operatorname{lcm}S\) and \(U=\log\mathrm d(N)\). For a real
+\(q\ge0\), let \(E_k(q)\) be the number of such \(S\) with \(U\le q\).
+We claim, uniformly in \(q\),
+\begin{equation}\label{eq:pool-cap}
+ E_k(q)\le\exp\left\{\int_0^k \min(f_k(t),q)\,dt+
+                              O(k(\log k)^2)\right\}.
+\end{equation}
+
+Fix a covering assignment for \(S\). The Chinese remainder theorem
+and base-\(p\) expansions identify residues modulo \(N\) with a product
+of digit sets of sizes \(p_i\), one coordinate \(i=(p,j)\) of size
+\(p_i=p\) for each \(1\le j\le v_p(N)\). A row, meaning the class of
+one modulus \(d\), fixes the first \(v_p(d)\) digits from the least
+significant end at each prime. Call their union its support. Every
+coordinate belongs to at least one support.
+
+For any nonempty set \(J\) of coordinates, the rows touching \(J\)
+project to a cover of the \(J\)-product. Indeed the rows avoiding \(J\)
+are a proper subset. Some choice of the outside digits misses them
+all, since otherwise that subset covers. Pair those outside digits
+with each word on \(J\) to obtain the assertion.
+
+Let \(b\in\{1,2\}\). For \(b=1\) call every row touching \(J\) short.
+For \(b=2\) call such a row short if it fixes at most
+\(L=\lfloor\log_2 k\rfloor\) digits in \(J\). There exists a nonempty
+\(A\subseteq J\) for which
+\begin{equation}\label{eq:pool-hall}
+ \#\{\text{short rows whose support in \(J\) lies in \(A\)}\}
+       >\sum_{i\in A}(p_i-b).
+\end{equation}
+Otherwise give coordinate \(i\) exactly \(p_i-b\) slots and connect
+each short row to all the slots at the coordinates it fixes in \(J\).
+Taking \(A\) to be the union of the projected supports of any
+nonempty collection of short rows verifies Hall's condition. Match
+each short row to a distinct slot. At coordinate \(i\), discard the
+values prescribed by the rows matched there and retain any \(b\)
+remaining values. The resulting product avoids all short rows. For
+\(b=1\) this already contradicts projected coverage. For \(b=2\)
+each remaining projected row covers at most \(2^{-L-1}\) of the
+product, and \(k2^{-L-1}<1\), again a contradiction.
+
+Apply \eqref{eq:pool-hall} with \(b=1\) and remove \(A\) from \(J\)
+repeatedly, starting with all coordinates. Rows counted at one step
+cannot be counted later. Summing gives the strict bound
+\begin{equation}\label{eq:pool-strict}
+ w(N):=\sum_p (p-1)v_p(N)\le k-1 .
+\end{equation}
+In particular there are at most \(k-1\) coordinates, all bases are
+at most \(k\), and \(N\le 2^{k-1}\) by \(p\le 2^{p-1}\). Taking the
+first \(v_p(N)\) items of each prime in \eqref{eq:pool-dual} gives
+\(U\le F\).
+
+Repeat the removal procedure with \(b=2\) starting with just the
+coordinates of odd primes. The successive sets \(A\) form ordered
+blocks. At each block designate exactly
+\(c=\sum_{i\in A}(p_i-2)\) of the short rows counted there. These
+choices are disjoint across blocks. Put \(G=\sum c\le k\), the sum
+over blocks, and leave \(k-G\) rows undesignated.
+
+Record all the coordinates, their block indices, and the designation
+of each row, indexing the moduli in increasing order. By
+\eqref{eq:pool-strict} this costs \(O(k)\) integers in \([0,k]\).
+In particular the record determines \(N\). For a row designated at
+a block, let \(m_p\) count coordinates of prime \(p>2\) in earlier
+blocks and put \(t=\sum_{p>2}(p-2)m_p\). On earlier coordinates the
+support of this row has at most \(\prod_{p>2}(1+m_p)\) possibilities.
+Even if digits were removed out of order, the selected digits at
+one prime form an initial segment in the natural order on those
+earlier coordinates.
+
+We have
+\begin{equation}\label{eq:pool-prefix}
+ \sum_{p>2}\log(1+m_p)\le f_k(t)+O(\log k).
+\end{equation}
+Indeed take \(y\) giving equality in \eqref{eq:pool-dual} at \(t\).
+Subtracting \((p-2)/y\) from each of the first \(m_p\) values bounds
+the left side by
+\[
+ t/y+\sum_{p>2,j}\bigl(a_j-(p-2)/y\bigr)_+ .
+\]
+Compared with the positive parts in \eqref{eq:pool-dual}, the
+increase at each term is at most \(1/y\) and is possible only for
+\(j\le y/(p-2)\). The total increase is therefore at most
+\(\sum_{2<p\le k+1}1/(p-2)=O(\log k)\).
+
+There are at most \(k\) choices of the binary exponent and at most
+\((k+1)^L\) ways to record up to \(L\) coordinates in the current
+block, using zero padding. No later coordinate occurs. Thus there
+are at most \(\exp(f_k(t)+O((\log k)^2))\) choices for that modulus,
+since a support determines the modulus. An undesignated row obeys
+the same estimate with \(t=G\), using all the odd coordinates as
+earlier coordinates. For the records contributing to \(E_k(q)\)
+each modulus also has at most \(\mathrm d(N)\le e^q\) choices.
+This second bound applies to each row of the same record, even
+though \(N\) varies between records.
+
+Write \(g(t)=\min(f_k(t),q)\). There are at most
+\(\exp(O(k\log k))\) possible records. On multiplying the row bounds
+and summing over records, the exponent is at most
+\(O(k(\log k)^2)\) plus the maximum of
+\[
+ \sum_{\mathrm{blocks}} c\,g(t)+(k-G)g(G)
+      \le \int_0^k g(t)\,dt .
+\]
+Here each \(t\) is the cumulative cost of preceding blocks, so the
+inequality follows from monotonicity. This proves \eqref{eq:pool-cap}.
+The encoding uses no count of assignments. Every admissible set
+admits a record, and any multiple encodings only increase the bound.
+
+\subsection{From area loss to a relative estimate}
+
+With \(q=F\), equations \eqref{eq:pool-lower} and \eqref{eq:pool-cap}
+give
+\[
+ H_k-O(k\log k)\le \log I(k)\le H_k+O(k(\log k)^2).
+\]
+To obtain a bound for an exceptional \emph{fraction}, let
+\(\Delta=k^{5/16}\). If \(F<\Delta\), no set has \(U\le F-\Delta\).
+Otherwise use \(q=F-\Delta\). Since \(f_k(0)=0\), concavity gives
+\(f_k(t)\ge tF/k\), whence
+\[
+ \int_0^k(f_k(t)-q)_+\,dt\ge
+ \int_0^k(tF/k-q)_+\,dt=\frac{k\Delta^2}{2F}
+ \ge \frac{k^{9/8}}{6}.
+\]
+Inserting this loss into \eqref{eq:pool-cap} and dividing by
+\eqref{eq:pool-lower} bounds the fraction with \(F-U\ge\Delta\) by
+\begin{equation}\label{eq:pool-fraction}
+ \exp\{-k^{9/8}/6+O(k(\log k)^2)\}
+ \le \exp(-k^{9/8}/12)
+\end{equation}
+for all sufficiently large \(k\). It is the cap on each row that
+produces this loss. The two unrestricted estimates for \(\log I(k)\)
+alone would not imply it.
+
+\subsection{Passing from the period to each modulus}
+
+Write \(e_p=v_p(N)\), and let \(\mathcal D\) be the symmetric
+difference of the sets of items with \(j\le e_p\) and \(j\le h_p\).
+By equality in \eqref{eq:pool-dual} at \(k\),
+\begin{equation}\label{eq:pool-loss}
+ x(F-U)=k-w(N)+
+ \sum_{(p,j)\in\mathcal D}|p-1-xa_j|.
+\end{equation}
+Indeed subtract \(xU=\sum_p\sum_{j\le e_p}xa_j\) from
+\(xF=k+\sum_{p,j}(xa_j-(p-1))_+\). The difference after accounting
+for \(w(N)\) is precisely the sum displayed, with zero contribution
+from ties. All terms on the right are nonnegative by
+\eqref{eq:pool-strict}.
+
+Take \(0<\rho\le1/2\). Differing items for which
+\(|p-1-xa_j|\ge\rho(p-1)\) have total cost at most
+\(x(F-U)/\rho\). At a fixed level the remaining items satisfy
+\[
+ \frac{xa_j}{1+\rho}<p-1<\frac{xa_j}{1-\rho}.
+\]
+There are at most \(4\rho xa_j+1\) integers in this interval, each
+at most \(2xa_j\). Using \(\sum a_j^2\le 2\) and
+\(\sum_{j=1}^{k+1}a_j=\log(k+2)\) gives
+\[
+ \sum_p(p-1)|e_p-h_p|
+   \le \frac{x(F-U)}{\rho}+16\rho x^2+2x\log(k+2).
+\]
+For \(F-U<k^{5/16}\) put \(\rho=k^{-3/32}\). With
+\(x=O(\sqrt{k}\log k)\), the right side is
+\(O(k^{29/32}(\log k)^2)\). If \(r\) primes have \(e_p\ne h_p\),
+their costs are distinct positive integers, so \(r(r+1)/2\) is
+bounded by the same quantity. Consequently
+\[
+ r=O(k^{29/64}\log k)=o(k^{15/32}).
+\]
+For every \(d\in S\), \(v_p(d)\le e_p\), so excess over \(h_p\)
+can occur only among these \(r\) primes. The base and exponent
+bounds hold by \eqref{eq:pool-strict}. Thus the entire \(S\) lies
+in \(V_k\) for large \(k\). This implication suffices even though
+sets drawn from \(V_k\) may have different exceptional primes for
+different members.
+
+Together with \eqref{eq:pool-fraction} this proves
+\[
+ 0\le I(k)-\#\{S\subseteq V_k:|S|=k,\ S\text{ irreducible}\}
+     \le 2^{-k}I(k)
+\]
+eventually. In fact the argument above gives the smaller multiplier
+\(\exp(-k^{9/8}/12)\) eventually, since \(k^{1/8}/12\) eventually
+exceeds \(\log 2\). This strengthening is a written estimate.
+The formal result uses \(2^{-k}\).
+
+\paragraph{Size of the pool.}
+Let \(M=\prod_{p\le k+1}p^{h_p}\), over primes. All its divisors
+above one occur in \(V_k\). The only difference between the items
+forming \(M\) and the fractional optimum is at the boundary ratio.
+At most one prime at each level has that ratio, so
+\[
+ F\le\log\mathrm d(M)\le F+\sum_{j=1}^{k+1}a_j=F+\log(k+2).
+\]
+A member of \(V_k\) is specified by a divisor of \(M\) and a list of
+up to \(\lfloor k^{15/32}\rfloor\) pairs of exceptional primes and
+replacement exponents. Padding by zero pairs gives
+\[
+ 0\le\log(|V_k|+1)-F=O(k^{15/32}\log k).
+\]
+Buying the first levels at all primes \(p\le\sqrt{k}\) costs at most
+\(k\), so \(F\gg\sqrt{k}/\log k\) by the elementary prime estimate.
+Hence \((\log(|V_k|+1)/F-1)(\log k)^a\to0\) for every fixed
+\(a\ge0\). This size estimate is independent of the relative
+counting argument.
+
+\begingroup
+\raggedright
+\paragraph{Correspondence with the formal statements.}
+In the \texttt{E1189} namespace the greedy rule and its dual value
+are linked by \texttt{Envelope.value\_formula} in
+\texttt{Structure/GreedyExact.lean}. The lower construction is
+\texttt{Layers.layer\_lower} in \texttt{LayerLower.lean}. The digit
+bound and the capped count are \texttt{Strict.charge\_le} and
+\texttt{Short.packed\_real\_capped} in \texttt{Strict.lean} and
+\texttt{ShortReal.lean}. The latter uses the ordering supplied by
+\texttt{Short.packed} in \texttt{ShortOrder.lean}. For \(k\ge10\),
+\texttt{Results.estimate} in \texttt{Results.lean} gives the explicit
+bounds \(A(k)-28k\log k\le\log I(k)\le A(k)+25k(\log k)^2\).
+
+\smallskip
+The formal proof chooses a divisor cutoff using the best lower product.
+In \texttt{ShortRatio.lean}, \texttt{Short.tally\_bound} bounds the
+discarded count times \(2^k\) by that product bound. In
+\texttt{ProfileLoss.lean}, \texttt{Envelope.profile\_identity} and
+\texttt{Envelope.distance\_bound} give the profile comparison.
+The resulting weighted distance is eventually at most
+\(3000000\,k^{7/8}(\log k)^4\) for every surviving set by
+\texttt{Envelope.concentration} in \texttt{ProfileConcentration.lean}.
+The retained sum obeys \texttt{Results.direct\_error} in
+\texttt{Structure1189.lean}. Finally \texttt{Grouped.membership},
+\texttt{Grouped.typical\_sandwich}, \texttt{Grouped.relative\_error}
+and \texttt{Grouped.typical\_precision} in
+\texttt{Grouped/Typical1189.lean} identify the individual test,
+compare the counts and give the relative and size estimates. The last formal estimate
+uses integer powers of $\log k$. Rounding $a$ up gives the stated
+extension to real exponents.
+The formal size estimate uses integer powers of \(\log k\). Rounding
+a real exponent up gives the stated extension.
+The comparison with the catalog definition is
+\texttt{Catalog.count\_eq} in \texttt{SecondOrder/Catalog1189.lean}.
+\par\endgroup

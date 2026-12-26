@@ -1,0 +1,634 @@
+\subsection{The minimum and the attainable interval}
+
+Put $\alpha=1-\log 2$. We first construct sets under a prescribed
+height bound and then invert this relation to obtain the minimum.
+
+\begin{theorem}\label{thm:minwindow}
+For each fixed $0<\varepsilon<\alpha/2$ and every sufficiently large integer $x$,
+every integer $k$ in
+\[
+       \varepsilon x\le k\le(\alpha-\varepsilon)x
+\]
+is the size of an irreducible subset of $\{2,\dots,x\}$. Consequently
+\[
+               \lim_{k\to\infty}\frac{m(k)}{k}=\frac1\alpha .
+\]
+\end{theorem}
+
+The proof first separates the small prime factors from the others.
+This allows us to work with repeated labels on a product of residue
+spaces. We give a covering assignment for the labels and then test an
+arbitrary new assignment. The main point is that the number of labels
+available at certain coordinates is exactly the number needed to cover
+the remaining points, even after the residues have changed.
+
+\subsection{The obstruction and the small prime factors}
+
+If $p^a$ divides a member of an irreducible set, it divides at least $p$
+members. Indeed, in a covering assignment choose an integer missed by all
+members $d$ with $p^a\not\mid d$, and translate it by integer multiples of
+their least common multiple $L$ (equal to one for the empty family).
+Since $p^a\not\mid L$, each remaining class hits at most one residue of the
+translation index modulo $p$. Indeed two hits would give
+$p^a\mid L(t_1-t_2)$ and hence $p\mid(t_1-t_2)$. This proves the assertion. If
+$x=\max S<p^a(p+1)$, the first $p$ multiples of $p^a$ would all have
+to occur. But $p^{a+1}$ would then divide just one member. Hence
+\[
+ S\subseteq P(x)=\{2\le d\le x\mid
+     p^a(p+1)\le x\text{ for every prime power }p^a\mid d,\ a\ge1\}.
+\]
+
+Here are the elementary prime estimates used below. We have
+$\vartheta(t)=\sum_{p\le t}\log p=O(t)$ by summing the bounds
+$\vartheta(2n)-\vartheta(n)\le\log\binom{2n}{n}\le2n\log 2$
+over dyadic intervals. Hence $\pi(t)=O(t/\log t)$ by splitting at
+$\sqrt t$. Factoring $n!$ gives
+\[
+ \log(n!)=\sum_{p^a\le n}\lfloor n/p^a\rfloor\log p
+          = n\sum_{p\le n}\frac{\log p}{p}+O(n),
+\]
+since $\sum_p\sum_{a\ge2}(\log p)/p^a<\infty$ and the first-power
+rounding error is at most $\vartheta(n)$. Integral comparison gives
+$\sum_{p\le t}(\log p)/p=\log t+O(1)$. Partial summation against
+$1/\log t$ yields, for fixed $0<u<v$,
+\begin{equation}\label{eq:minprime}
+ \sum_{x^u<p\le x^v}\frac1p
+       =\log(v/u)+O_{u,v}(1/\log x).
+\end{equation}
+In particular this interval contains $\gg_{u,v}x^u$ primes.
+Multiples up to $x$ of distinct primes above $\sqrt x$ are disjoint.
+There are $(\log 2+o(1))x$ such multiples by \eqref{eq:minprime}
+and the bound for $\pi(x)$. The remaining exclusions from $P(x)$ cost
+$o(x)$. For first powers they involve at most one prime between the
+positive root of $t(t+1)=x$ and $\sqrt x$, and for higher powers use
+the convergent sum $\sum_p\sum_{a\ge2}p^{-a}$, in which every fixed
+term eventually ceases to be excluded. Thus $|P(x)|=(\alpha+o(1))x$.
+
+\paragraph{A base leaving a single residue.}
+Build a period $D_0$ from one by adjoining prime factors in increasing
+order, with repetitions. At the $j$th occurrence of $p$, add $p-1$
+moduli $p^j u$ with distinct $u$ dividing the part of the previous
+period supported on smaller primes. These moduli are all distinct by
+their largest prime factor and its exponent. Each residue of the old
+period has $p$ lifts, and a new class meets at most one lift of each
+residue. Inductively, any subset with any assignment leaves at least one
+residue uncovered. A deletion leaves at least two, since every old
+uncovered residue retains a lift and a deletion at the current step
+leaves two lifts per old hole. Conversely, the full base can leave just
+zero by targeting the $p-1$ nonzero lifts of zero at each step.
+
+\begin{lemma}[Attaching a family of labels]\label{lem:minattach}
+Consider a product of residue spaces for distinct primes outside $D_0$.
+A label specifies a nonempty subset of the coordinates. An assignment
+chooses one value on each specified coordinate and covers the points
+agreeing with all these values. Suppose the full family can cover the
+product and every covering reassignment on any subfamily uses every
+label. Write $r_l$ for the product of primes specified by label $l$.
+Choose divisors $z_l$ of $D_0$ distinct within each fixed $r_l$, with
+$\operatorname{lcm}_l z_l=D_0$. Then adjoining all $z_l r_l$ to
+the base gives an irreducible set.
+\end{lemma}
+
+\begin{proof}
+Unique factorization separates all the moduli. Use the base leaving
+zero and prescribe zero modulo $z_l$ together with the covering
+assignment outside the base. The Chinese remainder theorem gives a
+cover. Conversely fix any covering reassignment after any deletions.
+For each base residue $y$ missed by the surviving base classes, all
+outside points can be combined with $y$. The surviving labels whose
+assigned residues agree with $y$ modulo $z_l$ must therefore cover the
+outside product. This forces every label to survive and agree. Any two
+missed residues consequently agree modulo all $z_l$, hence modulo $D_0$.
+The base has at least one hole, and a deletion there would leave two.
+\end{proof}
+
+\subsection{Prime groups and a supply of products}
+
+Fix $\delta=\varepsilon/100$. Choose constants in the following order,
+all independent of $x$, and then set $R=\lfloor x^\tau\rfloor$.
+\[
+\begin{gathered}
+ 0<B<\delta/100,\qquad 0<c<\delta B/100,\qquad D=\lceil1/c\rceil,\\
+ 0<2\beta<c,\qquad \log(c/(2\beta))>4/\delta,\qquad
+ \tau=\beta/(10D),\\
+ a=\tau/2,\qquad 0<d<\delta a/100,\qquad A=\lceil 1/d\rceil.
+\end{gathered}
+\]
+We use the primes up to $y=x^d$ for the base apart from a set $E$ of
+auxiliary primes specified below. The medium primes lie in $(y,x^c]$
+and the large primes in $(x^c,x^{1/2-c}]$.
+
+Divide the exponent interval $[c,1/2-c]$ into $m$ equal pieces
+$[u_i,v_i]$ of width $h$ in increasing order. Group $i$ contains the
+large primes in $(x^{u_i},x^{v_i}]$. Fix $m\ge2$ so large that
+$Dh<\beta/2$ and $h/c^2<\delta$. Let $\mathcal F$ consist of the
+sets $T$ of group indices satisfying
+\begin{equation}\label{eq:minshape}
+ 2\le |T|\le D,\qquad
+ \sum_{i\in T}u_i\ge1-2B,\qquad
+ \sum_{i\in T}v_i\le1-\beta,\qquad
+ u_{\max T}>2B .
+\end{equation}
+If $S,T\in\mathcal F$ and $S\subseteq T$, then $\max T\in S$.
+Omitting the largest index would subtract more than $2B$ from a sum
+at most one. For $T\in\mathcal F$ let $P$ range over tuples of one
+large prime from each group of $T$, writing $r(P)$ for their product.
+Thus $x^{1-2B}\le r(P)\le x^{1-\beta}$. The last two groups form an
+allowed pair, since their lower endpoints sum to $1-2c-3h>1-2B$
+and their upper endpoints sum to $1-2c-h<1-\beta$. All its tuples have
+$r(P)\le x^{1-2c}$. There are more than $2x^{2B}$ such tuples for
+large $x$, by \eqref{eq:minprime} even with one of the primes fixed.
+
+Partition the medium primes into nonempty groups $Q_j$ by intervals of
+ratio $1+\eta$, truncating the last interval and discarding empty
+groups. Choose $\eta>0$ so small that
+\[
+       (1-\delta)(1+\eta)^A\le1,\qquad
+       \eta\log(c/d)<\delta .
+\]
+Split off a group of exactly two primes from one interval, which is
+possible by \eqref{eq:minprime} and the $O(\log x)$ interval count.
+Write $n_j=|Q_j|$ and $U_j=\max Q_j$. Uniformly for $q\in Q_j$,
+$n_j=o(q)$ by the bound for $\pi((1+\eta)q)$.
+
+\paragraph{Auxiliary primes and the base.}
+Each large group has a separate prime $g_i$ called its gate. Their
+product $G$ is at most $x^{c/8}$. Each group of either kind has a
+selector consisting of $L$ separate prime coordinates, whose product
+$H$ may depend on the group and satisfies
+\[
+            x^{1/2-3c/4}\le H\le x^{1/2-c/2}.
+\]
+For this take a fixed integer $L\ge2$ with $(1/2-c/2)/L<d$ and choose
+each selector prime between the $L$th roots of the two bounds. Take
+the gate primes in a fixed exponent interval strictly inside
+$(0,\min(d,c/(8m)))$. By \eqref{eq:minprime} all these primes can be
+chosen distinct. They form $E$, of size $O(\log x)$ with
+$\sum_{p\in E}1/p=o(1)$.
+
+Take $D_0=\prod_{p\le y,\ p\notin E}p^{\lfloor\log y/\log p\rfloor}$.
+To construct the base above choose $p-1$ multipliers $u\le2p$ per
+step. For $p$ below the first excluded prime use $1,\dots,p-1$.
+Otherwise augment this list by $2v$ for odd $p/2<v<p$ and discard
+multiples of excluded primes. The added list has $p/4+O(1)$ entries
+and at most $2p\sum_{q\in E}1/q=o(p)$ entries of the combined list are
+lost. Each retained number divides the earlier part of $D_0$, since its
+prime powers are below $p$ for large $p$. The base has
+$O(y^2\log x)=o(x)$ moduli, all at most $2y^2$. We also have, for
+any fixed $0<w<v$,
+\begin{equation}\label{eq:minstock}
+       |\{1\le z\le x^v\mid z\text{ divides }D_0\}|\ge x^w
+       \quad\text{for large }x .
+\end{equation}
+Indeed, choose a fixed integer $b$ with $v/b<d$ and form products of
+$b$ distinct unexcluded primes between $x^{(w+v)/(2b)}$ and $x^{v/b}$.
+The lower bound follows by \eqref{eq:minprime} and unique factorization.
+
+
+\paragraph{Counting usable products.}
+For each $P$, consider the pairs $(J,z)$ where $J$ is a nonempty set
+of at most $A$ medium group indices and
+\begin{equation}\label{eq:minfit}
+     z\mid D_0,\qquad 1\le z\le x^a,\qquad
+     z\,r(P)\prod_{j\in J}U_j\le x.
+\end{equation}
+Each pair gives $N(J)=\prod_{j\in J}n_j$ numbers
+$z\,r(P)\prod_{j\in J}q_j$ with $q_j\in Q_j$. All these numbers
+are distinct across the choices by factorization.
+
+\begin{lemma}\label{lem:minproducts}
+These choices yield at least $(\alpha-\varepsilon)x$
+distinct integers for all sufficiently large $x$.
+\end{lemma}
+
+\begin{proof}
+Choose $n$ uniformly from $1,\dots,x$. The probability of no prime
+factor above $\sqrt x$ is $\alpha+o(1)$ as shown earlier. We bound
+the further losses as absolute probabilities, without conditioning.
+Removing $n$ outside $[x^{1-B/4},(1-\delta)x]$ costs at most
+$\delta+o(1)$. Removing multiples of primes from $x^{1/2-c}$ to
+$\sqrt x$ costs at most $\log(1/(1-2c))+o(1)<\delta$.
+Multiples of primes in $E$ or prime powers $p^l>y$ with $l\ge2$
+cost $o(1)$ by the reciprocal sum for $E$ and convergence of the
+sum over higher powers.
+
+Let $s_t(n)$ denote the part of $n$ supported on primes at most $x^t$,
+including all multiplicities. The factorial estimate above gives
+\[
+ \mathbb E\log s_t(n)
+ \le\sum_{p\le x^t}\sum_{l\ge1}\frac{\log p}{p^l}
+ = t\log x+O(1).
+\]
+By Markov's inequality the losses from imposing $s_d(n)\le x^a$
+and $s_c(n)\le x^B$ are each below $\delta$. Among integers
+$n\ge x^{1-B/4}$ those having no prime factor above $x^{3B}$ have
+$s_{3B}(n)=n$, so this loss is at most $3B/(1-B/4)+o(1)<\delta$.
+We also require some prime factor in $(x^{2\beta},x^c]$.
+The number of such distinct factors has mean
+$\mu+o(1)$ with $\mu=\log(c/(2\beta))$ by \eqref{eq:minprime}
+and rounding error at most $x^{c-1}$. Its second factorial moment is
+at most $(\sum_{x^{2\beta}<p\le x^c}1/p)^2$, by counting multiples
+of pairs. The variance is at most $\mu+o(1)$, so the loss is at most
+$1/\mu+o(1)<\delta$.
+
+It remains to exclude two distinct prime factors from the same group.
+The loss is bounded by the sum over groups of the squares of their
+reciprocal sums. For large groups this is at most
+$m(h/c)^2+o(1)<\delta$ by \eqref{eq:minprime}. For medium groups
+each reciprocal sum is at most $\eta+1/y$ by interval length, and
+the total is $\log(c/d)+o(1)$. This loss is also below $\delta$.
+
+For a remaining $n$, its large factors have product
+$r(P)=n/s_c(n)$ between $x^{1-5B/4}$ and $x^{1-2\beta}$, with
+at most $D$ factors and at least two. Rounding the exponent of each
+factor down or up changes the sum by at most $Dh<\beta/2$. The factor
+above $x^{3B}$ guarantees the final condition of \eqref{eq:minshape}.
+The medium factors occupy a nonempty set $J$ of at most $A$ groups.
+Taking $z=s_d(n)$, all its prime powers divide $D_0$ and replacing
+medium primes by their group maxima inflates $n$ by at most
+$(1+\eta)^A$. Thus \eqref{eq:minfit} holds. The combined loss is
+at most $10\delta+o(1)<\varepsilon$.
+\end{proof}
+
+\subsection{A product cover of adjustable size}
+
+We now specify labels on the outside product of all gate, selector,
+large and medium coordinates. A selector has $H$ possible vectors,
+called slots. A label on a collection of coordinates tests equality
+to a single assigned vector on those coordinates. Several labels may
+specify the same coordinates. The following list describes their
+numbers and one covering assignment. All assignments will be allowed
+when we prove necessity.
+
+\paragraph{Gates and selectors.}
+Place $\prod_i(g_i-1)$ labels on the full gate vector, one for each
+vector with every component nonzero. Call a large group active when
+its gate is zero. A group containing $n$ primes satisfies
+$n\le x^{1/2-c}<H$. Place $H-n$ labels on its selector to cover all but $n$ slots, putting the remaining slots
+in bijection with its primes.
+
+\paragraph{Ordinary labels.}
+For each large prime $p$ place $p-R$ labels, each testing $p$ and one
+digit of its group, meaning one of the $L$ selector coordinates or its
+gate. Distribute the labels as equally as possible among the $L+1$
+digits. Prescribe distinct $p$-values outside a designated set of
+$R$ values called colors. On its digit each label tests the corresponding
+component of the slot for $p$ or gate value zero, as appropriate.
+Thus a point avoiding these labels in an active group must have a
+color at the prime selected by its slot. At a medium prime $q$ use
+$q-1$ labels in the same way, with just the $L$ selector digits and a
+single remaining $q$-value. Each digit at a prime $p$ of either kind
+has at least $\lambda p$ labels for all large $x$, where we fix
+$\lambda=1/(3(L+1))$.
+
+\paragraph{Extra labels.}
+Identify the colors at every large prime with $\{1,\dots,R\}$ and
+assign distinct colors $c_S$ to the members $S$ of $\mathcal F$,
+possible since $\mathcal F$ is fixed. For a gate vector with nonempty
+active set $T$, put $i=\max T$ and
+\[
+      C(T)=|\{S\in\mathcal F\mid i\in S\subseteq T\}|.
+\]
+For each prime $p$ of group $i$, place $R-C(T)$ labels testing the
+full gate vector and $p$. At this vector use them to cover every
+color except the $c_S$ counted in $C(T)$. In particular each prime
+has at most $GR$ extra labels in total.
+
+\paragraph{Cross labels.}
+For each tuple $P$ on $S\in\mathcal F$ make $R^{|S|-1}$ positions,
+one for every choice of colors on the primes except the prime in
+group $\max S$, which always gets $c_S$. Any subset of the pairs
+$(J,z)$ in \eqref{eq:minfit} may be placed at separate positions of
+$P$, since their number is at most
+$O(x^a(1+\log x)^A)< R$. For a position with pair $(J,z)$ place
+one cross label for each choice of $q_j\in Q_j$ for $j\in J$.
+It tests the large primes in $P$ with the position's colors and those
+medium primes with their designated remaining values. A position
+without a pair has just one label testing the large primes alone.
+For later use, fix one tuple $P_0$ from the last two large groups.
+Always place all pairs $(\{j\},1)$ at $P_0$, which fit since
+$r(P_0)\le x^{1-2c}$. This ensures that every medium prime occurs.
+
+To see coverage, a point avoiding the gate, selector, ordinary and
+extra labels has a nonempty active set $T$ and gives selected primes
+in all groups. At the selected prime in group $\max T$ its color must
+be $c_S$ for some $S$ counted in $C(T)$. The selected primes in $S$
+and their colors determine a position. At that position take the
+cross label using the selected medium primes in its specified groups.
+All its tests pass. This uses the same assignment for every point.
+
+\subsection{Testing an arbitrary reassignment}
+
+Suppose a subfamily covers with arbitrary assigned values. Call a slot
+available if it avoids all surviving selector labels for its group.
+A group of $n$ primes has at least $n$ available slots. At a prime $p$
+fix the slot, and for a large prime also the gate value of its group.
+Count as failures all its deleted ordinary labels and all those whose
+digit test fails. Say that $p$ is eligible at this setting if there
+are fewer than $\lambda p/3$ failures. A prime is eligible at at most
+one setting, since at two different settings the failures would sum
+to at least $\lambda p$ on a differing digit. The number of free
+prime values avoiding ordinary labels is at least the original
+remainder ($R$ or one) plus the failures, even if assigned values
+coincide. For a large prime exclude also the values tested by extra
+labels assigned to the current full gate vector. At every ineligible
+large prime at least $\lambda p/4$ values remain for large $x$,
+since $GR\le x^{c/8+\tau}=o(x^c)$.
+
+\paragraph{Sampling the medium coordinates.}
+Independently in each medium group $Q_j$ choose a slot as follows.
+If an available slot has no eligible prime, use one such slot.
+Otherwise uniqueness of eligibility bounds the number of available
+slots by $n_j$, forcing equality and a bijection to the primes.
+Choose uniformly among them. Given all slots, sample the prime values
+independently and uniformly among their free values, with one
+exception. If a prime has a unique free value at an eligible sampled
+slot, exclude that particular value at all other slots. Here a sampled
+slot means one having positive probability under the stated rule.
+At every ineligible setting at least $4n_j$ choices remain even after
+this exclusion, since $n_j=o(q)$.
+
+For any prescribed value at $q\in Q_j$, its probability is at most
+$1/n_j$. Indeed the exceptional singleton value has exactly this
+probability. Any other value has probability at most $3/(4n_j)$,
+since the eligible slot contributes at most $1/(2n_j)$ and the other
+slots together at most $1/(4n_j)$. In particular the stricter bound
+holds for all values if a selector label of that group was deleted
+or an ordinary label of $q$ was deleted. In the first case there are
+more than $n_j$ available slots, so the rule selects a slot without
+eligible primes. In the second case at least two values remain free
+at every setting.
+
+For each position let $X$ be the number of surviving cross labels
+passing all their medium tests. By independence between groups,
+$\mathbb E X\le1$. If one label there is deleted, or one of its medium
+coordinates satisfies the stricter bound for all values, then
+\begin{equation}\label{eq:minloss}
+                \mathbb E X\le 1-\frac1{4x}.
+\end{equation}
+Indeed there are $N(J)\le x$ labels each of probability at most
+$1/N(J)$, and one loses at least $1/(4N(J))$ in the stated cases.
+Here $N(\varnothing)=1$ for an unfilled position.
+
+\begin{lemma}\label{lem:minmoment}
+With probability at least $1-x^{-5}$, at every position at most
+$x^\tau$ labels pass the medium tests.
+\end{lemma}
+
+\begin{proof}
+Condition on the slots. In each participating group at most one prime
+is eligible. For a fixed position expand $X^b$ as the sum over ordered
+$b$-tuples of surviving labels, repetitions allowed. Given the success
+of any preceding labels of positive joint probability, at most $b$
+prime coordinates in each group have been exposed. The others remain
+conditionally independent because success fixes individual values.
+For the next label bound each exposed or eligible coordinate's
+probability by one and each remaining coordinate's by $1/(4n_j)$.
+Summing these bounds over the choice of prime in a group gives at
+most $b+2$. Multiplication over the at most $A$ groups bounds the
+conditional sum of the next success probabilities by $(b+2)^A$.
+This argument allows the prescribed values to depend on the whole
+tuple. Iteration gives $\mathbb E X^b\le(b+2)^{Ab}$, also after
+averaging the slots. There are at most $x^{1-\beta}$ tuples by
+factorization and at most $R^D$ positions per tuple. Choose a fixed
+integer $b$ with $b\tau>7$. Markov's inequality and a union bound give
+exceptional probability at most
+$x^{1-\beta}R^D(b+2)^{Ab}x^{-b\tau}<x^{-5}$ for large $x$.
+\end{proof}
+
+\paragraph{Avoiding the ineligible large primes.}
+Fix a gate vector missed by the surviving gate labels and available
+large slots with at most one eligible prime in each large group.
+Suppose values have been fixed in the free sets of the eligible primes.
+For any good medium outcome from Lemma~\ref{lem:minmoment}, we claim
+that one of the passing cross labels uses only eligible large primes
+and hits all its specified large values.
+
+Otherwise, choose the ineligible large values independently and
+uniformly among their remaining values. Each potentially successful
+cross label gives a bad event involving a nonempty set of at most
+$D$ random coordinates. Its probability is at most the product of
+$4/(\lambda p)$ over these coordinates. There are at most
+$R^Dx^\tau$ passing labels per large tuple. Give weight one to an
+eligible prime and $4/(\lambda p)$ to each other large prime. The
+sum of all weights is $O(1)$ by \eqref{eq:minprime} and the fixed
+number of groups. Hence the sum of event probabilities involving
+a particular random coordinate $p$ is at most
+\[
+  R^Dx^\tau\,\frac4{\lambda p}
+   \left(1+\sum_{\text{large }q}\operatorname{weight}(q)\right)^D
+        =O(x^{(D+1)\tau-c})=o(1).
+\]
+Indeed, after removing $p$, expanding the power counts all possible
+remaining supports at least once.
+
+For completeness, join events sharing random coordinates. Each event
+has neighbors of total probability $o(1)$ since it uses at most $D$
+coordinates. Conditional on avoiding any collection of other events,
+its probability is at most twice its original probability. To prove
+this by induction on the size of the collection, first condition only
+on avoiding nonneighbors, which leaves the probability unchanged by
+independence. If there are neighbors in the collection, their total
+conditional probability is at most twice their original sum by the
+induction hypothesis, hence below $1/2$. Dividing by the probability
+of avoiding them costs a factor at most two. All conditioning events
+have positive probability by the same induction, since each individual
+probability is $o(1)$. Thus all bad events can be avoided. This
+contradicts coverage and proves the claim, including when there are no
+eligible primes.
+
+
+\paragraph{Recovering the gate values.}
+For each large group, consider eligibility across all gate values for
+each available slot. Each prime can occur at most once. If a slot
+has no eligible prime at any gate value, choose that slot. Otherwise
+every slot has an eligible prime somewhere, forcing exactly as many
+slots as primes and a bijection by counting. In that case choose any
+slot. Thus each chosen slot allows at most one activating gate value,
+meaning a value with some eligible prime. Every vector avoiding all
+these activating values must be hit by a gate label, by the preceding
+claim with no eligible primes. There are at least $\prod_i(g_i-1)$
+such vectors, and exactly this many gate labels were provided.
+Consequently every gate label survives, every chosen slot has one
+activating value, and no group had a slot devoid of eligible primes.
+All large groups therefore have bijections, and all their selector
+labels survive. Varying the chosen slots shows that the activating
+value in each group is independent of the slot. Indeed the product
+of the complements of the activating values is always the very same
+set of gate vectors hit by gate labels, so all its nonempty projections
+are fixed.
+
+Redefine the active set $T$ of a vector by these recovered values.
+Every vector with nonempty $T$ is missed by the gate labels, and
+we can select any one prime in each active group by choosing its slot.
+All other large primes are ineligible.
+
+\paragraph{The residual grid.}
+Fix such a vector and selection. In each active group $j$ write $d_j$
+for the number of free values at its selected prime after the ordinary
+and extra labels have been accounted for. When all $d_j>0$, define
+$X_{S}$ to be the sum of the position counts $X$ on the tuple of
+selected primes in $S\in\mathcal F$, $S\subseteq T$. Every good medium
+outcome forces a cover of the product of the free sets by these passing
+labels. A label on $S$ covers at most the fraction
+$1/\prod_{j\in S}d_j$ of this grid. Averaging over the original medium
+law gives
+\begin{equation}\label{eq:mingrid}
+ 1-x^{-5}
+ \le\sum_{\substack{S\in\mathcal F\\ S\subseteq T}}
+      \frac{\mathbb E X_S}{\prod_{j\in S}d_j}
+ \le\sum_{\substack{S\in\mathcal F\\ S\subseteq T}}
+      \frac{R^{|S|-1}}{\prod_{j\in S}d_j}.
+\end{equation}
+The first inequality uses only nonnegativity on the exceptional
+outcomes. Conditioning the expectations on goodness could spoil the
+individual estimates.
+
+
+\paragraph{Exhausting the extra labels.}
+Proceed in increasing order of $i=\max T$. We prove that for every
+prime $p$ of group $i$, at each gate vector with this maximum, exactly
+$R-C(T)$ extra labels of $p$ survive and are assigned to that vector.
+These assignments exhaust all extra labels of $p$.
+
+Assume the conclusion for smaller indices. For a vector with maximum
+$i$ no selected prime of a smaller group can have an extra label
+assigned here, so $d_j\ge R$ for $j\in T\setminus\{i\}$. Select an
+arbitrary prime $p$ in group $i$. If $d_i>C(T)$, all the widths are
+positive. Writing $M=|\mathcal F|$, the last sum of
+\eqref{eq:mingrid} is at most
+\[
+        \frac{C(T)}{d_i}+\frac M R
+        \le\frac M{M+1}+\frac M R<1-x^{-5}
+\]
+for large $x$. Thus $d_i\le C(T)$, also allowing width zero.
+Before accounting for extra labels at least $R$ values were free,
+so at least $R-C(T)$ extra labels of $p$ must be assigned here.
+The sum of these requirements over all such gate vectors equals the
+entire original stock for this very prime. Indeed the number of
+vectors for any fixed nonempty $T$ is $\prod_{j\notin T}(g_j-1)$
+regardless of the recovered activating values. Each assigned extra
+label tests the full vector and can serve only once. Thus the lower
+bounds on extra labels are equalities, completing the induction.
+Since $R-C(T)$ labels can remove at most $R-C(T)$ values, we obtain
+$d_i=C(T)$ and every extra label survives. Taking $T=\{i\}$ forces
+all the ordinary labels of $p$ to survive as well, since a deletion
+would have left at least $R+1$ free values before the $R$ extra labels.
+
+\paragraph{Forcing the cross labels.}
+Take $T\in\mathcal F$ and any tuple of its primes. Choose a vector with
+active set exactly $T$ and select this tuple. Every allowed $S\subseteq T$
+contains $i=\max T$ by \eqref{eq:minshape}. Hence $d_i=C(T)\ge1$,
+all other widths are at least $R$, and each term of the last sum
+of \eqref{eq:mingrid} is at most $1/C(T)$. There are exactly $C(T)$
+terms. If \eqref{eq:minloss} holds at even one position of this tuple,
+the middle sum in \eqref{eq:mingrid} falls below the last by at least
+\[
+        \frac1{4x\prod_{j\in T}d_j}\ge \frac1{4x^2},
+\]
+since the widths are bounded by their primes and $r(P)\le x$.
+This contradicts \eqref{eq:mingrid}. All cross labels thus survive.
+Every medium prime occurs in a cross label, so the same strict loss
+excludes deletion of any ordinary medium label or medium selector
+label. This proves necessity for every reassignment.
+
+
+\subsection{Distinct moduli, interpolation and the limit}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:minwindow}]
+For each label let $r_l$ be the product of the primes it tests.
+We check that Lemma~\ref{lem:minattach} applies with $z_l r_l\le x$.
+Unique factorization distinguishes different coordinate sets.
+The gate and selector primes are disjoint. The ordinary labels involve
+one large or medium prime and one auxiliary prime, whereas an extra
+label uses all $m\ge2$ gates. A cross label involves at least two large
+primes. These facts separate the different types.
+
+For every type except cross labels both the product $r_l$ and the
+number of labels with that product are at most $x^{1/2-c/2}$ for
+large $x$. Indeed gate and selector products are at most $G$ and
+$x^{1/2-c/2}$ respectively, and these also bound the corresponding
+label counts. An ordinary product is at most
+$x^{1/2-c+d}$ with multiplicity at most $x^{1/2-c}$. An extra
+product is at most $Gx^{1/2-c}$ with multiplicity at most $GR$.
+By \eqref{eq:minstock} there are enough divisors of $D_0$ up to
+$x^{1/2}$ for each product. In any one large selector the number of
+labels is at least $x^{1/2-3c/4}-x^{1/2-c}>y$. Use among its
+multipliers every maximal prime power dividing $D_0$, ensuring the
+required least common multiple.
+
+At positions with a pair $(J,z)$ take $z_l=z$ for every label
+there. The height bound is \eqref{eq:minfit}, and equal outside
+products force the same tuple and medium choices, so different
+positions with that product have distinct $z$. At unfilled positions
+the product is $r(P)\le x^{1-\beta}$, of multiplicity at most
+$R^D\le x^{\beta/10}$. Use \eqref{eq:minstock} with $v=\beta$
+to supply distinct multipliers here as well. Thus every permitted
+placement of pairs yields an irreducible set of height at most $x$.
+
+The base and all labels other than cross labels have total size
+$o(x)$. Indeed there are $O(\log x)$ selectors, at most
+$x^{1/2-c}$ primes with ordinary labels, and at most $GR$ extra labels
+per large prime. The total number of positions is at most
+$x^{1-\beta}R^D=o(x)$. With only the compulsory pairs at $P_0$
+the added cost is at most $\sum_j n_j\le x^c$. So this smallest
+construction has size less than $\varepsilon x$ for large $x$. With all
+pairs placed, Lemma~\ref{lem:minproducts} gives size at least
+$(\alpha-\varepsilon)x$.
+
+Every optional pair changes the size by
+\[
+         N(J)-1\le\prod_{j\in J} U_j\le x/r(P)\le x^{2B}.
+\]
+These changes can be chosen independently, since all positions needed
+for the full choice fit simultaneously. For the medium group of size
+two, its singleton pair with $z=1$ fits every tuple from the last two
+large groups, providing more than $x^{2B}$ optional unit changes after
+excluding $P_0$. Their subset sums fill an integer interval starting at
+zero. Adding the other changes one by one preserves this property,
+since the interval and its translate by the next change overlap or
+are adjacent. This proves the whole window.
+
+Finally $m(k)\ge k+1$ by distinctness. Applying $k\le |P(m(k))|$
+and the density estimate gives $\liminf m(k)/k\ge1/\alpha$.
+For fixed $\varepsilon$ as in the theorem take
+$x=\lceil k/(\alpha-\varepsilon)\rceil$. Then
+$\varepsilon x\le k\le(\alpha-\varepsilon)x$ for all large $k$,
+since $\varepsilon/(\alpha-\varepsilon)<1$. The window yields
+$\limsup m(k)/k\le1/(\alpha-\varepsilon)$. Letting $\varepsilon$
+decrease to zero proves the result.
+\end{proof}
+
+
+\begingroup
+\small\raggedright
+\paragraph{Correspondence with the formal proof.}
+In the accompanying \texttt{1189/Proof} development the statements
+are \texttt{E1189.full\_interval} in \texttt{JointComplete.lean} and
+\texttt{E1189.minimum\_asymptotic} in \texttt{JointAll.lean}.
+The predicate \texttt{Irred} in \texttt{Exact.lean} negates
+\texttt{Covers} separately for each proper subset. The attachment lemma
+is \texttt{Plan.irreducible} in \texttt{Attach.lean}. The label
+supports are \texttt{axes} in \texttt{JointPlanAxis.lean}, with
+\texttt{forward} in \texttt{JointPlanForward.lean} and
+\texttt{essential} in \texttt{JointEssential.lean} proving coverage
+and necessity for every survivor predicate and assignment.
+
+The written proof uses real exponents and two shorter arguments.
+Lemma~\ref{lem:minmoment} takes moments per position and sums the
+resulting bounds over the positions of a tuple. The formal proof
+takes moments for the whole tuple in \texttt{SharpMomentMixture.lean}
+and \texttt{JointSampling.lean}. Both give a uniform multiplicity
+bound for the avoidance step of
+\texttt{SharpAvoidMultiplicity.lean}. The induction on $\max T$
+here uses the exact counts at each prime encoded in
+\texttt{JointExtraSupply.lean}. Its conclusion about widths and
+surviving labels corresponds to \texttt{balance} and
+\texttt{all\_labels} in \texttt{JointConservation.lean} and
+\texttt{inversion} in \texttt{JointInversion.lean}, where the proof
+uses weighted sums. The formal arithmetic construction uses fixed
+integral scales in \texttt{DenseScale.lean}. The declarations
+\texttt{physical\_rows} and \texttt{dense\_rows} in
+\texttt{JointLimit.lean} supply the construction unconditionally.
+The formal check concerns that version of the proof.
+\par\endgroup

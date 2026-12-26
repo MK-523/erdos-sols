@@ -1,0 +1,59 @@
+Here we collect the domain of the functions and the known extremal
+and divisor results. These use only the strict bound~\eqref{eq:pool-strict}
+associated with Simpson~\cite{Simpson} and the prime-extension
+argument of Section~\ref{sec:pool}.
+
+\begin{proposition}\label{prop:max}
+The family $\mathcal I_k$ is nonempty exactly for $k\ge5$. On this
+domain $M(k)=3\cdot 2^{k-3}$.
+\end{proposition}
+\begin{proof}
+There is no empty cover. If $1\le k\le4$, the allowed periods
+$N$ with $w(N)\le k-1$ are among $1,2,4,8,3,6$. In this list
+$\mathrm d(N)-1\le w(N)$, so there are too few divisors.
+An irreducible set of any size has at least one odd prime in its
+period. A finite collection of distinct powers of 2 above
+one has reciprocal sum strictly below one, so it cannot cover by
+counting over a common period. For an odd prime $p$,
+$p/2^{p-1}\le 3/4$ since the ratio decreases for integers $p\ge2$.
+Thus $\max S\le N\le (3/4)2^{w(N)}\le 3\cdot2^{k-3}$.
+
+Take the sequence of $k-3$ copies of $2$ followed by $3$.
+Choose the pure powers $2,4,\ldots,2^{k-3}$ in the binary layers
+and the two moduli $3,6$ in the last layer. Close with $3\cdot2^{k-3}$,
+distinct for $k\ge5$. This attains the bound by the deletion
+argument proving~\eqref{eq:pool-product}. See also~\cite{PP,Ozturk,JRS}.
+\end{proof}
+
+\paragraph{Divisor sets.}
+For every odd prime $p$, use $p-1$ copies of 2 and then $p$.
+Take the pure powers of 2 up to $2^{p-1}$, the $p-1$ new divisors
+$p2^j$ for $0\le j\le p-2$, and finally $p2^{p-1}$. These are all
+divisors above one of $p2^{p-1}$, and the same proof applies.
+This recovers Sun's infinite family~\cite{Sun}. At $p=3$ the set
+is $\{2,3,4,6,12\}$.
+
+\paragraph{Reciprocal sums.}
+We give a short proof of the known order of growth
+\[
+             \tfrac12\log k-O(1)\le R(k)\le\log k+O(1).
+\]
+The upper estimate follows by comparison with the first $k$
+reciprocals starting at $1/2$. For large $k$ let $y=\lfloor\sqrt k\rfloor$.
+Process all prime powers $p^a\le y$ in increasing order, adjoining a
+factor $p$ to the period at this step. Take the $p-1$ distinct moduli
+$p^a m$ with $1\le m<p$. Every prime power dividing $m$ is smaller
+than $p$, so $m$ divides the preceding period and has no factor $p$.
+The total cost is at most $\sum_{n=2}^y(n-1)<k-1$. Append binary
+layers until the cost is $k-1$, using the new pure power of 2 at
+each one. The final period includes 3, so it is distinct from that
+last power. Add it to close the cover. Counting only the first layer
+of each prime gives
+\[
+ R(k)\ge\sum_{p\le y}\frac1p\sum_{m=1}^{p-1}\frac1m
+ \ge\sum_{p\le y}\frac{\log p}{p}=\log y+O(1)
+\]
+by the factorial estimate in Section~\ref{sec:min}. This is a
+written proof of the order estimate. See~\cite{FC,Ozturk,JRS}
+for earlier results. An exact finite evaluation is also possible,
+as shown in the next two sections.

@@ -1,0 +1,89 @@
+We prove Theorem~\ref{thm:second}. The count estimates of
+Section~\ref{sec:pool} reduce the question to computing $H_k$.
+For large $k$ write $f(r)=f_k(r)$ on $[0,k]$, using the unrestricted
+list of prime powers. The dual formula~\eqref{eq:pool-dual} gives for $r>0$
+\[
+ f(r)=\min_{x>0}\{r/x+D(x)\},\quad
+ D(x)=\sum_{j\ge1}a_j P(xa_j),\quad
+ P(u)=\sum_{p\ {\rm prime}}\bigl(1-(p-1)/u\bigr)_+ .
+\]
+Each sum at fixed $x$ has finite support. The ratio of the boundary
+item supplies a minimizing reciprocal price.
+
+\paragraph{A triangular sum.}
+The quantitative prime number theorem, in the form
+$\pi(t)=t/\log t+t/\log^2t+O(t/\log^3t)$, suffices here.
+The formal argument obtains a corresponding weighted estimate
+from the theorem on the Chebyshev function in~\cite{PNT}.
+For $u$ tending to infinity,
+\[
+ P(u)=u^{-1}\int_1^{u+1}\pi(t)\,dt
+     =\frac{u}{2\log u}+\frac{3u}{4\log^2 u}
+         +O\!\left(\frac{u}{\log^3 u}\right).
+\]
+Indeed the interval of length one beyond $u$ contributes $O(1)$
+after division by $u$. Differentiating
+$t^2/(2\log t)+3t^2/(4\log^2t)$ gives the two displayed terms
+of $\pi(t)$ up to $O(t/\log^3t)$, whose integral from $2$ to $u$
+is $O(u^2/\log^3 u)$ by splitting at $\sqrt u$.
+
+Write $l=\log x$. The terms with $j>\sqrt x$ contribute $O(\sqrt x)$
+to $D(x)$, by $P(u)\le u$ and $a_j\le1/j$. For $j\le\sqrt x$,
+$l+\log a_j\ge l/2-\log 2$. Expand the two inverse powers of
+$l+\log a_j$ around $l$ through order $l^{-2}$. The accumulated
+remainder is
+\[
+ O\!\left(\frac{x}{l^3}\sum_{j\ge1}
+      a_j^2(1+|\log a_j|^2)\right)=O(x/l^3).
+\]
+Extending the main sums to infinity costs $O(\sqrt x)$, using
+$\sum_{j>n}a_j^2|\log a_j|=O((1+\log n)/n)$. Consequently
+\begin{equation}\label{eq:dual-exp}
+ D(x)=\frac{\tau x}{2l}
+       +\left(\frac{3\tau}{4}-\frac{\beta}{2}\right)\frac{x}{l^2}
+       +O(x/l^3).
+\end{equation}
+
+\paragraph{Optimizing with a uniform error.}
+Put $L=\log r$, $x_0=\sqrt{rL/\tau}$ and $K=\sqrt{\tau r/L}$.
+The trial value $x=x_0$ costs $O(K)$. Thus any minimizer has
+$x\gg x_0$ by the term $r/x$. Also $x\ll x_0$ since $D$ is increasing
+and $D(Cx_0)/K\to C$ for each fixed $C>0$, while the trial cost
+divided by $K$ tends to 2. On this compact range of $y=x/x_0$,
+substitute $2l=L+\log L-\log\tau+2\log y$ in~\eqref{eq:dual-exp}.
+Uniformly,
+\[
+ \frac{r/x+D(x)}K
+ =y^{-1}+y+
+   \frac{y}{L}\left(-\log L+\log\tau-2\log y+3-2\beta/\tau\right)
+   +O\!\left((\log L/L)^2\right).
+\]
+The linear perturbation in $1/L$ changes from its value at $1$
+by $O(|y-1|\log L/L)$. The unperturbed excess $(y-1)^2/y$ absorbs
+this cost up to $O((\log L/L)^2)$ by completing the square.
+Evaluation at $1$ gives the reverse bound. Thus
+\[
+ f(r)=2K\left[1+\frac{b(L)}{L}+O\!\left((\log L/L)^2\right)\right],
+ \qquad b(L)=-\tfrac12\log L+\tfrac12\log\tau+\tfrac32-\beta/\tau .
+\]
+
+\paragraph{Integrating.}
+For $r$ sufficiently large, differentiate
+\[
+ B(r)=\frac{4\sqrt\tau}{3}\,\frac{r^{3/2}}{\sqrt L}
+                 \left[1+\frac{b(L)+1/3}{L}\right].
+\]
+The derivative of $L^{-1/2}$ contributes $-1/(3L)$ inside the
+normalized bracket, canceling $1/(3L)$. The derivative of the
+correction contributes $O(\log L/L^2)$ there. Hence
+$B'(r)-f(r)=O(K(\log L/L)^2)$. Integrating up to $k$ gives
+\[
+ H_k=B(k)+O\!\left(\frac{k^{3/2}}{\sqrt{\log k}}
+                \left(\frac{\log\log k}{\log k}\right)^2\right).
+\]
+For the error integral split at $\sqrt k$. Below this point the
+integral from a fixed sufficiently large lower endpoint is
+$O(k^{3/4})$, and above it $L$ is comparable to $\log k$.
+Finally $k(\log k)^2$ is smaller than the displayed error scale.
+This proves the theorem and explains the contribution
+$3/2+1/3=11/6$ to its coefficient.

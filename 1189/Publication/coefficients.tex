@@ -1,0 +1,93 @@
+Fix an integer $k\ge0$ and a finite set $V$ of integers above one.
+First intersect $V$ with $[2,2^k]$. By~\eqref{eq:pool-strict}
+this loses no irreducible $k$-set. Put
+\[
+ w=(k+1)^2,\qquad B=2^w,\qquad X=\{0,\ldots,2^k-1\}.
+\]
+For $s=1,2$, take the following coefficient in a polynomial in $t$,
+where $|T\bmod d|$ counts distinct residue classes, by setting
+\[
+ C_s=\sum_{T\subseteq X}(-1)^{|T|}[t^k]\!
+       \prod_{d\in V}\left(1+t B^{2^{d+1}}\bigl(d+s-|T\bmod d|\bigr)\right).
+\]
+With $\pop(n)$ the number of ones in the binary expansion of $n$, set
+\[
+ \boxed{\displaystyle
+  \Phi(V,k)=\frac{\pop\bigl((B-1)C_1\bigr)
+                 -\pop\bigl((B-1)(C_2-C_1)\bigr)}{w}.}
+\]
+We show that this counts precisely the irreducible $k$-subsets of $V$.
+
+\paragraph{The interval test.}
+The consecutive-point theorem of Crittenden and Vanden Eynden
+(see~\cite{Window}) has a short proof for this application.
+For any $h\le k$ chosen residue classes, the function
+\[
+       n\longmapsto\prod_{d}\left(e^{2\pi i(n-a_d)/d}-1\right)
+\]
+vanishes precisely on their union. Expanding and collecting terms
+gives a linear combination of at most $2^h$ functions $z^n$ with
+distinct nonzero bases $z$. If there are $m$ such bases, vanishing
+at $0,\ldots,m-1$ forces every coefficient to vanish by the
+Vandermonde determinant. This proves coverage on all of $\Z$, including
+negative integers, whenever the chosen classes cover $X$.
+
+\paragraph{Two counts for each set.}
+For a $k$-subset $S$ of $V$ put $a(S)=\sum_{d\in S}2^d$.
+Expansion and interchange of the finite sums give
+\[
+ C_s=\sum_{|S|=k} B^{2a(S)}Z_s(S),\qquad
+ Z_s(S)=\sum_{T\subseteq X}(-1)^{|T|}
+              \prod_{d\in S}(d+s-|T\bmod d|).
+\]
+Allow a modulus either to use a real residue class or to choose one of
+$s$ distinct symbols covering nothing. The product counts assignments
+missing every point of $T$. Inclusion-exclusion and the interval test
+therefore make $Z_s$ the number of covering assignments with those
+options. Thus $Z_1>0$ exactly when $C(S)$ holds. Every assignment with
+one spare symbol remains available with two. An assignment counted
+by the difference uses the second spare symbol somewhere, so a proper
+subset covers. Conversely, any covering assignment on a proper subset
+extends to such an assignment by using the second symbol on omitted
+moduli. Hence $Z_2-Z_1>0$ exactly for the reducible covering sets.
+
+\paragraph{Counting nonzero blocks.}
+Both $Z_1$ and $Z_2-Z_1$ lie in $[0,B)$, since the total number of
+assignments is at most $(2^k+2)^k\le 2^{k(k+2)}<B$.
+The addresses $a(S)$ are distinct by binary uniqueness. The base
+$B^2$ blocks are therefore disjoint, even after multiplying by $B-1$.
+When $0<z<B$ we have
+\[
+                      (B-1)z=B(z-1)+(B-z).
+\]
+The two $w$-bit halves are complements, giving exactly $w$ ones.
+The zero block contributes none. Compare the related coding identity
+in~\cite{Bits}. Subtracting the two support counts proves the formula.
+Combining it with the pool estimate of Section~\ref{sec:pool} proves
+Theorem~\ref{thm:ratio}, since $I(k)>0$ for $k\ge5$.
+
+\paragraph{Finite evaluations at a height cutoff.}
+For integer $x\ge2$ put $W_x=\{2,\ldots,x\}$. Under the convention of
+counting each modulus set once, the number with largest member at
+most $x$, allowing the size to vary, is
+\[
+                 \sum_{j=1}^{x-1}\Phi(W_x,j).
+\]
+For a strict cutoff use $x-1$. For $k\ge5$, monotonicity and
+Proposition~\ref{prop:max} also give the scalar expression
+\[
+        m(k)=\sum_{x=0}^{3\cdot2^{k-3}-1}
+                     \mathbf 1_{\{\Phi(W_x,k)=0\}},
+        \qquad W_0=W_1=\varnothing .
+\]
+The following elementary readout also handles reciprocal sums.
+For $Q=B^2$ put
+$[C]_a=\lfloor C/Q^a\rfloor\bmod Q$. At a fixed size keep the indices
+$a$ for which $[C_1]_a>0$ and $[C_2-C_1]_a=0$. Each such index
+encodes exactly one irreducible set. Sum $1/d$ over the positions
+$d$ of its binary ones (position zero is the units digit), and take
+the largest such sum over retained indices. With the full pool this
+is $R(k)$. With $W_x$ and a maximum over sizes $1\le j\le x-1$
+it is the analogous height-restricted maximum whenever the family
+is nonempty. These evaluations concern sets of distinct moduli.
+Counting assigned systems with multiplicity would be a different question.

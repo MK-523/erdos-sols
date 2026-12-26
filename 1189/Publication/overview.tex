@@ -1,0 +1,94 @@
+For a finite set $S\subseteq\{2,3,\ldots\}$, write $C(S)$ if there
+exist integers $a_d$ with
+\[
+                 \Z=\bigcup_{d\in S}(a_d+d\Z).
+\]
+Let $\mathcal I_k$ consist of the $k$-element sets $S$ with $C(S)$
+and $\neg C(T)$ for every $T\subsetneq S$. The test on $T$ allows a
+fresh choice of every residue. Write $I(k)=|\mathcal I_k|$ and, when
+the family is nonempty, put
+\[
+ m(k)=\min_{S\in\mathcal I_k}\max S,\qquad
+ M(k)=\max_{S\in\mathcal I_k}\max S,\qquad
+ R(k)=\max_{S\in\mathcal I_k}\sum_{d\in S}\frac1d .
+\]
+These are the fixed-size questions of Erd\H{o}s~\cite{E,FC}. The original
+survey also asks about a cutoff on the largest modulus. Under the
+set convention, Theorem~\ref{thm:height} gives a sharp exponential
+rate at that cutoff, and Section~\ref{sec:binary} gives finite formulas.
+All unmarked logarithms are natural.
+
+\paragraph{Why the order of quantifiers matters.}
+Consider moduli and residues in corresponding order
+\[
+\begin{aligned}
+ d&=(2,3,5,6,8,10,15,20,24,40,60,120),\\
+ a&=(0,0,0,1,1,1,2,3,11,13,29,119).
+\end{aligned}
+\]
+Direct checking modulo 120 confirms coverage. Each class has a private
+point. In the same order these points are
+$4,27,5,7,113,71,47,23,59,53,29,119$.
+Deleting 40 and 120 and changing the residues at 24 and 60 to 5 and 59
+restores coverage. Benyovszky~\cite{Ben} studies the first size at
+which the two conditions can differ.
+
+\paragraph{The minimum.}
+Krukenberg's obstruction~\cite{DT}, used by Martins and Davis~\cite{Davis}
+and by Rusakiewicz Serna~\cite{JRS} forces
+$m(k)\ge (1/(1-\log 2)-o(1))k$. Davis obtains the corresponding
+density for minimal assigned systems. His scope discussion expressly
+excludes the additional reassignment test. The principal contribution
+here is the matching construction for that test and the interval
+of sizes in Theorem~\ref{thm:minwindow}. Its essential step is a
+count of the labels that any covering reassignment must use.
+The prime ranges and other parameters of Section~\ref{sec:min}
+are local to that construction.
+
+\paragraph{Counting.}
+Put $a_j=\log(1+1/j)$ for $j\ge1$ and set
+\[
+       \tau=\sum_{j\ge1}a_j^2,\qquad
+       \beta=\sum_{j\ge1}a_j^2\log a_j .
+\]
+Both series converge absolutely by comparison with
+$(1+\log(j+1))/j^2$. In particular $\tau>0$.
+\begin{theorem}\label{thm:second}
+As $k\to\infty$, with $v=\log k$,
+\[
+ \log I(k)=\frac{4\sqrt{\tau}}{3}\frac{k^{3/2}}{\sqrt v}
+ \left[1+\frac{-\frac12\log v+\frac12\log\tau+
+          \frac{11}{6}-\beta/\tau}{v}
+             +O\!\left(\frac{(\log v)^2}{v^2}\right)\right].
+\]
+\end{theorem}
+The leading constant comes from the prime-power optimization in
+Balister et al.~\cite{BBMST}. The leading term for irreducible sets
+appears in earlier work~\cite{PP,Wijaya,JRS}. Rusakiewicz Serna gives
+a finer error relative to the \emph{unexpanded area} $H_k$ of
+Section~\ref{sec:pool}. Theorem~\ref{thm:second} evaluates the first smooth
+correction to the area. The distinction matters because even a small
+relative error in $\log I(k)$ can be large after exponentiation.
+
+\begin{theorem}\label{thm:ratio}
+For the pool $V_k$ in Section~\ref{sec:pool} and the coefficient
+expression $\Phi$ in Section~\ref{sec:binary},
+\[
+ \Phi(\{2,\ldots,2^k\},k)=I(k)\quad(k\ge0),\qquad
+ 0\le I(k)-\Phi(V_k,k)\le 2^{-k} I(k)
+ \quad\mathrm{eventually}.
+\]
+In particular $\Phi(V_k,k)/I(k)\longrightarrow1$.
+\end{theorem}
+
+The equivalent uses only the input $k$, primes, and finite
+operations, but still has a sum over subsets of a $2^k$-point interval.
+This is a reduction in the allowed moduli. A smooth relative equivalent
+would give further information.
+
+\paragraph{Extrema.}
+Sections~\ref{sec:extrema}--\ref{sec:binary} include the known largest
+modulus $3\cdot 2^{k-3}$, the known order of $R(k)$, Sun's divisor
+examples, and finite methods to compute all the fixed-size statistics.
+In particular the recurrence determines $m(k)$ directly from prime
+digits. Exact coefficient formulas already appear in~\cite{JRS}.

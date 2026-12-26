@@ -1,0 +1,34 @@
+\subsection{A direct finite check}
+
+The companion script \texttt{test\_extrema.py} recomputes small
+minima without evaluating the recurrence or the coefficient formula.
+The results agree with the corresponding entries in~\cite{JRS}.
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+ k&5&6&7&8&9&10&11&12&13&14&15&16\\ \hline
+ m(k)&12&24&36&36&30&30&36&36&36&36&45&48
+\end{array}
+\]
+In particular monotonicity in the size cannot be assumed. The
+height drops from 36 to 30 when going from eight to nine moduli.
+
+The search starts with $2,\ldots,48$ and repeatedly discards
+moduli divisible by a prime power $p^j$ that occurs in fewer than
+$p$ moduli. The translation argument at the beginning of
+Section~\ref{sec:min} shows that this preserves coverability and
+cannot remove a member of an irreducible subset. For each size the
+search visits surviving candidates in order of increasing maximum.
+For each candidate and each single deletion it solves the assignment
+problem anew. Single deletions suffice since any cover extends to
+a larger set by adding arbitrary classes.
+
+The search represents uncovered residues modulo the common period
+by a bit vector. Independent permutations of the digit values at
+each prime-power coordinate preserve the family of classes for every
+modulus, so values may be named in order of first use. A proposed
+class hitting no new point can be retargeted to a missed point and
+the unused digit values renamed. Finally, if even the sum of the
+largest possible individual gains is less than the remaining number
+of points, the branch fails. The script checks each returned covering
+assignment again by testing every residue directly. These are finite
+cross-checks, separate from the Lean proofs.
