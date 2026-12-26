@@ -1,40 +1,49 @@
-# Erdős 1082 and distinct distances in the plane
+# Erdős 1082 · Distinct distances without collinear triples
 
-[Problem statement](https://www.erdosproblems.com/1082). Let $P$ be a set of $n$ points in the plane with no three on a line. Write $D(P)$ for the number of distinct positive distances. Part (i) asks for $D(P)\ge\lfloor n/2\rfloor$. **This question remains unresolved here.** The stronger pinned question in part (ii) has a known counterexample.
+[Problem statement](https://www.erdosproblems.com/1082) · [Strongest general estimate](Diameter.md) · [Verification script](verify.py)
 
-## Proposed results for part (i)
+Let $P$ consist of $n$ points in the Euclidean plane, no three collinear. Part (i) asks whether the number $D(P)$ of distinct positive distances is at least $\lfloor n/2\rfloor$. **The general question is unresolved here.** The stronger pinned assertion in part (ii) has a known counterexample.
 
-* **[The uniform 0.3503 bound](Uniform3503.md)** and **[the shifted moment](Shifted.md)** give $D(P)>\max(0.3503n,0.35064n-0.32)$ for every $n\ge4$. See [Affine.md](Affine.md) for the extension of the test to all nonnegative distances. [Uniform.md](Uniform.md) records an intermediate result.
-* **[More than seven twentieths](SevenTwentieths.md)** gives $D(P)>7n/20$ and $D(P)\ge405n/1157$ for every $n\ge4$. This combines the estimates below, [a matching argument](Radius.md), and a 143-record certificate. [The small cases](Small.md) give a second way to handle orders 20 and 23.
-* [An affine bound](Tail.md) gives $D(P)>0.35032n-0.326$ for $n\ge2$. Start here for notation, prior work, the two energy bounds and the certificate method.
-* [A finite reduction](Finite.md) gives $D(P)\ge8n/23$ for $n\ge4$, then [a bounded-order argument](Through100.md) gives $D(P)>0.35n$ for $4\le n\le100$.
-* [The integral degree refinement](Integer.md) gives $D(P)>0.349n$ for every $n\ge4$.
-* [Cuts](Cut.md) and [mixed lengths](CutRobustness.md) give structural restrictions on any least counterexample. [A valuation argument](Ramification.md) proves the half bound for certain coordinate fields. See also the [related pinned question](../982/).
-* [Many points on a circle](RichCircle.md), the [inverse argument](Inverse.md) and the [quantitative version](Quantitative.md) address a large concyclic subset. [A regular polygon argument](Regular.md) treats a more structured subset.
+## General lower bound
 
-## Reproduction and status
+The proposed result for $n\ge4$ is
 
-These are research notes subject to mathematical review. They build on the work of Yuxuan Zhou, Yi Yu and others cited in the individual files. No priority claim is intended. Exact arithmetic checks certify specific reductions. The geometric arguments, prior theorems and the link from the mathematics to the programs still require review.
+$$
+ D(P)>\max\{0.3504n,\ 0.35064n-0.32\},
+ \qquad D(P)\ge\frac{349}{996}n .
+$$
 
-Run the following from this folder with Python 3.10 or later, using the standard library and assertions enabled.
+These are computer-assisted arguments for review. They build on [Yuxuan Zhou's explicit bounds](https://github.com/Puniru01/erdos-1082-note/blob/main/papers/03_lower/ExplicitBounds.tex), which give $D(P)>0.345n$ for every $n\ge4$ and $D(P)>0.35n$ from $510{,}000$ onward, as summarized in [Section 4.1 of his paper](https://aixiv.online/pdf/2612.07813). In particular, the initial affine step reuses his numerical coefficient table. The later estimates use new interval records. No claim of priority or external review is made.
+
+### Reading order
+
+1. [Tail.md](Tail.md) introduces the notation, moment identities and energy method, proving $D(P)>0.35032n-0.326$ for $n\ge2$.
+2. [Finite.md](Finite.md), [Through100.md](Through100.md) and [Small.md](Small.md) handle small orders. The last note gives a shorter alternative for 20 and 23 using the convex equality and six-distance classifications.
+3. [Integer.md](Integer.md) explains how to use two lower bounds for the same local moment, one exploiting integral degrees. [Radius.md](Radius.md) controls the two largest distances by graph matchings. Together they yield [more than seven twentieths](SevenTwentieths.md) at every order from four onward.
+4. [Affine.md](Affine.md) extends the verification to an unbounded quadrant. [Shifted.md](Shifted.md) uses a signed endpoint correlation to prove the $0.35064n-0.32$ bound.
+5. [Diameter.md](Diameter.md) uses the fact that an exceptionally long distance can involve at most 15 sites in a least counterexample. It covers the remaining orders for $0.3504n$ and proves the rounded bound. The [239 records](rows3504.txt) cover all 1,197 integer orders from 137 through 1,333.
+
+The earlier [projection argument](Projection.md), [0.3501 bound](Uniform.md) and [0.3503 bound](Uniform3503.md) are retained for comparison. [Endpoints.md](Endpoints.md) proves a separate restriction on individual distance classes.
+
+## Reproduction
+
+In this directory use Python 3.10 or later, standard library only, with assertions enabled. The first command runs the main numerical checks including the pinned example. The second also checks earlier estimates and repeats the interval arithmetic using alternative polynomial code.
 
 ```sh
-python3 check_tail.py
-python3 check_finite.py
-python3 check_23.py
-python3 check_100.py
-python3 check_35.py
-python3 check_affine.py
-python3 check_3501.py
-python3 check_shifted.py
-python3 check_3503.py
-python3 replay.py
-python3 check_coverage.py
-python3 check_h8.py
+python3 verify.py
+python3 verify.py --all
 ```
 
-[An earlier estimate](Projection.md) has its own checker `check_projection.py`. The separate file [Cut.lean](Cut.lean) checks an arithmetic implication in the cut argument with Lean 4.33.1. [Moment.lean](Moment.lean) checks the integer degree penalty, an abstract shifted-moment lemma and the sign of the cross term on all ordered pairs. The geometric deductions and end-to-end bounds have no Lean formalization here. The second Python program [replay.py](replay.py) uses different subdivisions and polynomial expansion for the first three finite certificates. It shares a heuristic for picking weights.
+The main diameter certificate inspects 157,092 triangles and 2,500 rectangles in a separate radius calculation. [replay.py](replay.py) and [replay_shifted.py](replay_shifted.py) reconstruct the quadratic coefficients by interpolation, multiply the polynomials explicitly and check coverage in reverse order. They share a weight-selection heuristic with the original programs. The latter replay verifies 101,825 terminal triangles for the final inequality. The different counts reflect different subdivisions and counting conventions.
+
+In a Lean 4.33.1 environment with the matching Mathlib available, run `lean Cut.lean` and `lean Moment.lean`. [Cut.lean](Cut.lean) proves the arithmetic implication for a two-part cut. [Moment.lean](Moment.lean) proves the integral degree penalty, an abstract shifted-moment inequality and the nonpositive cross term on all ordered pairs. The Lean proofs cover only those lemmas. The numerical scripts check inequalities and interval coverage. The geometric reductions, external inputs and the correspondence between proof and code require mathematical review.
+
+## Cases of the half bound and other restrictions
+
+* [Cuts](Cut.md) and [mixed lengths](CutRobustness.md) give restrictions on any least counterexample. [A valuation argument](Ramification.md) treats certain coordinate fields, including odd-degree real number fields, and classifies equality for the stated pinned average.
+* [Many points on one circle](RichCircle.md), the [inverse argument](Inverse.md) and its [quantitative form](Quantitative.md) give a proposed sufficient threshold $n^{6/7-10^{-10}}$ for all sufficiently large $n$. The starting order has not been calculated.
+* [A regular polygon argument](Regular.md) gives the half bound for sets containing at least $(33/5)\sqrt n$ vertices of any single regular polygon.
 
 ## Part (ii)
 
-[The eight-point check](check_h8.py) verifies the known obstruction using exact arithmetic in $\mathbb Q(\sqrt3)$. Every pin determines only three positive distances, while the whole set determines four. Hence this example is consistent with the bound in part (i).
+[The exact eight-point check](check_h8.py) verifies the [known configuration of Heiko Harborth](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1082.lean) in $\mathbb Q(\sqrt3)$. Each pin determines three distances, whereas the set determines four. This refutes part (ii) and is consistent with part (i).
