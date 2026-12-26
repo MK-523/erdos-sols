@@ -123,7 +123,7 @@ struct Solver{
    if(d==2&&!f.now)blue.opt&=f.fork;
    for(int i=0;i<E;i++){
      U x=bit(i);
-     blue.key[i]=h.g[i]+((f.now&x)?100000:(f.fork&x)?5000:f.nb[i]?1000:0)+22*f.base[i];
+     blue.key[i]=h.g[i]+((f.now&x)?100000:(f.fork&x)?5000:f.nb[i]?1000:0)+8*f.base[i];
    }
    int tried=0;
    while(blue.opt&&calls<budget){
@@ -184,7 +184,7 @@ int main(int argc,char**argv){
  init();
  if(argc>1)cutoff=atoi(argv[1]);
  if(argc>2)phaseLimit=atoi(argv[2]);
- map<State,int> now;now[{1,0,0}]=1;
+ map<State,int> now;now[{0,0,1}]=1;
  for(int t=0;t<=phaseLimit;t++){
    map<State,int> next;
    int dead=0;
@@ -192,6 +192,7 @@ int main(int argc,char**argv){
      auto [r,Y,S]=entry.first;
      Stats &s=stats[t][pc(r)];
      s.tried++;
+
      if(t>=5){
        Solver g(Y,S,cutoff);
        bool ok=g.bob(r,0,4);
@@ -202,7 +203,7 @@ int main(int argc,char**argv){
      int best=10000,j=-1;
      for(int i=0;i<10;i++)if(!((Y|S)>>i&1)){
         int cost=0;
-        for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))cost+=10+100*(Y>>k&1)+(S>>k&1);
+        for(int k=0;k<10;k++)if(i!=k&&(r>>I[i][k]&1))cost+=-10+100*(Y>>k&1)+(S>>k&1);
         if(cost<best)best=cost,j=i;
      }
      if(j<0||t==phaseLimit){
