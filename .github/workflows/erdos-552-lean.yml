@@ -22,6 +22,9 @@ jobs:
             552
       - name: Check baseline manifest
         run: python3 552/integrity.py
+      - name: Check extension and replay record hashes
+        working-directory: 552/Obstruction
+        run: sha256sum --check --quiet SHA256SUMS
       - name: Install Lean 4.33.1
         shell: bash
         run: |
@@ -32,4 +35,10 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" --strip-components=1 -C "$RUNNER_TEMP/lean"
           echo "$RUNNER_TEMP/lean/bin" >> "$GITHUB_PATH"
       - name: Compile from source and replay in a fresh kernel environment
-        run: sh 552/Obstruction/verify.sh
+        shell: bash
+        working-directory: 552/Obstruction
+        run: |
+          set -euo pipefail
+          sh verify.sh | tee "$RUNNER_TEMP/552-replay.log"
+          # The first line contains the architecture and operating system.
+          diff -u <(tail -n +2 replay.log) <(tail -n +2 "$RUNNER_TEMP/552-replay.log")
