@@ -223,11 +223,11 @@ def check_inputs():
     assert 2 * c + 2 * delta * nu <= top
     for H in [x, top]:
         assert pol(H) > 0 and pol(H) + nu * ((c - H / 2) / 2 - 3 * nu / 16) > 0
-    assert 6 - 10 * (c + delta * nu) - x > F("1.30")
+    assert 6 - 10 * (c + delta * nu) - x > F("1.299")
     for n in range(20, 1400):
         gap = F(((4157 * n - 2500 - 1) % 10000) + 1, 10000)
         extra = F(".043") if n <= 55 else F(".005") if n < 80 else F(0)
-        assert F("1.30") * min(gap, F(".05")) - F(3,16*n) >= extra
+        assert F("1.299") * min(gap, F(".05")) - F(3,16*n) >= extra
     assert F(1, 10**7) > F(3, 16 * 1400**2)
     assert 1 - x > c + delta * nu
     coeff = lambda s, d: (
