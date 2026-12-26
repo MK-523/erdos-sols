@@ -7,6 +7,7 @@ on:
       - '778/**/*.lean'
       - '778/lean-toolchain'
       - '778/lakefile.toml'
+      - '778/Weak/*.js'
       - '778/K9/*.cpp'
       - '778/K9/replay.sh'
       - '.github/workflows/check-778.yml'
@@ -15,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     env:
       LEAN_NUM_THREADS: '2'
     steps:
@@ -41,6 +42,18 @@ jobs:
           lake build
           lake env lean Audit.lean
           lake env leanchecker -v Erdos778
+      - name: Generate a strategy and check it independently
+        working-directory: '778/Weak'
+        run: |
+          node generate.js > k9.txt
+          wc -cl k9.txt
+          node verify.js < k9.txt
+      - name: Prove the nine-vertex result with Lean's native evaluator
+        working-directory: '778'
+        run: |
+          head -n 500 Weak/k9.txt > Weak/sample.txt
+          time lake env lean -s 65536 -j2 Sample.lean
+          time lake env lean -s 65536 -j2 NineNative.lean
       - name: Rebuild and check the four strategy tables
         working-directory: '778/K9'
         run: sh replay.sh
