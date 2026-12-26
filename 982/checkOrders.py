@@ -1,10 +1,12 @@
-"""Integer bisector certificates for nine orders of Erdos problem 982.
+"""Integer bisector certificates for selected orders of Erdos problem 982.
 
-Run with Python 3.9 or later, with assertions enabled.
+Run with Python 3.9 or later, with assertions enabled. For order 24 also install Node.js.
 No numerical or geometric library is needed.
 """
 
 from functools import lru_cache
+from pathlib import Path
+from subprocess import run
 from itertools import product
 
 if not __debug__:
@@ -19,6 +21,7 @@ def verify(n, K):
         return tuple(B*q - (K-p)*q*(q+1)//2
                      for p in range(K) for q in (B//(K-p),))
 
+    @lru_cache(maxsize=120000)
     def count(a, b, v=0, V=0, *, block=False, widths=None):
         """Budget excess. A positive result excludes this support."""
         m = max(a, b)
@@ -54,8 +57,19 @@ def verify(n, K):
             if need > len(prices):
                 return 1
             excess += sum(sorted(prices)[:need])
+        if n == 24 and m >= 5:
+            # Bounds from the independent consecutive-rank calculation.
+            # Baseline costs alone dispose of the other pairs.
+            if m == 5 and min(a,b) in (3,5):
+                return 1
+            if m == 5 and min(a,b) == 4:
+                return excess + 3
+            assert excess > 0
         return excess
 
+    if n == 24:
+        assert K == 10
+        run(["node", str(Path(__file__).with_name("checkRanks.cjs"))], check=True)
     pairs = [(a,b) for a,b in product(range(K), repeat=2)
              if count(a,b) <= 0]
     height = max(1+a+b for a,b in pairs)
@@ -133,9 +147,20 @@ def verify(n, K):
                                                for r,g in enumerate(G)
                                                for s,i in enumerate(I)):
                                             continue
+                                        # The full radius block also admits a
+                                        # chord assignment, with cutoffs b,a.
+                                        G = suffixes(Y,W,v,b)
+                                        I = suffixes(Z,w,V,a)
+                                        if max(G) > sy or max(I) > sz:
+                                            continue
+                                        if any(g+i+r*s > sy+sz
+                                               for r,g in enumerate(G)
+                                               for s,i in enumerate(I)):
+                                            continue
                                         raise AssertionError((n,K,a,b,c,d,e,f,
                                                               j,k,h,ly,lz,w,W))
-    print(n, K+1, height, passes, "no survivors")
+    print(n, K+1, height, passes, "no survivors", flush=True)
+    count.cache_clear()
     costs.cache_clear()
     fits.cache_clear()
     blocks.cache_clear()
@@ -143,6 +168,6 @@ def verify(n, K):
 
 
 if __name__ == "__main__":
-    for order in (22, 27, 34, 39, 46, 51, 63, 75, 92):
+    for order in (22, 24, 27, 34, 39, 46, 51, 63, 75, 92, 104, 116):
         candidate = (4157*order-2500+9999)//10000
         verify(order, candidate)
