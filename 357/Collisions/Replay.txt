@@ -228,4 +228,7 @@ Checking QCenters
 'Credit357.changes_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.grouped_changes_many' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Credit357.linear_changes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.grouped_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.grouped_break_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.linear_mismatches' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean replay passed
