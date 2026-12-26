@@ -13,6 +13,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Bounded integer results
 
+* [Disjoint minimal zero-sum subsets](SmallMaximum/Disjoint.md) gives full distinctness without any size cutoff. The proof also covers some overlapping families.
 * [Small maximum size](SmallMaximum/Restricted.md) gives full distinctness when $n\ge24H$. No restrictions on the gaps between sizes are needed.
 * [Near-quadratic bound](Lengths/NearQuadratic.md) gives full distinctness when $n\ge(t+2)^2\exp(C\sqrt{\log(t+2)})$ for an absolute constant $C$. It also treats $t$ arbitrary prescribed lengths. The [simpler proof](Lengths/Lengths.md) gives an explicit degree-9 polynomial threshold.
 * [One possible size](OneSize/OneLength.md) and [separated sizes](OneSize/SeparatedSizes.md) cover any cardinality if consecutive possible sizes differ by more than the smallest size $g$. Some equality cases also work. [Two disjoint zero sets](OneSize/TwoEnds.md) covers the case of sizes $g,2g$ for $n\ge4g+3$.

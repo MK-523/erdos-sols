@@ -4,10 +4,13 @@
 
 [Group.md](Group.md) applies the same decomposition directly in abelian groups without height restrictions.
 
+[Disjoint.md](Disjoint.md) covers disjoint minimal zero-sum subsets and a further class with overlaps, without a size cutoff. [Slack.md](Slack.md) gives a $3H$ sufficient bound in a wider band relative to the step sizes.
+
 ## Checks
 
 Run `./check.sh` with Lean 4.33.1, Python 3 and Node.js. The LEAN environment variable can specify the Lean executable. Python assertions must be enabled.
 
+* [Disjoint.py](Disjoint.py) verifies 6,087 orders in a small integer box. See [disjoint.log](disjoint.log).
 * The restricted setting in [Short.py](Short.py) uses windows of length $23q$ for a cycle of size $q$. Run `python3 -B Short.py --restricted` for this version. [restricted.log](restricted.log) records 858 paths with 575 at equality, including both crossing orientations.
 * [Short.lean](Short.lean) verifies the restricted landing estimates, the revised pool counts, the inequality used to bound the central runs, and the crossing inequalities. See [shortLean.log](shortLean.log).
 * [Short.py](Short.py) tests the revised construction. [short.log](short.log) records 858 paths, including 589 at equality, 400 with multiple windows and 12 with total one. The tests exercise both crossing orientations, same-sign runs and both ranks of the capacity check.
