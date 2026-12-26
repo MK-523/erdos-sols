@@ -122,7 +122,9 @@ theorem sound {r T : Cells} {t : Rows 11} (h : accept q r T t = true) :
 
 theorem second {T : Cells} {t : Rows 11} (h : accept q ∅ T t = true) :
     Force T.card false T (goal q) := by
-  simpa only [Win,empty_union,goal] using sound h
+  have h' := sound h
+  simp only [Win,empty_union] at h'
+  exact h'
 
 theorem first {T : Cells} {x : Cell 11} {t : Rows 11} (hx : x ∈ T)
     (h : accept q {x} (T.erase x) t = true) : Force T.card true T (goal q) := by
@@ -131,6 +133,8 @@ theorem first {T : Cells} {x : Cell 11} {t : Rows 11} (hx : x ∈ T)
     have := card_pos.mpr (show T.Nonempty from ⟨x,hx⟩)
     omega
   rw [e,Force]
-  exact ⟨x,hx,by simpa only [Win,singleton_union,takeL,goal] using sound h⟩
+  have h' := sound h
+  simp only [Win,singleton_union] at h'
+  exact ⟨x,hx,h'⟩
 
 end Erdos778.Local

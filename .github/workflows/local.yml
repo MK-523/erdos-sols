@@ -32,6 +32,12 @@ jobs:
       - name: Build, audit and replay
         working-directory: '778'
         run: |
-          lake build Erdos778.Combine Erdos778.Local
+          lake build Erdos778.Assemble
           lake env leanchecker -v Erdos778.Combine
           lake env leanchecker -v Erdos778.Local
+          lake env leanchecker -v Erdos778.Assemble
+      - name: Check the three strategies
+        working-directory: '778'
+        run: |
+          node K11/factor.js
+          time lake env lean -s 65536 -j2 "$PWD/LocalNative.lean"
