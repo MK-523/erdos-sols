@@ -162,8 +162,6 @@ theorem floor (hu : a ∪ b = boardEdges 11) (many : 23 ≤ b.card)
   rw [total,card_univ,Fintype.card_fin] at hsum
   omega
 
-end Erdos778.Low
-
 /-- Whatever two red edges and one blue edge have been claimed, Alice
 cannot force a strict win while excluding the scoreline 4 to 3. -/
 theorem must_four {e f g : Edge 11} (he : e ∈ boardEdges 11)

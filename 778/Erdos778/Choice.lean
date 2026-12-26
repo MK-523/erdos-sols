@@ -35,28 +35,47 @@ private theorem partition (U V : G) : (U ∩ V) ∪ (U \ V) = U := by
   simp only [mem_union,mem_inter,mem_sdiff]
   grind
 
-set_option maxHeartbeats 1800000 in
-private theorem core_strategy (f : Fin 10 → Fin 11) (hf : Function.Injective f)
-    (ten : Force (boardEdges 10).card false (boardEdges 10) (limit 10)) :
-    let K := (boardEdges 10).image (Sym2.map f)
-    Force K.card false K (limit 11) := by
-  intro K
-  by_contra bad
-  have h : Force (K ∪ ∅).card true (K ∪ ∅) (fun r b => ¬limit 11 b r) := by
-    rw [union_empty]
-    have d := dual.mp bad
-    rw [Bool.not_false] at d
-    exact d
-  have ng : Favorable (fun r b => ¬limit 11 b r) := by
-    intro r b r' b' hr hb no yes
-    exact no (fav 11 hb hr yes)
-  obtain ⟨b,r,A,B,split,no,g⟩ :=
-    Jump.interleave (t := true) (S := boardEdges 10) (Q := limit 10) (Sym2.map.injective hf) (by simp)
-      (show Jump.Paired id (∅ : G) by simp [Jump.Paired]) ng h ten
-  apply no
-  refine ⟨g.1.trans ((embed_score hf b).trans (score_mono subset_union_left)),?_⟩
-  have ha : A = ∅ := eq_empty_of_forall_notMem (fun z hz => notMem_empty z (split.sub hz))
-  rw [ha,union_empty]
+
+private theorem push {E F : Type} [DecidableEq E] [DecidableEq F]
+    (j : E → F) (hj : Function.Injective j) {k : ℕ} {t : Bool} {S : Finset E}
+    {P : Goal E} {Q : Goal F}
+    (rel : ∀ a b, P a b → Q (a.image j) (b.image j)) (h : Force k t S P) :
+    Force k t (S.image j) Q := by
+  induction k generalizing S t P Q with
+  | zero =>
+    change Q ∅ ∅
+    simpa only [image_empty] using rel ∅ ∅ h
+  | succ k ih =>
+    have er (x : E) : (S.image j).erase (j x) = (S.erase x).image j := by
+      ext y
+      simp only [mem_erase,mem_image]
+      constructor
+      · rintro ⟨hn,z,hz,rfl⟩
+        exact ⟨z,⟨fun eq => hn (congrArg j eq),hz⟩,rfl⟩
+      · rintro ⟨z,⟨hne,hz⟩,rfl⟩
+        exact ⟨fun eq => hne (hj eq),z,hz,rfl⟩
+    cases t with
+    | true =>
+      rw [Force] at h ⊢
+      obtain ⟨x,hx,g⟩ := h
+      refine ⟨j x,mem_image_of_mem j hx,?_⟩
+      rw [er]
+      refine ih ?_ g
+      intro a b
+      simpa only [takeL,image_insert] using rel (insert x a) b
+    | false =>
+      rw [Force] at h ⊢
+      intro y hy
+      obtain ⟨x,hx,rfl⟩ := mem_image.mp hy
+      rw [er]
+      refine ih ?_ (h x hx)
+      intro a b
+      simpa only [takeR,image_insert] using rel a (insert x b)
+
+private theorem push_limit (f : Fin 10 → Fin 11) (hf : Function.Injective f)
+    (b r : Finset (Edge 10)) (g : limit 10 b r) :
+    limit 11 (b.image (Sym2.map f)) (r.image (Sym2.map f)) := by
+  refine ⟨g.1.trans (embed_score hf b),?_⟩
   obtain ⟨T,ht,eq⟩ := (graphOf (r.image (Sym2.map f))).exists_isNClique_cliqueNum
   change T.card = score (r.image (Sym2.map f)) at eq
   let S := univ.filter (fun i => f i ∈ T)
@@ -178,8 +197,12 @@ theorem base (x : Fin 11)
     refine mem_image.mpr ⟨s(i,j),Jump.mem_board.mpr (fun he => ne ?_),?_⟩
     · exact hu.symm.trans ((congrArg f he).trans hv)
     · rw [Sym2.map_mk,hu,hv]
-  rw [←eq]
-  exact core_strategy f hi ten
+  have tr := push (Sym2.map f) (Sym2.map.injective hi) (push_limit f hi) ten
+  rw [eq] at tr
+  have sz : (core x).card = (boardEdges 10).card := by
+    rw [←eq,card_image_of_injective _ (Sym2.map.injective hi)]
+  rw [sz]
+  exact tr
 
 /-- On any board with two red edges and one blue edge, omit an endpoint
 of either red edge. Bob can play the ten-vertex strategy inside, and
@@ -263,6 +286,7 @@ theorem must_five {x y : Fin 11} (e f : Edge 11)
   intro r H bad
   obtain ⟨b,a,_,_,_,_,⟨lo,cut,hi,pairs⟩,lt,excluded⟩ :=
     meet rfl (high e f legal p ten) bad
+  change score (r ∪ a) ≤ 5 at hi
   exact excluded ⟨by omega,by omega,cut,pairs⟩
 
 end Erdos778.Choice
