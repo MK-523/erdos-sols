@@ -81,6 +81,36 @@ Three consequences are verified in Lean.
 
 For example, all terms of a list of length $m\le n/3$ can lie above $2n/3$. The sum of their reciprocals is less than $1/2$, so even the original suffix count has left side less than $B$ for positive $B$. This explains why those tests alone cannot resolve the general case. Such lists can still have many actual collisions.
 
+## Shared means and changes of gap
+
+[QCenters.lean](QCenters.lean) proves **linear_changes**. For each pair of natural numbers $C,t$ there are integers $D>0,N$ such that, whenever $n\ge N$, $n\le Cm$ and $T\le tn$,
+
+$
+ m < D\,\#\{1\le j\le m-2 : a_{j+2}-a_{j+1}\ne a_{j+1}-a_j\}.
+$
+
+Thus a positive-density family with only $o(m)$ changes of gap has $T/n\to\infty$. In particular this gives the requested half bound for that family. The constants here are much larger than in the disjoint-piece estimates below. Neither periodicity nor a lower bound on the length of each arithmetic piece is required.
+
+### Matching blocks by swapping lengths
+
+Call $x$ a mean at length $d$ when some block of length $d$ sums to $dx$. Different lengths need not use the same center. Suppose $A\subseteq[1,n]$ has at least $n/C$ distinct integers, each a mean at every odd length in $[H,K]$. For $H\ge2$ put
+
+$
+ B=H!,\quad R=8BC,\quad K\ge B2^R+1,\quad n\ge\max(H,K!).
+$
+
+[QDensity.lean](QDensity.lean) proves $T>tn$ if $H>8C^2(t+1)$. The reason is that most of the selected means can be divided down into a short interval.
+
+1. Let $E$ consist of $x\in A$ having no odd divisor in $[H,K]$. Choose $N$ to be the first multiple of $K!$ strictly above $n$, so $N\le2n$. Each $p=Bu+1$ with $0\le u<2^R$ divides $N$ and is coprime to every $x\in E$. In fact any common divisor is odd, and if it is smaller than $H$ it divides $B$ and hence divides one.
+2. The sets $pE$ modulo $N$ are disjoint for different multipliers. If $px\equiv qy\bmod N$, reduction modulo $p$ gives $p\mid q$ and the reverse argument gives $q\mid p$. Also $|pE|\ge |E|/p$ since $x\mapsto (px\bmod N,\lfloor px/N\rfloor)$ is injective. Each dyadic range $2^j\le u<2^{j+1}$ therefore contributes at least $|E|/(2B)$ residues. This gives $R|E|\le2BN$ and $2C|E|\le n$. See [Dilates.lean](Dilates.lean), [QDyadic.lean](QDyadic.lean) and [QSieve.lean](QSieve.lean).
+3. For each $x\in G=A\setminus E$ choose an odd divisor $d_x\in[H,K]$. There are at most $\lfloor n/H\rfloor$ positive quotients $x/d_x$. If $x\ne y$ share one, take the block with mean $x$ and length $d_y$, and the block with mean $y$ and length $d_x$. They have equal sums. Their means recover the ordered pair $(x,y)$, so this counts different collisions. Cauchy–Schwarz on quotient multiplicities gives $|G|^2\le\lfloor n/H\rfloor(|G|+T)$. See [QSelect.lean](QSelect.lean), [QWindows.lean](QWindows.lean) and [QFibers.lean](QFibers.lean). The final Lean arithmetic allows the weaker factor $\lfloor n/H\rfloor+1$. Since $2C|G|\ge n$, this suffices.
+
+### From means to gap changes
+
+For a term at index $i$ with $a_{i-b}+a_{i+b}=2a_i$ for $0\le b\le K$, [QSymmetry.lean](QSymmetry.lean) gives the mean $a_i$ at every odd length through $2K+1$. If $J$ counts changes of gap, at most $2K+(2K+1)J$ centers are lost to endpoints or proximity to a change. All remaining centers lie in arithmetic stretches. If the loss is at most $m/2$ and $n\le Cm$, we can apply the preceding result with $2C$ in place of $C$. For example take $H=8(2C)^2(t+1)+2$ and $K=H!\,2^{8H!(2C)}+1$. For $m>8K$, the conclusion $T\le tn$ then forces $m<4(2K+1)J$.
+
+This argument also applies to the sums of consecutive groups of $h$ terms for any fixed $h$ by **grouped_changes_many**. A list can change its gaps at a positive rate, even after grouping. The proof gives no contradiction for all such lists.
+
 ## Progressions at any offset
 
 These estimates can detect collisions even when every term is close to $n$. They require a sufficiently accurate local progression. They leave open the case of positive density alone.
@@ -166,5 +196,5 @@ For fixed $C,h$, a list with few collisions therefore needs at least a constant 
 
 ## Replay
 
-From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 62 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the earlier 27-module prebuilt run through `Reciprocal`. The subsequent modules have been checked individually with Lean 4.33.1 and warnings treated as errors. The earlier log does not cover those additions. All conditional results retain their hypotheses.
+From this directory, run `sh replay.sh` to use the parent project's pinned Lean and Mathlib versions. With matching compiled dependencies on the Lean search path, run `sh replay.sh --prebuilt`. The script compiles the integer portion of the parent `ListEntropy.lean` through `count_from_maximum` in a fresh temporary directory, excluding the separate real asymptotic corollary and its import. It then checks 65 collision modules with warnings treated as errors. [Replay.txt](Replay.txt) records the Lean 4.33.1 output from the [clean GitHub Actions run](https://github.com/MK-523/erdos-sols/actions/runs/51906968157), including 163 axiom reports. The workflow checks the reports against `propext`, `Classical.choice` and `Quot.sound`. All conditional results retain their hypotheses.
 
