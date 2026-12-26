@@ -30,6 +30,12 @@ private theorem embed_score {n m : ℕ} {f : Fin n → Fin m} (hf : Function.Inj
   exact hl
 
 
+private theorem partition (U V : G) : (U ∩ V) ∪ (U \ V) = U := by
+  ext z
+  simp only [mem_union,mem_inter,mem_sdiff]
+  grind
+
+set_option maxHeartbeats 1800000 in
 private theorem core_strategy (f : Fin 10 → Fin 11) (hf : Function.Injective f)
     (ten : Force (boardEdges 10).card false (boardEdges 10) (limit 10)) :
     let K := (boardEdges 10).image (Sym2.map f)
@@ -37,16 +43,19 @@ private theorem core_strategy (f : Fin 10 → Fin 11) (hf : Function.Injective f
   intro K
   by_contra bad
   have h : Force (K ∪ ∅).card true (K ∪ ∅) (fun r b => ¬limit 11 b r) := by
-    simpa using dual.mp bad
+    rw [union_empty]
+    have d := dual.mp bad
+    rw [Bool.not_false] at d
+    exact d
   have ng : Favorable (fun r b => ¬limit 11 b r) := by
     intro r b r' b' hr hb no yes
     exact no (fav 11 hb hr yes)
   obtain ⟨b,r,A,B,split,no,g⟩ :=
-    Jump.interleave (Sym2.map.injective hf) (by simp)
+    Jump.interleave (t := true) (S := boardEdges 10) (Q := limit 10) (Sym2.map.injective hf) (by simp)
       (show Jump.Paired id (∅ : G) by simp [Jump.Paired]) ng h ten
   apply no
   refine ⟨g.1.trans ((embed_score hf b).trans (score_mono subset_union_left)),?_⟩
-  have ha := subset_empty.mp split.sub
+  have ha : A = ∅ := eq_empty_of_forall_notMem (fun z hz => notMem_empty z (split.sub hz))
   rw [ha,union_empty]
   obtain ⟨T,ht,eq⟩ := (graphOf (r.image (Sym2.map f))).exists_isNClique_cliqueNum
   change T.card = score (r.image (Sym2.map f)) at eq
@@ -132,6 +141,7 @@ private theorem consume (K : G) (e : Edge 11)
 
 def core (x : Fin 11) : G := (boardEdges 11).filter (fun e => x ∉ e)
 
+set_option maxHeartbeats 900000 in
 theorem base (x : Fin 11)
     (ten : Force (boardEdges 10).card false (boardEdges 10) (limit 10)) :
     Force (core x).card false (core x) (limit 11) := by
@@ -196,7 +206,7 @@ theorem high {x y : Fin 11} (e f : Edge 11)
       mem_singleton]
     grind
   have sep : Disjoint S D := disjoint_left.mpr (fun _ h g => (mem_sdiff.mp g).2 (sub' h))
-  have join : S ∪ D = H := by rw [eq]; exact inter_union_sdiff H K
+  have join : S ∪ D = H := by rw [eq]; exact partition H K
   let P : Goal (Edge 11) := fun b a => 4 ≤ score b ∧ score (({e} ∩ K) ∪ a) ≤ 4
   have prop : Favorable P := by
     intro a b c d u v h
@@ -229,12 +239,30 @@ theorem high {x y : Fin 11} (e f : Edge 11)
       simp only [core,mem_filter,hin,true_and,not_not] at hn
       simpa [eq_comm] using hn
     have l := star_step atX ((r ∪ a) ∩ core x)
-    rw [union_comm,inter_union_sdiff] at l
+    rw [union_comm,partition] at l
     omega
   · have ss : a \ core x ⊆ a ∩ D := by
       intro z hz
       obtain ⟨hz1,hz2⟩ := mem_sdiff.mp hz
       exact mem_inter.mpr ⟨hz1,mem_sdiff.mpr ⟨aH hz1,hz2⟩⟩
     exact fun i hi ne back hp => h.2 i (ss hi) ne back (ss hp)
+
+
+/-- A winning Alice strategy must also allow a 5 to 4 result in
+which removing the prescribed vertex destroys every red five-clique.
+The additional pairs constrain these completions at that vertex. -/
+theorem must_five {x y : Fin 11} (e f : Edge 11)
+    (legal : ({s(x,y),e} : G) ⊆ boardEdges 11) (p : Edge 11 → Edge 11)
+    (ten : Force (boardEdges 10).card false (boardEdges 10) (limit 10)) :
+    let r : G := {s(x,y),e}
+    let H := remaining r {f}
+    ¬ Force H.card false H (fun a b =>
+      score (insert f b) < score (r ∪ a) ∧
+      ¬ (score (r ∪ a) = 5 ∧ score (insert f b) = 4 ∧
+         score ((r ∪ a) ∩ core x) ≤ 4 ∧ AvoidsPairs p (a \ core x))) := by
+  intro r H bad
+  obtain ⟨b,a,_,_,_,_,⟨lo,cut,hi,pairs⟩,lt,excluded⟩ :=
+    meet rfl (high e f legal p ten) bad
+  exact excluded ⟨by omega,by omega,cut,pairs⟩
 
 end Erdos778.Choice

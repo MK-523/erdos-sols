@@ -13,8 +13,8 @@ def estimate (e f : Edge 11) (T : G) : ℕ :=
 
 def incidence : Bool :=
   let ts := five
-  let es := (boardEdges 11).toList
-  es.all fun e => es.all fun f =>
+  let es := Replay.cellList 11
+  decide (boardEdges 11 ⊆ es.toFinset) && es.all fun e => es.all fun f =>
     decide ((ts.map (estimate e f)).sum < 1024)
 
 private theorem cost (e f : Edge 11) (b T : G) :
@@ -39,7 +39,7 @@ private theorem cost (e f : Edge 11) (b T : G) :
 theorem small {e f : Edge 11} (he : e ∈ boardEdges 11) (hf : f ∈ boardEdges 11)
     (b : G) (h : incidence = true) :
     potential 10 {e,f} (remaining {e,f} b) five < 2^10 := by
-  simp only [incidence,List.all_eq_true,decide_eq_true_eq,mem_toList] at h
+  simp only [incidence,Bool.and_eq_true,List.all_eq_true,decide_eq_true_eq] at h
   have aux (L : List G) :
       potential 10 {e,f} (remaining {e,f} b) L ≤ (L.map (estimate e f)).sum := by
     induction L with
@@ -47,7 +47,7 @@ theorem small {e f : Edge 11} (he : e ∈ boardEdges 11) (hf : f ∈ boardEdges 
     | cons T L ih =>
       simp only [potential,List.map_cons,List.sum_cons] at ih ⊢
       exact Nat.add_le_add (cost e f b T) ih
-  exact lt_of_le_of_lt (aux _) (h e he f hf)
+  exact lt_of_le_of_lt (aux _) (h.2 e (List.mem_toFinset.mp (h.1 he)) f (List.mem_toFinset.mp (h.1 hf)))
 
 theorem block {e f : Edge 11} (he : e ∈ boardEdges 11) (hf : f ∈ boardEdges 11)
     (b : G) (h : incidence = true) :
@@ -126,7 +126,7 @@ theorem floor (hu : a ∪ b = boardEdges 11) (many : 23 ≤ b.card)
       simp at hx
       rcases hx with rfl | rfl
       · exact mem_image.mpr ⟨v,mem_filter.mpr ⟨mem_univ _,hb,ne⟩,rfl⟩
-      · exact mem_image.mpr ⟨u,mem_filter.mpr ⟨mem_univ _,by rw [Sym2.eq_swap]; exact hb,
+      · exact mem_image.mpr ⟨u,mem_filter.mpr ⟨mem_univ _,by change s(x,u) ∈ b; rw [Sym2.eq_swap]; exact hb,
           ne.symm⟩,Sym2.eq_swap⟩
     have le := (card_le_card sub).trans card_image_le
     by_contra! h
@@ -143,7 +143,14 @@ theorem floor (hu : a ∪ b = boardEdges 11) (many : 23 ≤ b.card)
     intro hm
     have eq : univ.filter (fun x : Fin 11 => x ∈ s(u,v)) = {u,v} := by ext; simp
     rw [← sum_filter,← card_eq_sum_ones,eq,card_pair (Jump.mem_board.mp hm)]
-  have hsum := Finset.sum_le_sum (s := univ) (fun x _ => deg x)
+  have aux (s : Finset (Fin 11)) : (∑ x ∈ s, (b.filter fun e => x ∈ e).card) ≤ s.card * 4 := by
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert x s h ih =>
+      rw [sum_insert h,card_insert_of_notMem h]
+      have := deg x
+      omega
+  have hsum := aux univ
   have total : (∑ x : Fin 11, (b.filter fun e => x ∈ e).card) = b.card * 2 := by
     have row (x : Fin 11) : (b.filter fun e => x ∈ e).card =
         ∑ e ∈ b, if x ∈ e then 1 else 0 := by rw [card_eq_sum_ones,sum_filter]
@@ -152,7 +159,41 @@ theorem floor (hu : a ∪ b = boardEdges 11) (many : 23 ≤ b.card)
     calc
       _ = ∑ _e ∈ b, (2 : ℕ) := Finset.sum_congr rfl twice
       _ = _ := by rw [sum_const,smul_eq_mul]
-  rw [total,sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at hsum
+  rw [total,card_univ,Fintype.card_fin] at hsum
   omega
+
+end Erdos778.Low
+
+/-- Whatever two red edges and one blue edge have been claimed, Alice
+cannot force a strict win while excluding the scoreline 4 to 3. -/
+theorem must_four {e f g : Edge 11} (he : e ∈ boardEdges 11)
+    (hf : f ∈ boardEdges 11) (hg : g ∈ boardEdges 11) (h : incidence = true) :
+    let S := remaining {e,f} {g}
+    ¬ Force S.card false S (fun a b =>
+      score (insert g b) < score ({e,f} ∪ a) ∧
+      ¬ (score ({e,f} ∪ a) = 4 ∧ score (insert g b) = 3)) := by
+  intro S bad
+  obtain ⟨B,A,hu,hd,hc,_,bound,lt,excluded⟩ := meet rfl (block he hf {g} h) bad
+  have legal : ({e,f} ∪ {g} : G) ⊆ boardEdges 11 := by
+    exact union_subset (insert_subset he (singleton_subset_iff.mpr hf))
+      (singleton_subset_iff.mpr hg)
+  have full : ({e,f} ∪ A) ∪ insert g B = boardEdges 11 := by
+    calc
+      _ = ({e,f} ∪ {g}) ∪ (B ∪ A) := by ext; simp only [mem_union,mem_insert,mem_singleton]; grind
+      _ = boardEdges 11 := by rw [hu]; exact union_sdiff_of_subset legal
+  have hlen : 55 ≤ 3 + (B.card + A.card) := by
+    have le := (card_union_le ({e,f} ∪ {g}) (B ∪ A)).trans
+      (Nat.add_le_add (card_union_le _ _) (card_union_le _ _))
+    have pair : ({e,f} : G).card ≤ 2 := by
+      by_cases same : e = f
+      · simp [same]
+      rw [card_pair same]
+    rw [hu,show ({e,f} ∪ {g} : G) ∪ remaining {e,f} {g} = boardEdges 11 from
+      union_sdiff_of_subset legal,card_boardEdges,card_singleton] at le
+    have h55 : Nat.choose 11 2 = 55 := by decide
+    omega
+  have le : B.card ≤ (insert g B).card := card_le_card (subset_insert ..)
+  have low := floor full (by omega) bound
+  exact excluded ⟨by omega,by omega⟩
 
 end Erdos778.Low
