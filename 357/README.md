@@ -19,6 +19,8 @@ The finite scan input to the length bound and the counting estimates are outside
 
 [Collisions/](Collisions/) studies the stronger goal $T=\sum_{v>0}r(v)(r(v)-1)>(m+1)/2$ for every fixed positive density, where $r(v)$ counts nonempty blocks of sum $v$. The [Lean proof](Collisions/Threshold.lean) gives this for all sufficiently large lists at any fixed density greater than $176/315$. A [weighted argument](Collisions/Weighted.md#6-a-stronger-rational-bound-from-thirteen-bands) lowers the sufficient density to $46976/84375$. Only the final arithmetic of that improvement is checked in Lean.
 
+With the additional condition $a_i\le A+Ci$ for a fixed $C$ and $A=o(n)$, [InitialScales.lean](Collisions/InitialScales.lean) gives a quadratic lower bound at any fixed positive density. The [dyadic prefix estimate](Collisions/ManyScales.lean) also applies when only some of the prefixes meet a linear bound.
+
 At arbitrary positive density, the half bound is [equivalent in Lean](Collisions/Reduction.lean) to $T/(m+1)\to\infty$ uniformly. A [second equivalence](Collisions/Diagonal.lean) reduces both to finding **one** function $g(m)\to\infty$ such that $g(m)T/(m+1)\to\infty$ uniformly for lists with terms at most $m g(m)$. This estimate is still missing. The [growth implication](Collisions/GrowthBridge.lean) and [replay log](Collisions/Replay.txt) give the precise formal scope.
 
 ## 1. A single fourth moment
