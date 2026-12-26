@@ -10,9 +10,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export LEAN_PATH="$work:${LEAN_PATH:-}"
 lean --version
-for name in ListEntropy Correlation Cells Mass Gap Forcing Schedule Bridge Deletion Application Finish
+for name in ListEntropy Correlation Cells Mass Gap Forcing Schedule Bridge Deletion Application Finish Jump
 do
   echo "Checking $name"
-  lean -j2 -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
+  lean -j1 -DwarningAsError=true -o "$work/$name.olean" "$name.lean"
 done
 echo "Lean replay passed"

@@ -2,7 +2,7 @@
 
 For [problem 357](https://www.erdosproblems.com/357), a valid list is a strictly increasing sequence of positive integers at most $n$ whose nonempty consecutive blocks all have different sums. Let $f(n)$ be the largest possible length and $V(n)$ the number of valid lists, including the empty one.
 
-**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. The open estimate is a proposition in Lean and is passed explicitly to the theorem as an argument.
+**Status.** The arguments here do not prove $f(n)=o(n)$ or $V(n)^{1/n}\to1$. The two conclusions are equivalent by [ListEntropy.lean](ListEntropy.lean). [Finish.lean](Finish.lean) proves both conclusions conditional on the fourth-moment estimate below. [Jump.lean](Jump.lean) proves an unconditional packing obstruction and a second sufficient criterion. Both estimates proposed as finishing steps are explicit hypotheses. The last refinement about the number of large jumps is a written proof.
 
 ## 1. A single fourth moment
 
@@ -44,6 +44,83 @@ At fixed positive density this is $(1-o(1))M^2$, leaving a substantial gap. This
 
 **Lean scope.** Finish357.valid_cap proves the upper bound sufficient for contradiction, allowing the slack $M$. Finish357.sufficient proves the implication to Count357.Sublinear. Finish357.finish proves the implication to the Mathlib little-o statement and Count357.Subexponential. Finish357.Target is defined as a proposition, never postulated as an axiom. No proof of Target is present.
 
+## 2. A finite obstruction for every shift of large enough order
+
+The key is to translate **one** set of differences many times. Work in the group $G=\mathbb Z/q\mathbb Z$ of section 1, and let $A$ consist of all $M$ prefix marks. Define
+$$
+ U(z)=\#\{(x,y,w)\in A^3:x-y+w=z,\ x\ne y,\ y\ne w\}.
+$$
+Equivalently, subtract $(2M-1)1_A(z)$ from the unrestricted count. The two trivial cases have $M$ choices each and overlap in one choice when $z\in A$. This subtracted expression is the definition in Jump.lean.
+
+For $h\in G$ put
+$$
+ L(h)=\max_{E\subseteq G,\ |E|=M}
+ \left|\sum_{z\in E}(U(z+h)-U(z))\right|.
+$$
+
+**Finite theorem.** Suppose the list is valid, $d$ is a positive integer, $dm>n$ and $M\ge24d$. Then **every** $h$ of additive order at least $8d$ satisfies
+$$
+ L(h)>\frac{M^2}{128d^2}. \tag{3}
+$$
+In fact this holds for every set $A$ with distinct nonzero directed differences in any cyclic group of size $q<2dM^2$, subject to $M\ge24d$.
+
+**Proof.** Let $R(t)$ count solutions $x-y-(a-w)=t$ with all four variables in $A$. Write $r(t)$ for the number of ordered pairs in $A$ with difference $t$. Reorganizing the count gives
+$$
+ R(t)=\sum_{a\in A}U(a+t)+(2M-1)r(t).
+$$
+Validity implies $r(t)\le1$ at nonzero $t$. Also $R(0)\le2M^2$ and hence $\sum_{a\in A}U(a)\le M$. In fact $U$ vanishes on $A$, but the weaker bound suffices.
+
+Take $K=8d$ and $B=\{0,h,\ldots,(K-1)h\}$. For $0\le i,j<K$, telescope along translates of $A$ from $0$ to $ih$ and from $(i-j)h$ to $ih$. Each step costs at most $L(h)$. If $i\ne j$,
+$$
+ R((i-j)h)\le3M+2K L(h).
+$$
+Count the $KM^2$ triples $(x,y,b)\in A^2\times B$ by the value of $x-y-b$. Cauchy–Schwarz gives
+$$
+ \frac{K^2 M^4}{q}
+ \le\sum_{b,c\in B}R(b-c)
+ \le 2KM^2+K^2(3M+2K L(h)).
+$$
+The formal proof obtains the same first inequality by keeping frequency zero in a nonnegative sum. Divide by $K^2$. If $L(h)\le M^2/(128d^2)$, the right side is at most
+$$
+ \frac{M^2}{4d}+\frac{M^2}{8d}+\frac{M^2}{8d}=\frac{M^2}{2d},
+$$
+whereas $M^4/q>M^2/(2d)$. This proves (3).
+
+**What would finish the problem.** For each fixed $d$, prove that every sufficiently large strictly increasing list with $dm>n$ admits just one $h$ of order at least $8d$ with $L(h)\le M^2/(128d^2)$. That is Jump357.Target. The condition permits the shift to depend on the list. For instance it would suffice to find such an $h$ with $\sum_z|U(z+h)-U(z)|^4=o_d(M^5)$ by Hölder. Even the weaker bound on $L(h)$ remains unproved. The obstruction (3) uses no local convexity. To rule it out, one needs more than the size and spacing of the ambient group.
+
+**Lean scope.** Jump357.packing and Jump357.obstruction prove the finite inequalities without any conjectural input. Jump357.finish takes Jump357.Target as an explicit argument. The two statements named Target in this package are alternative assumptions.
+
+### A refinement using the number of large jumps
+
+Here is a hand proof of a stronger necessary condition. Assume $M^2/q\ge\alpha>0$ and fix $0<\epsilon<1/4$. Set $K=\lceil 8/(\epsilon\alpha)\rceil$. If $A$ has distinct nonzero differences and $M$ is large enough in terms of $\epsilon,\alpha$, then for every $h$ of order greater than $2K$ there are at least
+$$
+ 2(1-2\epsilon)M-8K
+$$
+distinct sites $z$ with
+$$
+ |U(z+h)-U(z)|\ \ge\ \frac{\epsilon\alpha}{16K}\,M.
+$$
+Thus the number of sites forced to have a jump of size proportional to $M$ can be brought arbitrarily close to $2M$ from below, by changing the proportionality constant.
+
+To prove this, let $B$ contain the marks $b$ for which $U(b+kh)<\epsilon\alpha M/16$ throughout $1\le k\le K$. Suppose $|B|\ge\epsilon M$. The set
+$$
+ D_B=\{b-w:b\in B,\ w\in A,\ w\ne b\}
+$$
+has $L=|B|(M-1)$ elements. The $K+1$ translates $D_B+jh$ have sum of ordered pairwise intersection sizes at least $(K+1)^2L^2/q$ by Cauchy–Schwarz. Omitting the diagonal and dividing by $(K+1)^2$ leaves at least
+$$
+ L^2/q-L/(K+1)\ \ge\ 3L^2/(4q)\ \ge\ 3\epsilon\alpha |B|M/16.
+$$
+But for $1\le k\le K$,
+$$
+ |D_B\cap(D_B+kh)|\le M+\sum_{b'\in B}U(b'+kh).
+$$
+Indeed $b-w=b'-w'+kh$ gives a triple unless $w=w'$. In that case $b-b'=kh$ determines $b,b'$ uniquely, leaving at most $M$ choices. The same intersection size holds for $-kh$. For large $M$ each off-diagonal intersection is at most $\epsilon\alpha |B|M/8$, a contradiction.
+
+Apply the same argument to $-h$. All but at most $2\epsilon M$ marks therefore rise from zero to at least $\epsilon\alpha M/16$ in at most $K$ steps in both directions. Each direction forces a jump of the stated size. If the progressions of two distinct marks intersect, their difference belongs to $\{jh:1\le |j|\le 2K\}$. Each such difference has at most one ordered representation. Removing at most $4K$ marks suffices to make the remaining progressions disjoint, proving the count.
+
+This refinement is outside the formal replay. Proving a conflicting upper bound on the number of large jumps for strictly increasing lists remains open in this work.
+
+
 ## Reproduction
 
-Run **sh replay.sh** to set up the pinned dependencies and compile the eleven Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run **sh replay.sh --prebuilt**. [Replay.txt](Replay.txt) records the local check with warnings treated as errors.
+Run **sh replay.sh** to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run **sh replay.sh --prebuilt**. [Replay.txt](Replay.txt) records the original eleven-file check with warnings treated as errors. [JumpReport.txt](JumpReport.txt) gives the separate Lean axiom audit for the added module.

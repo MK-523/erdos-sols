@@ -1,0 +1,4 @@
+'Jump357.averaging' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump357.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump357.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Jump357.finish' depends on axioms: [propext, Classical.choice, Quot.sound]

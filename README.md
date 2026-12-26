@@ -4,7 +4,7 @@ Proofs and computational work on problems from the [Erdős Problems collection](
 
 | Problem | Results | Verification |
 | --- | --- | --- |
-| [357 · Distinct consecutive sums](357/) | Sublinear length is equivalent to subexponential counting. A sufficient fourth-moment bound remains unproved. | Lean 4 and Mathlib |
+| [357 · Distinct consecutive sums](357/) | [Packing obstruction for shifts](357/Jump.lean) and the length–count equivalence. The sublinear bound remains open. | Lean 4.33.1 and written proofs |
 | [475 · Graham's rearrangement conjecture](475/) | Partial results on [bounded integer paths](475/TwoEnds/Long.md) | Written proofs, Lean arithmetic and Python checks |
 | [552 · Four-cycles versus stars](552/) | [Regular factors, defect graphs, and equivalent tests for unbounded savings](552/Erdos-552-Positive-Loss.md). The unrestricted problem remains open. | Lean 4.33.1 |
 | [1189 · Irreducible covering sets](1189/) | The sharp limit of $m(k)/k$, a [structural recurrence](1189/Structure/), a [second-order estimate](1189/SecondOrder/) for $\log I(k)$, a [sampling estimate](1189/Relative/), a [grouped sum](1189/Grouped/), and [coefficient](1189/Moments/) and [binary digit-count](1189/Binary/) formulas for $I(k)$ with a relative error bound | Lean 4 and Mathlib |
