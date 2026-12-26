@@ -5,12 +5,12 @@ build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build"
 lean --version
-for module in GapSpectrum FarPairs
+for module in GapSpectrum GapPairs
 do
   lean -j2 -o "$build/$module.olean" "$module.lean"
 done
 rc=0
-for file in GapPairs Mixed Reflection
+for file in Padded
 do
   echo "Checking $file"
   lean -j2 "$file.lean" || rc=1
