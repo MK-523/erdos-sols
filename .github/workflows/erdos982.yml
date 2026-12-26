@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/erdos982.yml'
-      - '982/Short.lean'
-      - '982/Long.lean'
+      - '982/*.lean'
+      - '982/check*.py'
+      - '982/lakefile.toml'
+      - '982/lean-toolchain'
 permissions:
   contents: read
 concurrency:
@@ -25,7 +27,11 @@ jobs:
           persist-credentials: false
           sparse-checkout: '982'
       - name: Exact arithmetic
-        run: python3 -B checkAdditive.py
+        run: |
+          python3 -B checkAdditive.py
+          python3 -B checkSixPins.py
+          python3 -B checkWeightedPins.py
+          python3 -B checkNine.py
       - name: Pinned Lean and Mathlib
         run: |
           sudo apt-get update -qq
