@@ -71,4 +71,31 @@ Checking GrowthBridge
 Checking WeightedCertificate
 'Credit357.weighted_certificate' depends on axioms: [propext, Quot.sound]
 'Credit357.weighted_half' depends on axioms: [propext, Quot.sound]
+Checking Blocks
+'Credit357.block_budget_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.block_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.block_budget_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Coverage
+'Credit357.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ScaleSize
+'Credit357.scale_size' depends on axioms: [propext, Quot.sound]
+'Credit357.scale_quadratic' depends on axioms: [propext, Quot.sound]
+'Credit357.quadratic_half' depends on axioms: [propext, Quot.sound]
+Checking ScaleSum
+'Credit357.dyadic_sum_bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.scale_bin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.dyadic_sum_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.dyadic_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking InitialScales
+'Credit357.prefix_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.prefix_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.sparse_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.linear_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.envelope_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ManyScales
+'Credit357.count_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.few_slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Reciprocal
+'Credit357.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Credit357.reciprocal_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean replay passed
