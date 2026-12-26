@@ -1,6 +1,6 @@
 """Integer bisector certificates for selected orders of Erdos problem 982.
 
-Run with Python 3.9 or later, with assertions enabled. For order 24 also install Node.js.
+Run with Python 3.9 or later, with assertions enabled. For orders 24 and 26 also install Node.js.
 No numerical or geometric library is needed.
 """
 
@@ -22,20 +22,23 @@ def verify(n, K):
                      for p in range(K) for q in (B//(K-p),))
 
     @lru_cache(maxsize=120000)
-    def count(a, b, v=0, V=0, *, block=False, widths=None):
+    def count(a, b, v=0, V=0, *, block=False, widths=None, layer=False):
         """Budget excess. A positive result excludes this support."""
         m = max(a, b)
         B = n-1-a-b
         assert m < K and B > 0
         charge = costs(B)
-        excess = (charge[m] - B*(B-1)//2
+        center = max(v,V)+max(a-v,b-V) if layer else m
+        if center >= K:
+            return 1
+        excess = (charge[center] - B*(B-1)//2
                   + max(B-K, 0)*max(B-K-1, 0))
         w, W = (a, b) if widths is None else widths
         need = v*V
         prices = []
         for t, u, r, opp in ((a, v, w, V), (b, V, W, v)):
             assert 0 <= u <= r <= t
-            p = [m]
+            p = [center]
             for i in range(1, t+1):
                 f = i+t-r if i <= u else i if block and widths and i <= r else 0
                 p.append(max(t-i, f))
@@ -57,18 +60,18 @@ def verify(n, K):
             if need > len(prices):
                 return 1
             excess += sum(sorted(prices)[:need])
-        if n == 24 and m >= 5:
+        if n in (24,26) and m >= K-5:
             # Bounds from the independent consecutive-rank calculation.
             # Baseline costs alone dispose of the other pairs.
-            if m == 5 and min(a,b) in (3,5):
+            if m == K-5 and min(a,b) in (K-7,K-5):
                 return 1
-            if m == 5 and min(a,b) == 4:
+            if m == K-5 and min(a,b) == K-6:
                 return excess + 3
             assert excess > 0
         return excess
 
-    if n == 24:
-        assert K == 10
+    if n in (24,26):
+        assert 2*K == n-4
         run(["node", str(Path(__file__).with_name("checkRanks.cjs"))], check=True)
     pairs = [(a,b) for a,b in product(range(K), repeat=2)
              if count(a,b) <= 0]
@@ -85,6 +88,8 @@ def verify(n, K):
         out = []
         for w, W in product(range(v,a+1), range(V,b+1)):
             if not fits(a,b,w,W):
+                continue
+            if count(a,b,w,W,block=True,layer=True) > 0:
                 continue
             if long_y:
                 if count(a,b,v,V,block=True,widths=(w,W)) > 0:
@@ -121,6 +126,12 @@ def verify(n, K):
                         if count(c,d,c-j) > 0:
                             continue
                         passes[1] += 1
+                        hmax = 1+v+V+Y+height-n
+                        if count(c,d,c-j,max(0,d-hmax)) > 0:
+                            # Y must be long, even allowing maximal overlap.
+                            if all(max(suffixes(Y,V,v,W)) > -count(c,d,c-j)
+                                   for w,W in blocks(a,b,v,V,True,True)):
+                                continue
                         for Z in range(max(1, n-1-v-V-Y), height+1):
                             h = 1+v+V+Y+Z-n
                             for e,f in by_size[Z]:
@@ -128,12 +139,21 @@ def verify(n, K):
                                     continue
                                 if 1+V+e > K or 1+d+f-h > K:
                                     continue
+                                if n == 26:
+                                    L,M,O = 1+c+v,1+V+e,1+d+f-h
+                                    if sorted((L,M,O))[1] < 10:
+                                        continue  # Only the stated subcase.
+                                    if ((a+b == 11 and max(L-a,M-b) > 4) or
+                                        (c+d == 11 and max(L-c,O-d) > 4) or
+                                        (e+f == 11 and max(M-e,O-f) > 4)):
+                                        continue
                                 passes[2] += 1
-                                for ly,lz in product((False, True), repeat=2):
-                                    if (ly and d == h) or (lz and f == h):
+                                for ly,lz in product((False, True), range(3)):
+                                    if ((ly and d == h) or (lz == 1 and f == h)
+                                            or (lz == 2 and e == k)):
                                         continue
                                     sy = -count(c,d,c-j,0 if ly else d-h)
-                                    sz = -count(e,f,0,0 if lz else f-h)
+                                    sz = -count(e,f,0 if lz else e-k,0 if lz == 1 else f-h)
                                     if min(sy,sz) < 0:
                                         continue
                                     passes[3] += 1
@@ -159,7 +179,7 @@ def verify(n, K):
                                             continue
                                         raise AssertionError((n,K,a,b,c,d,e,f,
                                                               j,k,h,ly,lz,w,W))
-    print(n, K+1, height, passes, "no survivors", flush=True)
+    print(n, 'two arcs >= 10 only' if n == 26 else 'all', K+1, height, passes, "no survivors", flush=True)
     count.cache_clear()
     costs.cache_clear()
     fits.cache_clear()
@@ -168,6 +188,7 @@ def verify(n, K):
 
 
 if __name__ == "__main__":
-    for order in (22, 24, 27, 34, 39, 46, 51, 63, 75, 92, 104, 116):
+    for order in (22, 24, 27, 34, 39, 46, 51, 58, 63, 75, 87, 92, 104, 116, 128):
         candidate = (4157*order-2500+9999)//10000
         verify(order, candidate)
+    verify(26, 11)
