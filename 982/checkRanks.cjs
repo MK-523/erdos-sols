@@ -139,4 +139,18 @@ check(B.length===2);
 check(B.every(t=>t.cost===3 &&
                  t.edge.every(e=>e===0) &&
                  t.vertex.join(",")==="0,1,0,1,1,0"));
-console.log("Ranks at order 24 verified. Final chain counts",A.length,0,B.length);
+// At the center the least rank cannot occur at either outside endpoint.
+// If the comparison with j decreases, i must precede j, and conversely.
+for (const {A} of B) {
+  for (let i=0; i<14; i++) if (A[2][i]===0) {
+    let before=false, after=false;
+    for (let j=0; j<14; j++) for (let t=1; t<A.length; t++) {
+      const old=Math.sign(A[t-1][i]-A[t-1][j]);
+      const next=Math.sign(A[t][i]-A[t][j]);
+      if (old>next) after=true;
+      if (old<next) before=true;
+    }
+    check(before && after);
+  }
+}
+console.log("Rank chains and endpoint exclusions verified",A.length,0,B.length);
