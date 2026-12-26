@@ -15,7 +15,7 @@ For each fixed $R$ and sets with no three collinear, the following estimates hol
 
 The leading constant for **exactly three radii** is sharp. Below we give a construction with $N=2h$ and $D=9N/8$ for every positive multiple $h$ of four.
 
-These fixed-$R$ results do not use the spatial transfer or any large-order conjecture. In the other direction the proposed superlinear theorem would force bounded $R$ at some center whenever $D\le C|P|$ for fixed $C$ and $|P|$ is sufficiently large in terms of $C$. We explain that deduction separately below. See also [Zhou's working paper, Theorem 1.1](https://github.com/Puniru01/erdos-1082-note/blob/main/working-paper/large-orders/Asymptotic.tex) for a prior proposed structural theorem in the range $C<1$.
+These fixed-$R$ results do not use the spatial transfer or any large-order conjecture. In the other direction the proposed [superlinear theorem](Superlinear.md) would force bounded $R$ at some center whenever $D\le C|P|$ for fixed $C$ and $|P|$ is sufficiently large in terms of $C$. We explain that deduction separately below. See also [Zhou's working paper, Theorem 1.1](https://github.com/Puniru01/erdos-1082-note/blob/main/working-paper/large-orders/Asymptotic.tex) for a prior proposed structural theorem in the range $C<1$.
 
 ## 1. Loss from coincidences between different pairs of radii
 
@@ -91,4 +91,4 @@ The three self-pair counts are $h/2,h/4,h/4$. Each mixed pair involving the firs
 
 Assume $D\le C|P|$ and a circle contains at least $\delta|P|$ sites. Equation (1) of [RadiusTradeoff.md](RadiusTradeoff.md), with $\varepsilon<1/9$, immediately gives $R=O_{C,\delta}(1)$ about its center. Thus the bounds above apply with bounded error. In fact the union of the angle sets has at most $R^2(2D+1)$ distinct differences. Conversely, boundedly many positive radii and $O(|P|)$ differences of angles suffice for $O(|P|)$ distances by the cosine formula.
 
-Subject to the proposed superlinear theorem, any fixed $C$ admits a $\delta(C)>0$ as above for sufficiently large sets. Otherwise a sequence with $D\le C|P|$ and no circle containing a fixed positive proportion contradicts that theorem. In particular each fixed $C<9/8$ forces at most two positive radii in this setting. This last implication depends on the superlinear argument. The estimates for given $R$ and the explicit examples do not.
+Subject to the proposed [superlinear theorem](Superlinear.md), any fixed $C$ admits a $\delta(C)>0$ as above for sufficiently large sets. Otherwise a sequence with $D\le C|P|$ and no circle containing a fixed positive proportion contradicts that theorem. In particular each fixed $C<9/8$ forces at most two positive radii in this setting. This last implication depends on the superlinear argument. The estimates for given $R$ and the explicit examples do not.
