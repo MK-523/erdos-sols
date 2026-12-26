@@ -76,7 +76,26 @@ struct Solver{
  vector<U> goals,extra;
  U possible=0;
  int calls=0,budget,width=45,guards=0,success=0;
- int stopDepth=12;
+ int stopDepth=16;
+ // Necessary before commencing an attack with four moves left.
+ bool canFinish(U r,U b,int moves){
+   Attack h(r,b,goals);
+   if(h.won||h.now)return true;
+   if(moves<=1)return false;
+   if(h.fork)return true;
+   if(moves==2)return false;
+   for(U z=possible&~(r|b);z;z&=z-1){
+     U x=z&-z;
+     Attack v(r,b|x,goals);
+     if(!v.stops)return true;
+     if(moves==3)continue;
+     bool ok=true;
+     for(U m=v.stops&possible&~(r|b|x);m;m&=m-1)
+       if(!canFinish(r|(m&-m),b|x,3)){ok=false;break;}
+     if(ok)return true;
+   }
+   return false;
+ }
  Solver(int Y,int S,int limit):budget(limit){
    int X=M^Y;possible=edgeMask[Y];
    for(U t:tri)if((t&possible)==t)goals.push_back(t);
@@ -129,11 +148,18 @@ struct Solver{
    while(blue.opt&&calls<budget){
      int i=blue.take();U x=bit(i),c=b|x;
      if(f.now&x){
-       if(h.p-h.g[i]+h.h<1024||guard(r,c,stopDepth))return true;
+       if(h.p-h.g[i]+h.h<1024)return true;
+       if(guard(r,c,stopDepth))return true;
        continue;
      }
      Attack g(r,c,goals);
      if((d==3&&g.stops)||(d==2&&pc(g.now)<2))continue;
+     if(d==4 && g.stops){
+       bool winnable=true;
+       for(U z=g.stops&possible&~(r|c);z;z&=z-1)
+         if(!canFinish(r|(z&-z),c,3)){winnable=false;break;}
+       if(!winnable)continue;
+     }
      if(++tried>width)break;
      Moves red;red.opt=F&~(r|c);
      for(int j=0;j<E;j++)red.key[j]=h.g[j]+((g.now&bit(j))?5000:0)+((g.stops&bit(j))?2000:0);
@@ -193,13 +219,18 @@ int main(int argc,char**argv){
      Stats &s=stats[t][pc(r)];
      s.tried++;
 
+     if(t==1 && S==3){
+       // After red y0, blue y1, red y2, use vertex 1 as center.
+       // The two red edges are in the core sharing its only blue leaf.
+       r=3;Y=1;S=0;
+     }
      if(t>=5){
        Solver g(Y,S,t==5?2*cutoff:cutoff);
        bool ok=g.bob(r,0,4);
        total+=g.calls;s.used+=g.calls;gs+=g.guards;
        if(g.calls>g.budget)s.tmo++;
-       if(!ok && g.calls<=g.budget && (pc(r)<=4 || (t==5 && S>0))){
-         Solver h(Y,S,cutoff);
+       if(!ok && (pc(r)<=4 || t==5 || t==6)){
+         Solver h(Y,S,(t==6?4:1)*cutoff);
          ok=h.bob(r,0,5);
          total+=h.calls;s.used+=h.calls;gs+=h.guards;
        }
@@ -213,7 +244,7 @@ int main(int argc,char**argv){
      }
      if(j<0||t==phaseLimit){
        s.dead++;hard++;
-       if(dead++<8)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
+       if(pc(r)<=4 || dead++<10)printf("unresolved Y=%d S=%d R=%llu\n",Y,S,(unsigned long long)r);
        continue;
      }
      int B=Y|(1<<j);
