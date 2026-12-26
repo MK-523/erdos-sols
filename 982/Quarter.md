@@ -91,6 +91,8 @@ $$
 
 For $V\le0$ no additional term is claimed. After $nv$ use only the original lower bounds, also at the left end of the next interval. These are legitimate one-sided estimates on open edges. They require no second use of a vertex charge. Combining with the integral in U gives (13).
 
+There is also an entirely discrete proof of (13). In [Arm.lean](Arm.lean), substitute the integers $d=b_0-2K+2nt$, $w_{\rm int}=nw$, $v_{\rm int}=nv$ into `arm_gain`. In that notation `plain` is the sum of the two endpoint values of the unmodified level-two function on one unit interval. The lemma `sum_plain` bounds these baseline sums by telescoping the squares, including after the upgrade ends. The first ramp at the final row equals $2nV_+$, and `ramp_min` gives $2nW$ for the second ramp. Their potentials are $y^2+2y$, with multiplicities one and two. Dividing by $4n^2$ proves the asserted gain over the baseline. The geometric origin of the integer row counts is an input to this calculation.
+
 Write $f(y)=y_+^2+\nu y_+$ and $T(y,p)=2py-p^2$. We will use the following consequences for $p\ge0$ and $\kappa_0\ge0$.
 
 * If $y\ge R-\kappa_0\nu$, then
@@ -226,4 +228,4 @@ The 32 quadratic certificates with the same five parameter lists and the updated
 
 Run `python3 -B checkSharp.py` with Python 3.9 or newer and assertions enabled. The proof uses the exact finite tests in U with the modifications above. The checker also verifies the polynomial identities for the support and block corrections on a determining grid. The program does not verify the geometry.
 
-The earlier [checkQuarter.py](checkQuarter.py) uses the same proof with $c=.4155$, $x=.417037$, $w_{\max}=.24241$, and an integer gap test modulo 2000. The Lean proofs in this directory address portions of the earlier arguments. They do not establish the displayed theorem.
+The earlier [checkQuarter.py](checkQuarter.py) uses the same proof with $c=.4155$, $x=.417037$, $w_{\max}=.24241$, and an integer gap test modulo 2000. The Lean proofs in this directory address (13) at the level of integer counts and portions of the earlier arguments. They do not establish the displayed theorem.
