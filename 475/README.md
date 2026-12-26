@@ -13,6 +13,7 @@ Write $n$ for the size of the input, $H$ for the largest cardinality of a zero-s
 
 ## Bounded integer results
 
+* [A common label](Overlap/Common.md) handles arbitrary overlaps when one label meets every nonempty zero-sum subset. It includes an exact criterion for avoiding the final height on a zero-sum-free set.
 * [Disjoint minimal zero-sum subsets](SmallMaximum/Disjoint.md) gives full distinctness without any size cutoff. [Lean verifies the full disjoint case](SmallMaximum/Formal/) from the input assumptions. The written argument also covers some overlapping families.
 * [Small maximum size](SmallMaximum/Restricted.md) gives full distinctness when $n\ge24H$. No restrictions on the gaps between sizes are needed. [A wider band](SmallMaximum/Slack.md) allows $n\ge3H$ under an additional bound on the magnitudes.
 * [Near-quadratic bound](Lengths/NearQuadratic.md) gives full distinctness when $n\ge(t+2)^2\exp(C\sqrt{\log(t+2)})$ for an absolute constant $C$. It also treats $t$ arbitrary prescribed lengths. The [simpler proof](Lengths/Lengths.md) gives an explicit degree-9 polynomial threshold.
