@@ -172,4 +172,4 @@ for those windows and labels would contradict (3). This is a possible way to use
 
 ## Reproduction
 
-Run `sh replay.sh` to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run `sh replay.sh --prebuilt`. [Replay.txt](Replay.txt) records the original eleven-file check with warnings treated as errors. [JumpReport.txt](JumpReport.txt) gives the separate Lean axiom audit for the added module.
+Run `sh replay.sh` to set up the pinned dependencies and compile the twelve Lean files. With the matching Lean binary and compiled Mathlib already on the search path, run `sh replay.sh --prebuilt`. [Replay.txt](Replay.txt) records a clean run of all twelve core modules with Lean 4.33.1 and warnings treated as errors. [JumpReport.txt](JumpReport.txt) isolates the axiom report for the packing results. The replay verifies the implication from the low-energy hypothesis. It does not prove the hypothesis.
