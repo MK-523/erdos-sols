@@ -32,6 +32,8 @@ There is an [exact test for interleaving two ray orders](Merge.md). Each progres
 
 For [reflected ray orders](Mirror.md) it suffices to try adjacent reflected pairs. A [kernel-checked certificate and dilation argument](prefix/README.md) force at least $\lfloor n/60000\rfloor$ disjoint inversions across every radial cutoff $n$ in this model. The finite core rules out taking the 69 nearest pairs as the first 69 pairs, even when their order is free.
 
+The [two-block obstruction](Cross.md) rules out independently chosen binary orders in consecutive mixed blocks under the stated coverage assumption. It needs only one comparison between classes in the first block and two in the second. [Orbit.lean](Orbit.lean) also verifies that in the sublinear construction every starting value has arbitrarily large surviving steps $u3^j$ for every fixed odd signed $u$. See [what survives](Orbit.md).
+
 The [record obstruction](Record.md) shows why a single common binary order cannot be used to complete every finite prefix. A method requiring only selected prefixes to be safe remains possible. The [reflection theorem](Reflection.md) forces many ordered triples at two prescribed types of centers.
 
 ### Nonbinary first blocks and later comparisons
