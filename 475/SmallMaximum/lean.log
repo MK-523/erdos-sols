@@ -1,0 +1,5 @@
+'Linear475.twoCycles' depends on axioms: [propext, Quot.sound]
+'Linear475.oneCycle' depends on axioms: [propext, Quot.sound]
+'Linear475.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear475.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Linear475.trough' depends on axioms: [propext, Classical.choice, Quot.sound]
