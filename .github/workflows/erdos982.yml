@@ -34,6 +34,7 @@ jobs:
           python3 -B checkDual.py
           python3 -B checkEight.py
           python3 -B checkJoint.py
+          python3 -B checkTails.py
           python3 -B checkSixPins.py
           python3 -B checkWeightedPins.py
           python3 -B checkNine.py
