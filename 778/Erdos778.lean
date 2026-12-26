@@ -1,2 +1,1 @@
-import Erdos778.Test
-import Erdos778.Bridge
+import Erdos778.Clique

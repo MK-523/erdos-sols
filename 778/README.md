@@ -4,6 +4,18 @@ Alice starts. Players alternately claim one unclaimed edge of the complete graph
 
 **Partial progress.** The general question remains open here.
 
+## What Bob can guarantee on every board
+
+[The clique theorems](Erdos778/Clique.lean) use the original `AliceWinsClique` definition. `Question` records the open target.
+
+1. **No lead of two.** For every $n$, Alice has no strategy to force a final lead of two or more. The theorem is `no_two_clique_lead`.
+2. **Control of possible losses.** Let $e$ be Alice's first edge and let $A,B$ be the subsequent red and blue edges, excluding $e$. By `bob_control`, Bob has a strategy under which any Alice win must satisfy
+   $\omega(A)=\omega(B)=s,\qquad \omega(A+e)=\omega(B+e)=s+1,\qquad 2s\le n.$
+   In particular, transferring $e$ to Bob reverses the result. The two enlarged maximum cliques intersect exactly in the endpoints of $e$.
+3. **Every first reply.** If Alice has a winning opening, then for each possible Bob reply there is a partition satisfying all these conditions with that reply in $B$. See `critical_replies`. This necessary test does not show that a winning strategy exists.
+
+For the second conclusion, on the board without $e$ let $P(A,B)$ mean $\omega(A+e)>\omega(B)$. If Alice cannot force $P$ as second on this board, Bob can prevent it. Otherwise Bob can use the same second-player guarantee and steal the move, forcing $P(B,A)$. In an Alice win both inequalities hold. Adding one edge raises a clique number by at most one, since we can delete one endpoint. The two scores must therefore be equal before adding $e$. See [Dual.lean](Erdos778/Dual.lean) and [Pivot.lean](Erdos778/Pivot.lean).
+
 ## Connection to the original game
 
 [Bridge.lean](Erdos778/Bridge.lean) includes the board and minimax definitions from [Formal Conjectures, problem 778](https://github.com/google-deepmind/formal-conjectures/blob/ba098c2f3af17e98e35a4a5f0ed8f207ef4be685/FormalConjectures/ErdosProblems/778.lean), under the [Apache 2.0 license](LICENSE-FormalConjectures). The theorem `firstWins_iff` converts the one-edge game from any position with exact remaining fuel. Its corollary `unbiased_iff` covers the initial position for any payoff. The translation uses that a legal nonempty move with bias one is a singleton.
@@ -28,4 +40,5 @@ Run the following from this directory with Elan installed. The toolchain and Mat
 ```sh
 lake update
 lake build
+lake env lean Audit.lean
 ```

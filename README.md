@@ -9,6 +9,7 @@ Proofs and computational work on problems from the [Erdős Problems collection](
 | [475 · Graham's rearrangement conjecture](475/) | Partial results on [bounded integer paths](475/TwoEnds/Long.md) | Written proofs, Lean arithmetic and Python checks |
 | [552 · Four-cycles versus stars](552/) | [Regular factors, defect graphs, and equivalent tests for unbounded savings](552/Erdos-552-Positive-Loss.md). The unrestricted problem remains open. | Lean 4.33.1 |
 | [778(i) · Clique game](778/) | Strategy lemmas for the unbiased game. The general question remains open. | Lean 4 and Mathlib |
+| [778(i) · Clique game](778/) | Bob can limit a loss to one and make the opening edge decisive for both colors. The full question remains open. | Lean 4 and Mathlib |
 | [1189 · Irreducible covering sets](1189/) | The sharp limit of $m(k)/k$, a [structural recurrence](1189/Structure/), a [second-order estimate](1189/SecondOrder/) for $\log I(k)$, a [sampling estimate](1189/Relative/), a [grouped sum](1189/Grouped/), and [coefficient](1189/Moments/) and [binary digit-count](1189/Binary/) formulas for $I(k)$ with a relative error bound | Lean 4 and Mathlib |
 
 [Prior work and scope of the claims](1189/SecondOrder/Novelty.md) compares the results with earlier formulas and estimates.
