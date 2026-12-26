@@ -113,6 +113,14 @@ The checker scales lengths by $10^6$ and the quadratic values by $10^{12}$. It c
 
 ## 3. The two short cases
 
+Write $H_0=1-x-w_{\max}$. The common lower bound on $G_0$ costs at most $\delta\nu$, where $\delta=.000282$, in the argument of Q §5. More precisely $H>H_0-\nu/2$ gives
+$$
+ D_*(H)+\nu[G_0+(x-H)/4]
+ >D_*(H_0)+\nu^2/16-\delta\nu
+ \ge D_*(H_0)-4\delta^2 .
+$$
+The identity here uses $D_*(H+\nu/2)$ and monotonicity up to $x$. The two margins $D_*(H_0)+3(1-2c)^2/4$ and $D_*(H_0)+5(.12)^2/4$ both exceed $4\delta^2$. Thus the imbalance upgrade and $|b|<.12$ remain valid.
+
 Use §3 of Eight with the updated constants. The preliminary exclusion uses $.035$ as before. In Case 2 the denominator remains $5$, since $D_*(.353)+3(1-2c-\epsilon/2)^2/4>0$. For Case 3 keep the additional tangent of Dual, with parameter $.01$, and the coefficient $7/50$ on $r^2$ in the block. In the finite comparison use
 $$
  X_g=a_0+G_0-.061-.045-.01,\qquad
